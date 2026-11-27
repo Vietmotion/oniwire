@@ -8,7 +8,7 @@ window.createOniwireNodeMenuApi = function createOniwireNodeMenuApi(deps){
   } = deps;
 
   const NODE_GROUPS = {
-    generator: ["Color", "Gradient", "Particle", "Ramp", "Shape", "Text", "Image", "Pen"],
+    generator: ["Color", "Gradient", "Particle", "Ramp", "Shape", "Text", "Image", "GenerateImage", "GenerateVideo", "Pen"],
     operation: ["Transform", "Clone", "Composite", "Group", "ColorCorrect"],
     motion: ["MotionIn", "Motion", "MotionOut"],
     effect: ["Blur", "Erode", "Mirror", "Glow", "Curves", "Stylize"],
@@ -16,6 +16,8 @@ window.createOniwireNodeMenuApi = function createOniwireNodeMenuApi(deps){
   };
 
   const NODE_LABELS = {
+    GenerateImage: "Generate Image",
+    GenerateVideo: "Generate Video",
     ColorCorrect: "Color Corrector",
     MotionIn: "Motion - In",
     Motion: "Motion - Act",

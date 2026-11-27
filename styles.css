@@ -1329,6 +1329,41 @@ select optgroup{
   cursor: grab;
 }
 
+.klingConnection{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+
+.klingKeyDialog{
+  width: min(440px, calc(100vw - 48px));
+  box-sizing: border-box;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 12px;
+  padding: 24px;
+  background: #10141c;
+  color: #e8f2ff;
+}
+
+.klingKeyDialog::backdrop{ background: rgba(3,6,10,.72); }
+.klingKeyDialog h2{ margin: 0 0 12px; }
+.klingKeyDialog p{ line-height: 1.5; }
+.klingKeyDialog label{ display: block; margin-bottom: 8px; }
+.klingKeyDialog input{ width: 100%; box-sizing: border-box; }
+.klingKeyStatus{ min-height: 1.5em; overflow-wrap: anywhere; }
+.klingKeyActions{ display: flex; justify-content: flex-end; gap: 8px; }
+
+[data-action-btn="generateImage"]:disabled,
+[data-action-btn="downloadGeneratedImage"]:disabled,
+[data-action-btn="generateVideo"]:disabled,
+[data-action-btn="downloadGeneratedVideo"]:disabled{
+  opacity: .4;
+  cursor: not-allowed;
+}
+
 /* Help modal */
 .helpOverlay{
   position: fixed;

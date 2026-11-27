@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Oniwire (v0.2.7 | 2026-07-03 00:00)</title>
+  <title>Oniwire (v0.2.8 | 2026-07-03 00:00)</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20260704">
-  <link rel="stylesheet" href="styles.css?v=20260607-1752">
+  <link rel="stylesheet" href="styles.css?v=20261127-kling">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Poppins:wght@100;200;300;400;500;600;700;800;900&family=Montserrat:wght@100;200;300;400;500;600;700;800;900&family=Roboto:wght@100;300;400;500;700;900&family=Open+Sans:wght@300;400;500;600;700;800&family=Lato:wght@100;300;400;700;900&family=Nunito:wght@200;300;400;500;600;700;800;900&family=Raleway:wght@100;200;300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&family=Merriweather:wght@300;400;700;900&family=Source+Sans+3:wght@200;300;400;500;600;700;800;900&family=Ubuntu:wght@300;400;500;700&family=Work+Sans:wght@100;200;300;400;500;600;700;800;900&family=DM+Sans:wght@100;200;300;400;500;600;700;800;900&family=Manrope:wght@200;300;400;500;600;700;800&family=Mulish:wght@200;300;400;500;600;700;800;900&family=Oswald:wght@200;300;400;500;600;700&family=Bebas+Neue&family=Fira+Sans:wght@100;200;300;400;500;600;700;800;900&family=PT+Sans:wght@400;700&family=Noto+Sans:wght@100;200;300;400;500;600;700;800;900&family=Quicksand:wght@300;400;500;600;700&family=Rubik:wght@300;400;500;600;700;800;900&family=Karla:wght@200;300;400;500;600;700;800&family=Inconsolata:wght@200;300;400;500;600;700;800;900&display=swap">
@@ -94,16 +94,20 @@
     }
   </style>
   <script src="vendor/html2canvas.min.js"></script>
-  <script src="scripts/export.js?v=20260709e"></script>
-  <script src="scripts/node-menu.js?v=20260704"></script>
-  <script src="scripts/node-search.js?v=20260704"></script>
+  <script src="scripts/export.js?v=20261126"></script>
+  <script src="scripts/node-menu.js?v=20261127"></script>
+  <script src="scripts/node-search.js?v=20261127"></script>
   <script src="scripts/nodes/color.js"></script>
   <script src="scripts/nodes/gradient.js"></script>
   <script src="scripts/nodes/particle.js?v=20260704"></script>
   <script src="scripts/nodes/ramp.js"></script>
-  <script src="scripts/nodes/shape.js"></script>
+  <script src="scripts/nodes/shape.js?v=20261127"></script>
   <script src="scripts/nodes/text.js"></script>
-  <script src="scripts/nodes/image.js"></script>
+  <script src="scripts/nodes/image.js?v=20261127"></script>
+  <script src="scripts/nodes/generate-image.js?v=20261127"></script>
+  <script src="scripts/kling-connection.js?v=20261127"></script>
+  <script src="scripts/kling-video-models.js?v=20261127"></script>
+  <script src="scripts/nodes/generate-video.js?v=20261127c"></script>
   <script src="scripts/nodes/pen.js"></script>
   <script src="scripts/nodes/transform.js"></script>
   <script src="scripts/nodes/motion.js?v=20260327a"></script>
@@ -119,7 +123,7 @@
   <script src="scripts/nodes/output.js"></script>
   <script src="scripts/nodes/reroute.js"></script>
   <script src="scripts/nodes-clone-composite.js"></script>
-  <script src="scripts/nodes.js?v=20260704"></script>
+  <script src="scripts/nodes.js?v=20261127"></script>
   <script src="scripts/utils.js"></script>
 </head>
 <body>
@@ -5757,6 +5761,7 @@ utilsApi.initProjectUtils();
     buildShapeMaskUrl,
     hasMotionFlag,
     startLiveMaskUpdate,
+    getWires: () => state.wires,
     getCanvasSize: () => ({ width: previewBase?.w || 1280, height: previewBase?.h || 720 }),
     getOutputDuration: () => {
       const outNode = findActiveOutputNode();
@@ -5936,6 +5941,14 @@ const NODE_TIPS = {
   Image: [
     "<strong>Image</strong> - Loads an image as a layer.",
     "Paste a URL or upload a file. Supports PNG, JPG, SVG, GIF. No inputs needed."
+  ],
+  GenerateImage: [
+    "<strong>Generate Image</strong> - Generates an image with Kling Image 4.0 when you click Generate.",
+    "Use the prompt field or connect a Text node to prompt. Connect up to ten Image or Generate Image nodes to ref1-ref10; refer to them as @ref1, @ref2, etc."
+  ],
+  GenerateVideo: [
+    "<strong>Generate Video</strong> - Creates a Kling clip from a prompt and an optional first frame.",
+    "Connect an Image or Generate Image to firstFrame, or leave it empty for text-to-video. The clip loops on the timeline; graph playback and export are silent. Download the original to retain its audio."
   ],
   Pen: [
     "<strong>Pen</strong> - Draw and edit custom bezier shapes directly on the preview.",
@@ -6226,6 +6239,8 @@ const NODE_CATEGORIES = {
   Text: "Generators",
   Font: "Generators",
   Image: "Generators",
+  GenerateImage: "Generators",
+  GenerateVideo: "Generators",
   Pen: "Generators",
   Transform: "Operations",
   Clone: "Operations",
@@ -6245,6 +6260,8 @@ const NODE_CATEGORIES = {
 };
 
 const NODE_DISPLAY_NAMES = {
+  GenerateImage: "Generate Image",
+  GenerateVideo: "Generate Video",
   ColorCorrect: "Color Corrector",
   MotionIn: "Motion - In",
   Motion: "Motion - Act",
@@ -7259,6 +7276,17 @@ async function evaluate(){
     wireDrawQueued = true;
     requestAnimationFrame(() => {
       wireDrawQueued = false;
+      const portsChanged = Array.from(state.nodes.values()).some(node => {
+        if(node.type !== "GenerateImage") return false;
+        const ports = new Set(getNodeInputPorts(node, NODE_DEFS[node.type]));
+        return Array.from({ length: 10 }, (_, i) => `ref${i + 1}`).some(port =>
+          ports.has(port) !== portElByKey.has(portKey(node.id, "in", port))
+        );
+      });
+      if(portsChanged){
+        render();
+        return;
+      }
       drawWires();
 });
   }
@@ -9185,6 +9213,147 @@ async function evaluate(){
     `;
   }
 
+  const imageGenerationStates = new WeakMap();
+  const klingConnection = window.createOniwireKlingConnection({ onChange: () => renderInspector() });
+  const videoGeneration = window.createOniwireVideoGeneration({ state, findWireToInput, pushHistory, evaluateAndRender: () => evaluateAndRender(), renderInspector, toast, klingConnection });
+  const videoFrames = window.createOniwireVideoFrames(id => state.nodes.get(id)?.params?.src || "");
+  let pendingVideoTime = null;
+  let videoPreviewTask = null;
+  let videoPreviewError = "";
+  let videoPreviewRetryAt = 0;
+  function scheduleVideoPreview(time){
+    if(Date.now() < videoPreviewRetryAt) return;
+    pendingVideoTime = time;
+    if(videoPreviewTask) return;
+    videoPreviewTask = (async () => {
+      while(pendingVideoTime !== null){
+        const next = pendingVideoTime;
+        pendingVideoTime = null;
+        await videoFrames.render(renderRoot, next);
+        videoPreviewError = "";
+      }
+    })().catch(error => {
+      pendingVideoTime = null;
+      videoPreviewRetryAt = Date.now() + 2000;
+      if(videoPreviewError !== error.message){
+        videoPreviewError = error.message;
+        console.error("Video preview failed:", error);
+        toast(`Video preview failed: ${error.message}`);
+      }
+    }).finally(() => { videoPreviewTask = null; });
+  }
+  async function waitVideoPreview(){
+    if(videoPreviewTask) await videoPreviewTask;
+  }
+
+  async function generateImage(node){
+    if(imageGenerationStates.get(node)?.busy) return;
+    const updateStatus = (message, busy) => {
+      imageGenerationStates.set(node, { message, busy });
+      if(state.selected === node.id && state.nodes.get(node.id) === node) renderInspector();
+    };
+    let taskId = "";
+    let submitting = false;
+    try {
+      const session = klingConnection.begin();
+      updateStatus("Checking inputs...", true);
+      const sourceFor = (port) => {
+        const wire = findWireToInput(node.id, port);
+        if(!wire) return null;
+        const source = state.nodes.get(String(wire.from.nodeId));
+        if(!source || wire.from.port !== "layer") throw new Error(`${port}: connect directly to a supported node's layer output.`);
+        return source;
+      };
+      const promptSource = sourceFor("prompt");
+      if(promptSource && promptSource.type !== "Text") throw new Error("prompt: connect a Text node.");
+      const prompt = String(promptSource ? promptSource.params.text : node.params.prompt || "").trim();
+      if(!prompt) throw new Error("Enter a prompt or connect a Text node.");
+      const references = [];
+      for(let i = 1; i <= 10; i++){
+        const id = `ref${i}`;
+        const source = sourceFor(id);
+        if(!source) continue;
+        if(source.type !== "Image" && source.type !== "GenerateImage") throw new Error(`${id}: connect an Image or Generate Image node.`);
+        let url = String(source.params.imageUrl || source.params.src || "").trim();
+        if(!url) throw new Error(`${id}: the connected node has no image.`);
+        if(url.startsWith("data:")){
+          const match = /^data:image\/(?:png|jpeg);base64,([A-Za-z0-9+/]+={0,2})$/i.exec(url);
+          if(!match) throw new Error(`${id}: Kling accepts PNG or JPEG reference uploads.`);
+          const bytes = Math.floor(match[1].length * 3 / 4) - (match[1].endsWith("==") ? 2 : (match[1].endsWith("=") ? 1 : 0));
+          if(bytes > 30 * 1024 * 1024) throw new Error(`${id}: image exceeds 30 MB.`);
+          const dimensions = await new Promise((resolve, reject) => {
+            const image = new Image();
+            image.onload = () => resolve({ width: image.naturalWidth, height: image.naturalHeight });
+            image.onerror = () => reject(new Error(`${id}: could not read image.`));
+            image.src = url;
+          });
+          const ratio = dimensions.width / dimensions.height;
+          if(dimensions.width < 300 || dimensions.height < 300 || ratio < 0.4 || ratio > 2.5){
+            throw new Error(`${id}: image must be at least 300×300 pixels, with an aspect ratio between 2:5 and 5:2.`);
+          }
+          url = match[1];
+        }else if(!/^https:\/\//i.test(url)){
+          throw new Error(`${id}: use a public HTTPS image URL or a PNG/JPEG upload.`);
+        }
+        references.push({ id, url });
+      }
+      if(state.nodes.get(node.id) !== node) return;
+      updateStatus("Submitting to Kling...", true);
+      const api = async (url, options = {}) => {
+        let response;
+        const headers = { ...options.headers, ...klingConnection.headers(session) };
+        try {
+          response = await fetch(url, { ...options, headers });
+        }catch(error){
+          throw new Error(`Cannot reach the Kling service. Start the local server described in the README. ${error.message}`);
+        }
+        let data;
+        try { data = await response.json(); }
+        catch { throw new Error("The local Kling server returned an invalid response. Start it as described in the README."); }
+        if(!response.ok){
+          const error = new Error(data.error || `Server error (HTTP ${response.status}).`);
+          error.rejected = data.rejected === true;
+          throw error;
+        }
+        return data;
+      };
+      submitting = true;
+      const created = await api("/api/kling/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt, references, resolution: node.params.resolution, aspectRatio: node.params.aspectRatio })
+      });
+      taskId = String(created.id || "");
+      if(!taskId) throw new Error("Kling did not return a task ID.");
+      updateStatus(`Generating... Task ${taskId}`, true);
+      const deadline = Date.now() + 5 * 60 * 1000;
+      while(Date.now() < deadline){
+        await new Promise(resolve => setTimeout(resolve, 3000));
+        const result = await api(`/api/kling/tasks/${encodeURIComponent(taskId)}`);
+        if(result.status === "failed") throw new Error(result.error || "Kling task failed.");
+        if(result.status === "succeeded"){
+          if(!/^data:image\/(?:png|jpeg|webp);base64,/i.test(result.image || "")) throw new Error("Kling returned an invalid image.");
+          if(state.nodes.get(node.id) !== node) return;
+          pushHistory();
+          node.params.src = result.image;
+          node.params.imageUrl = "";
+          node.params.fileName = `Kling ${taskId}`;
+          node.params.mimeType = result.image.slice(5, result.image.indexOf(";"));
+          updateStatus("Done. Save the project to keep this image.", false);
+          evaluateAndRender();
+          return;
+        }
+        if(result.status !== "submitted" && result.status !== "processing") throw new Error(`Unknown Kling task status: ${result.status}`);
+      }
+      throw new Error("Timed out while waiting for Kling. Check the task before generating again.");
+    }catch(error){
+      console.error("Image generation failed:", error);
+      const warning = taskId ? ` (Task ${taskId})` : (submitting && !error.rejected ? " Submission may have reached Kling; check your tasks before retrying." : "");
+      updateStatus(`${error.message}${warning}`, false);
+      toast("Image generation failed. See the inspector.");
+    }
+  }
+
   function renderInspector(){
     const node = state.selected ? state.nodes.get(state.selected) : null;
     
@@ -9235,6 +9404,56 @@ async function evaluate(){
         ${fields.map(f => renderInspectorField(node, f)).join("")}
       </div>
     `;
+
+    if(node.type === "GenerateVideo" || node.type === "GenerateImage"){
+      const connection = document.createElement("div");
+      connection.className = "klingConnection";
+      const info = document.createElement("span");
+      info.textContent = klingConnection.connected() ? "Kling key added (not verified)" : "Kling key required to generate";
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = klingConnection.connected() ? "Log out key" : "Add API key";
+      button.addEventListener("click", () => {
+        if(klingConnection.connected()){
+          klingConnection.logout();
+          toast("Kling key removed. Existing tasks may continue and use credits.");
+        }else klingConnection.open();
+      });
+      connection.append(info, button);
+      inspectorBody.insertBefore(connection, inspectorBody.querySelector(".kv"));
+    }
+    if(node.type === "GenerateVideo"){
+      const generation = videoGeneration.getState(node);
+      const button = inspectorBody.querySelector('[data-action-btn="generateVideo"]');
+      if(button) button.disabled = !klingConnection.connected() || Boolean(generation?.busy);
+      const downloadButton = inspectorBody.querySelector('[data-action-btn="downloadGeneratedVideo"]');
+      if(downloadButton) downloadButton.disabled = !klingConnection.connected() || !def.getDownload(node);
+      const status = document.createElement("div");
+      status.className = "pill";
+      status.setAttribute("role", "status");
+      status.style.cssText = "display:block; margin-top:10px; white-space:normal; overflow-wrap:anywhere;";
+      const model = window.oniwireKlingVideoModels.getModel(node.params.model);
+      const audioNote = model && !model.audioSetting
+        ? " This model has no audio toggle in Kling's API."
+        : (node.params.model === "kling-2.6" ? " Kling 2.6 native audio requires 1080p." : "");
+      status.textContent = (generation?.message || "Originals over 30 MB cannot be imported. Graph playback and export are silent; download the original for audio.") + audioNote;
+      inspectorBody.appendChild(status);
+    }
+    if(node.type === "GenerateImage"){
+      const generation = imageGenerationStates.get(node);
+      const button = inspectorBody.querySelector('[data-action-btn="generateImage"]');
+      if(button) button.disabled = !klingConnection.connected() || Boolean(generation?.busy);
+      const downloadButton = inspectorBody.querySelector('[data-action-btn="downloadGeneratedImage"]');
+      if(downloadButton) downloadButton.disabled = !klingConnection.connected() || !def.getDownload(node);
+      if(generation?.message){
+        const status = document.createElement("div");
+        status.className = "pill";
+        status.setAttribute("role", "status");
+        status.style.cssText = "display:block; margin-top:10px; white-space:normal; overflow-wrap:anywhere;";
+        status.textContent = generation.message;
+        inspectorBody.appendChild(status);
+      }
+    }
 
     const nameInput = inspectorBody.querySelector('input[data-node-name]');
     if(nameInput){
@@ -9422,7 +9641,21 @@ async function evaluate(){
         ev.preventDefault();
         ev.stopPropagation();
         const actionType = btn.getAttribute('data-action-btn');
-        if(actionType === "compositeAddInput" && node.type === "Composite"){
+        if(actionType === "generateVideo" && node.type === "GenerateVideo"){
+          videoGeneration.generate(node);
+        } else if(actionType === "downloadGeneratedVideo" && node.type === "GenerateVideo"){
+          try { NODE_DEFS.GenerateVideo.download(node); }
+          catch(error){ console.error("Video download failed:", error); toast(`Video download failed: ${error.message}`); }
+        } else if(actionType === "generateImage" && node.type === "GenerateImage"){
+          generateImage(node);
+        } else if(actionType === "downloadGeneratedImage" && node.type === "GenerateImage"){
+          try {
+            NODE_DEFS.GenerateImage.download(node);
+          }catch(error){
+            console.error("Image download failed:", error);
+            toast(`Image download failed: ${error.message}`);
+          }
+        } else if(actionType === "compositeAddInput" && node.type === "Composite"){
           pushHistory();
           const currentPorts = Array.isArray(node.params.inputPorts) && node.params.inputPorts.length
             ? [...node.params.inputPorts]
@@ -9815,6 +10048,10 @@ async function evaluate(){
         }
 
         node.params[k] = v;
+        if(node.type === "GenerateVideo" && k === "model"){
+          const adjusted = window.oniwireKlingVideoModels.adjustForModel(node.params);
+          if(adjusted.length) toast(`Model changed: adjusted ${adjusted.join(", ")} to supported settings.`);
+        }
 
         if(node.type === "Output" && (k === "exportEmbedMode" || k === "exportLottieMode")){
           if(k === "exportEmbedMode" && v){
@@ -9859,6 +10096,10 @@ async function evaluate(){
         }
 
         evaluateAndRender();
+
+        if(node.type === "GenerateVideo" && k === "model"){
+          renderInspector();
+        }
 
         // Update preview screen when Output ratio settings change
         if(node.type === "Output" && (k === "ratioMode" || k === "ratioPreset" || k === "customWidth" || k === "customHeight" || k === "ratio")){
@@ -12103,6 +12344,7 @@ async function evaluate(){
 
       await evaluateAndRender();
       await waitForRenderFlush();
+      await waitVideoPreview();
 
       const outDir = await rootDirHandle.getDirectoryHandle(`${safeName}_png_sequence_${ts}`, { create: true });
 
@@ -12123,6 +12365,7 @@ async function evaluate(){
         updateMp4Progress(overlay, frameIdx + 1, totalFrames, "Rendering and writing PNG frames");
 
         freezeAnimationsAtTime(renderRoot, t);
+        await videoFrames.render(renderRoot, t);
         await waitForRenderFlush(1);
 
         let capturedCanvas = null;
@@ -12313,6 +12556,7 @@ async function evaluate(){
 
       await evaluateAndRender();
       await waitForRenderFlush();
+      await waitVideoPreview();
 
       updateMp4Progress(overlay, 0, totalFrames, "Loading encoder");
       const encoderConfig = await getSupportedMp4EncoderConfig(w, h, fps);
@@ -12356,6 +12600,7 @@ async function evaluate(){
         updateMp4Progress(overlay, frameIdx + 1, totalFrames, "Rendering and encoding");
 
         freezeAnimationsAtTime(renderRoot, t);
+        await videoFrames.render(renderRoot, t);
         if(hasAnimatedMask && hasMaskInScene && hasImagesInScene){
           premaskCanvas = await buildLuminanceMaskCanvas(renderRoot, w, h);
         }
@@ -14130,8 +14375,20 @@ function loadGraph(data){
     if(type === "Shape"){
       const cw = Math.max(1, Number(previewBase?.w) || 1280);
       const ch = Math.max(1, Number(previewBase?.h) || 720);
+      const size = Math.min(cw, ch, Math.max(10, Math.round(Math.min(cw, ch) * 0.58)));
+      node.params.width = size;
+      node.params.height = size;
       node.params.x = Math.round(cw / 2);
       node.params.y = Math.round(ch / 2);
+    }
+
+    if(type === "Image" || type === "GenerateImage" || type === "GenerateVideo"){
+      const cw = Math.max(1, Number(previewBase?.w) || 1280);
+      const ch = Math.max(1, Number(previewBase?.h) || 720);
+      node.params.width = Math.min(cw, Math.max(10, Math.round(cw * 0.58)));
+      node.params.height = Math.min(ch, Math.max(10, Math.round(ch * 0.58)));
+      node.params.x = Math.round((cw - node.params.width) / 2);
+      node.params.y = Math.round((ch - node.params.height) / 2);
     }
 
     if(type === "Output"){
@@ -14249,6 +14506,7 @@ function loadGraph(data){
       if(typeof freezeAnimationsAtTime === "function"){
         freezeAnimationsAtTime(renderRoot, ms / 1000);
       }
+      scheduleVideoPreview(ms / 1000);
     }
 
     function enterManaged(){

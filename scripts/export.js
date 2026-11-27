@@ -2172,7 +2172,7 @@ window.createOniwireExportApi = function createOniwireExportApi(deps){
 			c1.ctx.fillRect(0, 0, c1.canvas.width, c1.canvas.height);
 			result = this.attachTimelineMeta({ canvas: c1.canvas }, 0, 0);
 		}
-		else if(node.type === 'Image'){
+		else if(node.type === 'Image' || node.type === 'GenerateImage'){
 			var cImg = this.createLayer();
 			var srcUrl = String(params.src || '');
 			var asset = this.getImageAsset(nodeId, srcUrl);

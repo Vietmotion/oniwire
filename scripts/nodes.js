@@ -14,7 +14,8 @@ window.createOniwireNodeDefsApi = function createOniwireNodeDefsApi(deps){
 		hasMotionFlag,
 		startLiveMaskUpdate,
 		getOutputDuration,
-		getCanvasSize
+		getCanvasSize,
+		getWires
 	} = deps;
 
 	const basicNodes = {
@@ -28,6 +29,8 @@ window.createOniwireNodeDefsApi = function createOniwireNodeDefsApi(deps){
 		Shape: window.createOniwireShapeNodeDef(),
 		Text: window.createOniwireTextNodeDef(),
 		Image: window.createOniwireImageNodeDef(),
+		GenerateImage: window.createOniwireGenerateImageNodeDef({ getWires }),
+		GenerateVideo: window.createOniwireGenerateVideoNodeDef(),
 		Pen: window.createOniwirePenNodeDef()
 	};
 

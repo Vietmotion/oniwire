@@ -625,7 +625,7 @@ window.createOniwireShapeNodeDef = function createOniwireShapeNodeDef(){
     },
     inspector: (node) => ([
       { k: "shape", type: "select", label: "Shape", options: ["circle", "rectangle", "triangle", "diamond", "hexagon", "star"] },
-      { type: "figma2d", label: "Size", kx: "width", ky: "height", lx: "W", ly: "H", minX: 10, maxX: 1500, minY: 10, maxY: 1500, step: 1, resetX: 120, resetY: 120 },
+      { type: "figma2d", label: "Size", kx: "width", ky: "height", lx: "W", ly: "H", minX: 10, maxX: Math.max(1500, Number(node.params.width) || 0), minY: 10, maxY: Math.max(1500, Number(node.params.height) || 0), step: 1, resetX: 120, resetY: 120 },
       { k: "uniform", type: "checkbox", label: "Uniform" },
       {
         k: "color",
