@@ -125,9 +125,6 @@
   <script src="scripts/nodes-clone-composite.js"></script>
   <script src="scripts/nodes.js?v=20261127"></script>
   <script src="scripts/utils.js"></script>
-  <script src="scripts/cloud-config.js"></script>
-  <script src="scripts/cloud-service.js"></script>
-  <script src="scripts/cloud-ui.js"></script>
 </head>
 <body>
   <div class="app inspectorExpanded">
@@ -171,32 +168,6 @@
             <button id="btnDeleteProject" class="danger" style="flex:1;">Delete</button>
           </div>
         </div>
-        <section id="cloudPanel" class="cloudPanel" hidden aria-label="Online projects">
-          <strong>Online projects</strong>
-          <div id="cloudSignedOut">
-            <label for="cloudEmail">Email</label>
-            <input id="cloudEmail" type="email" autocomplete="email" placeholder="you@example.com" />
-            <button type="button" id="cloudSendCode">Send login code</button>
-            <label for="cloudCode">Email code</label>
-            <input id="cloudCode" type="text" inputmode="numeric" autocomplete="one-time-code" />
-            <button type="button" id="cloudVerifyCode">Sign in</button>
-          </div>
-          <div id="cloudSignedIn" hidden>
-            <div id="cloudAccount"></div>
-            <button type="button" id="cloudSignOut">Sign out</button>
-            <label for="cloudProjectName">Online project name</label>
-            <input id="cloudProjectName" type="text" maxlength="120" placeholder="Project name" />
-            <button type="button" id="cloudCreate">Save current as new online project</button>
-            <button type="button" id="cloudCopyLocal">Copy selected local project online</button>
-            <label for="cloudProjectList">Online projects</label>
-            <select id="cloudProjectList"></select>
-            <button type="button" id="cloudRefresh">Refresh online list</button>
-            <button type="button" id="cloudLoad">Load selected online project</button>
-            <button type="button" id="cloudUpdate">Update selected online project</button>
-            <button type="button" id="cloudDelete" class="danger">Delete selected online project</button>
-          </div>
-          <div id="cloudStatus" role="status" aria-live="polite"></div>
-        </section>
       </div>
     </section>
 
@@ -3823,30 +3794,6 @@ const importProjectFromFile = utilsApi.importProjectFromFile;
 const previewOutputBadge = document.getElementById("previewOutputBadge");
 
 utilsApi.bindProjectButtons();
-
-if(typeof window.initOniwireCloud === "function") try {
-window.initOniwireCloud({
-  utilsApi,
-  serializeGraph,
-  loadGraph,
-  pushHistory,
-  validateGraph: (graph) => {
-    if(!graph || !Array.isArray(graph.nodes) || !Array.isArray(graph.wires) ||
-       (graph.groups !== undefined && !Array.isArray(graph.groups))) return false;
-    const ids = new Set();
-    for(const node of graph.nodes){
-      if(!node || !node.id || !Object.prototype.hasOwnProperty.call(NODE_DEFS, node.type) || ids.has(String(node.id))) return false;
-      ids.add(String(node.id));
-    }
-    return graph.wires.every(w => w?.from?.nodeId && w?.to?.nodeId &&
-      typeof w.from.port === "string" && typeof w.to.port === "string" &&
-      ids.has(String(w.from.nodeId)) && ids.has(String(w.to.nodeId)));
-  }
-});
-} catch(error){
-  console.error("Online features could not start:", error);
-  toast("Online features unavailable. Local projects still work.");
-}
 
 const exportApi = window.createOniwireExportApi({
   serializeGraph,
