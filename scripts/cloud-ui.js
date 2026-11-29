@@ -84,9 +84,9 @@ window.initOniwireCloud = function initOniwireCloud({ utilsApi, serializeGraph, 
     const address = email.value.trim();
     if(!address || !email.checkValidity()) throw new Error("Enter a valid email address.");
     show("Sending login code...");
-    const { error } = await client.auth.signInWithOtp({ email: address, options: { shouldCreateUser: false } });
+    const { error } = await client.auth.signInWithOtp({ email: address, options: { shouldCreateUser: true } });
     if(error) throw new Error(`Could not send code: ${error.message}`);
-    show("If this account is enabled, check its email for a code.");
+    show("Check your email for a code to sign in or create your account.");
   }));
   byId("cloudVerifyCode").addEventListener("click", run(async () => {
     const address = email.value.trim();
@@ -211,7 +211,7 @@ window.initOniwireCloud = function initOniwireCloud({ utilsApi, serializeGraph, 
     session = data.session;
     renderSession();
     if(session) await refresh();
-    show(session ? "Signed in." : "Use an enabled test account to sign in.");
+    show(session ? "Signed in." : "Enter your email to sign in or create an account.");
   }
   setBusy(true);
   start().then(() => {

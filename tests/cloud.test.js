@@ -193,7 +193,7 @@ test("an account change while parsing a downloaded project prevents loading", as
   await assert.rejects(service.load(saved.project), /account changed/);
 });
 
-test("cloud login ignores URL sessions and still accepts email codes", async () => {
+test("cloud login enables signup, ignores URL sessions and accepts email codes", async () => {
   const elements = new Map();
   const element = id => {
     if(!elements.has(id)) elements.set(id, {
@@ -237,7 +237,7 @@ test("cloud login ignores URL sessions and still accepts email codes", async () 
   await element("cloudSendCode").handlers.click();
   await element("cloudVerifyCode").handlers.click();
   assert.equal(sent.email, "test@example.com");
-  assert.equal(sent.options.shouldCreateUser, false);
+  assert.equal(sent.options.shouldCreateUser, true);
   assert.equal(verified.email, "test@example.com");
   assert.equal(verified.token, "123456");
   assert.equal(verified.type, "email");
