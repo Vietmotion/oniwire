@@ -106,7 +106,9 @@ window.createOniwireUtilsApi = function createOniwireUtilsApi(deps){
 	const {
 		serializeGraph,
 		loadGraph,
-		toast
+		toast,
+		setActiveProjectName,
+		getProjectGeneration
 	} = deps;
 
 	const INDEX_KEY = "visual-node-app:saves:index";
@@ -214,6 +216,7 @@ window.createOniwireUtilsApi = function createOniwireUtilsApi(deps){
 		if(!name){ toast("Name your project first."); return; }
 
 		const payload = serializeGraph();
+		const generation = getProjectGeneration?.();
 		payload.name = name;
 		payload.savedAt = new Date().toISOString();
 
@@ -232,6 +235,7 @@ window.createOniwireUtilsApi = function createOniwireUtilsApi(deps){
 		refreshProjectList(name);
 		const nameInput = document.getElementById("projectName");
 		if(nameInput) nameInput.value = name;
+		if(generation === getProjectGeneration?.()) setActiveProjectName?.(name);
 		toast(`Saved: ${name} ✅`);
 	}
 
@@ -254,6 +258,7 @@ window.createOniwireUtilsApi = function createOniwireUtilsApi(deps){
 			refreshProjectList(name);
 			const nameInput = document.getElementById("projectName");
 			if(nameInput) nameInput.value = name;
+			setActiveProjectName?.(name);
 			toast(`Loaded: ${name} ✅`);
 		}catch(e){
 			console.error(e);

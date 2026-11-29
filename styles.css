@@ -22,21 +22,70 @@
   --nodeZoomComp: 1;
 }
 
-.cloudPanel, .cloudPanel > div, .cloudPanel #cloudSignedIn, .cloudPanel #cloudSignedOut{
-  display: grid;
-  gap: 7px;
-}
-.cloudPanel[hidden], .cloudPanel [hidden]{ display: none !important; }
+.cloudPanel [hidden], #cloudOpen[hidden], #cloudShortcuts[hidden]{ display: none !important; }
 .cloudPanel{
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
+  width: min(820px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  box-sizing: border-box;
+  padding: 22px;
+  color: var(--text);
+  background: #141a22;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow: auto;
+  color-scheme: dark;
 }
+.cloudPanel:not([open]){ display:none; }
+.cloudPanel::backdrop{ background: rgba(3,6,10,.72); }
+.cloudHeader, .cloudAccountBar, .cloudSectionTitle{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.cloudHeader{ padding-bottom:16px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+.cloudHeaderActions{ display:flex; align-items:center; gap:12px; margin-left:auto; min-width:0; }
+.cloudHeader h2{ margin:0; font-size:18px; }
+.cloudHeader p, .cloudAuth p, .cloudDeleteOptions p, .cloudSave p{ margin:5px 0 0; font-size:12px; color:var(--muted); }
+.cloudAccountBar{ gap:8px; min-width:0; }
+#cloudAccount{ max-width:min(220px, 40vw); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.cloudAuth{ display:grid; gap:9px; max-width:360px; padding:16px 0; }
+.cloudAuthRow{ display:flex; gap:8px; align-items:center; }
+.cloudBrowser{ display:grid; grid-template-columns:minmax(160px, .7fr) minmax(0, 1.5fr); gap:18px; padding-top:16px; }
+.cloudFolders, .cloudProjects, .cloudDeleteOptions, .cloudMoveOptions, .cloudSave{ display:grid; align-content:start; gap:9px; min-width:0; }
+.cloudFolders{ padding-right:18px; border-right:1px solid var(--line); }
+.cloudPanel select[size]{ width:100%; height:clamp(180px, 34vh, 300px); padding:4px; background-image:none; }
+.cloudPanel select[size] option{ padding:8px; border-radius:4px; }
+.cloudPanel select[size] option:checked{ background:#243a58; color:#e1edff; }
+.cloudPanel, .cloudPanel select[size]{ scrollbar-width:thin; scrollbar-color:rgba(170,185,205,.3) transparent; }
+.cloudPanel::-webkit-scrollbar, .cloudPanel select[size]::-webkit-scrollbar{ width:6px; }
+.cloudPanel::-webkit-scrollbar-track, .cloudPanel select[size]::-webkit-scrollbar-track{ background:transparent; }
+.cloudPanel::-webkit-scrollbar-thumb, .cloudPanel select[size]::-webkit-scrollbar-thumb{ background:rgba(170,185,205,.3); border-radius:999px; }
+.cloudPanel::-webkit-scrollbar-thumb:hover, .cloudPanel select[size]::-webkit-scrollbar-thumb:hover{ background:rgba(170,185,205,.5); }
+.cloudPanel input, .cloudPanel select{ min-width:0; width:100%; box-sizing:border-box; }
+.cloudPanel input[type="email"]{ padding:8px 10px; border:1px solid rgba(255,255,255,.12); border-radius:6px; background:rgba(0,0,0,.35); color:var(--text); font:inherit; }
+.cloudActions, .cloudMove, .cloudSave > div{ display:flex; gap:7px; }
+.cloudActions{ justify-content:flex-end; }
+.cloudPanel button.cloudIconBtn{ display:inline-flex; align-items:center; justify-content:center; flex:0 0 34px; width:34px; height:34px; padding:0; }
+.cloudIconBtn svg{ width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; }
+.cloudPanel button.cloudIconBtn:focus-visible{ outline:2px solid #8dbbff; outline-offset:2px; }
+.cloudPanel button.cloudIconBtn:disabled{ opacity:.35; cursor:not-allowed; }
+#cloudLoad, #cloudCreate{ background:rgba(83,126,228,.25); border-color:rgba(122,167,255,.4); color:#d7e8ff; }
+.cloudMove{ align-items:center; }
+.cloudMove select{ flex:1; width:auto; }
+.cloudMoveOptions{ padding:12px; background:rgba(0,0,0,.15); border:1px solid var(--line); border-radius:6px; }
+.cloudMoveOptions strong{ font-size:12px; overflow-wrap:anywhere; }
+.cloudSave{ padding-top:12px; border-top:1px solid var(--line); }
+.cloudSave > div{ align-items:center; flex-wrap:wrap; }
+.cloudSave > div input{ flex:1 1 180px; }
+.cloudDeleteOptions{ padding:10px; border:1px solid rgba(255,107,107,.35); border-radius:6px; }
 .cloudPanel label, #cloudAccount, #cloudStatus{
   font-size: 12px;
   color: var(--muted);
 }
 #cloudStatus{ white-space: pre-wrap; overflow-wrap: anywhere; }
+#cloudStatus:not(:empty){ padding-top:12px; }
+@media (max-width: 600px){
+  .cloudBrowser{ grid-template-columns:1fr; }
+  .cloudFolders{ padding-right:0; border-right:0; }
+}
 
   /* ===== Better Node Dropdown Styling ===== */
   select#nodeType{
@@ -547,9 +596,15 @@ body{
 .app.leftCollapsed .left .leftQuickActions{
   border-bottom: none;
   padding: 8px 6px 10px;
+  display: flex;
   flex-direction: column;
   gap: 8px;
 }
+.app.leftCollapsed .leftActionRow{ display:flex; flex-direction:column; }
+.app.leftCollapsed .leftActionRow button{ flex:none; width:40px; min-width:0; padding:0; font-size:11px; }
+.app.leftCollapsed .newProjectBtn{ width:40px; height:32px; padding:0; font-size:11px; }
+.app.leftCollapsed .addNodeBtn{ width:32px; min-width:32px; height:32px; padding:0; }
+.app.leftCollapsed .addNodeLabel, .app.leftCollapsed .addNodeBtn kbd{ display:none; }
 
 .rowSplitter{
   position: absolute;
@@ -623,6 +678,9 @@ body{
   background: rgba(0,0,0,.18);
   gap:10px;
 }
+.previewProjectTitle{ display:flex; align-items:center; gap:8px; min-width:0; flex:0 1 auto; max-width:240px; }
+#previewProjectName{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.previewProjectTitle .pill{ flex-shrink:0; }
 
 .logoFrame {
   width: 22px;
@@ -741,20 +799,27 @@ select option{
   grid-column: 1;
   grid-row: 1 / span 2;
   background: rgba(255,255,255,.02);
-    
+  padding-bottom:64px;
 }
 
-.left .content{ display:flex; flex-direction:column; gap:12px; }
+.left .content{ display:flex; flex-direction:column; gap:12px; flex:1; }
+.left .content > *{ flex-shrink:0; }
+.left .utilityActions{ margin-top:auto; }
+.app.leftCollapsed .leftQuickActions{ margin-top:auto; }
 
 .leftQuickActions{
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   justify-content: center;
   gap: 8px;
   padding: 10px 12px;
-  border-bottom: 1px solid var(--line);
+  flex-shrink:0;
+  border-top: 1px solid var(--line);
   background: rgba(0,0,0,.14);
 }
+.leftActionRow{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; }
+.leftActionRow button{ width:100%; height:32px; min-width:0; }
 
 .leftQuickBtn{
   width: 32px;
@@ -767,6 +832,47 @@ select option{
   font-size: 15px;
   line-height: 1;
 }
+.leftQuickActions .addNodeBtn{
+  grid-column:1 / -1;
+  width:100%;
+  height:44px;
+  justify-content:flex-start;
+  gap:10px;
+  padding:0 12px;
+  border-color:rgba(122,167,255,.55);
+  background:rgba(83,126,228,.32);
+  font-weight:700;
+}
+.addNodeBtn > span:first-child{ font-size:22px; }
+.addNodeBtn kbd{ margin-left:auto; color:rgba(255,255,255,.65); font:11px var(--sans); }
+.leftQuickActions .leftActionRow button.cloudAvatar{
+  width:32px;
+  height:32px;
+  min-width:32px;
+  padding:0;
+  justify-self:center;
+  align-self:center;
+  border-radius:50%;
+}
+.leftQuickActions .cloudAvatar.signedIn{
+  color:#d7e8ff;
+  border-color:#8dbbff;
+  background:rgba(83,126,228,.4);
+  box-shadow:0 0 10px rgba(122,167,255,.4), inset 0 0 6px rgba(122,167,255,.18);
+}
+.app.leftCollapsed .leftQuickActions .addNodeBtn{ width:32px; height:32px; padding:0; justify-content:center; }
+.localSectionBody{ display:grid; gap:8px; padding-top:8px; }
+.sectionHeading{ position:relative; display:flex; flex-direction:column; gap:2px; margin:4px 0; padding-right:20px; cursor:pointer; list-style:none; }
+.sectionHeading::-webkit-details-marker{ display:none; }
+.sectionHeading::after{ content:"+"; position:absolute; right:0; top:0; color:var(--muted); }
+.localSection[open] .sectionHeading::after{ content:"-"; }
+.sectionHeading strong{ font-size:13px; }
+.sectionHeading span{ color:var(--muted); font-size:11px; }
+.localActions, .utilityActions{ display:flex; gap:6px; }
+.localActions button{ flex:1; min-width:0; padding:8px 4px; }
+.utilityActions{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); border-bottom:1px solid var(--line); padding-bottom:12px; }
+.utilityActions button{ min-width:0; color:var(--muted); background:transparent; padding:6px 2px; white-space:nowrap; }
+.srOnly{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
 
 .menuGrid{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
 .menuTile{

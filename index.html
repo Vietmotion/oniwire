@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="A node-based tool for image editing and vector design. Motion features are in development.">
   <meta name="twitter:image" content="https://oniwire.app/og-image.png?v=20261128-logo">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20260704">
-  <link rel="stylesheet" href="styles.css?v=20261128-package">
+  <link rel="stylesheet" href="styles.css?v=20261129-project-title">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Poppins:wght@100;200;300;400;500;600;700;800;900&family=Montserrat:wght@100;200;300;400;500;600;700;800;900&family=Roboto:wght@100;300;400;500;700;900&family=Open+Sans:wght@300;400;500;600;700;800&family=Lato:wght@100;300;400;700;900&family=Nunito:wght@200;300;400;500;600;700;800;900&family=Raleway:wght@100;200;300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&family=Merriweather:wght@300;400;700;900&family=Source+Sans+3:wght@200;300;400;500;600;700;800;900&family=Ubuntu:wght@300;400;500;700&family=Work+Sans:wght@100;200;300;400;500;600;700;800;900&family=DM+Sans:wght@100;200;300;400;500;600;700;800;900&family=Manrope:wght@200;300;400;500;600;700;800&family=Mulish:wght@200;300;400;500;600;700;800;900&family=Oswald:wght@200;300;400;500;600;700&family=Bebas+Neue&family=Fira+Sans:wght@100;200;300;400;500;600;700;800;900&family=PT+Sans:wght@400;700&family=Noto+Sans:wght@100;200;300;400;500;600;700;800;900&family=Quicksand:wght@300;400;500;600;700&family=Rubik:wght@300;400;500;600;700;800;900&family=Karla:wght@200;300;400;500;600;700;800&family=Inconsolata:wght@200;300;400;500;600;700;800;900&display=swap">
@@ -38,19 +38,6 @@
     --nx: 0px;
     --ny: 0px;
     --nz: 1;
-    }
-
-    #btnLayoutMenu{
-      width:32px;
-      min-width:32px;
-      height:32px;
-      padding:0;
-      line-height:1;
-      font-size:15px;
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      margin:0;
     }
 
     .layoutHoldMenu{
@@ -138,7 +125,7 @@
   <script src="scripts/nodes/reroute.js"></script>
   <script src="scripts/nodes-clone-composite.js?v=20261128-package"></script>
   <script src="scripts/nodes.js?v=20261127"></script>
-  <script src="scripts/utils.js?v=20261129-cloud-package"></script>
+  <script src="scripts/utils.js?v=20261129-project-title"></script>
   <script src="scripts/package-graph.js?v=20261128"></script>
   <script src="scripts/package-evaluate.js"></script>
   <script src="scripts/package-cache.js"></script>
@@ -147,8 +134,8 @@
   <script src="scripts/package-inside-editor.js?v=20261128-package2"></script>
   <script src="scripts/package-ui.js?v=20261128-package3"></script>
   <script src="scripts/cloud-config.js"></script>
-  <script src="scripts/cloud-service.js"></script>
-  <script src="scripts/cloud-ui.js?v=20261129-signup"></script>
+  <script src="scripts/cloud-service.js?v=20261129-cloud-browser"></script>
+  <script src="scripts/cloud-ui.js?v=20261129-save-shortcut"></script>
 </head>
 <body>
   <div class="app inspectorExpanded">
@@ -162,70 +149,132 @@
           <button id="btnToggleLeftPanel" aria-pressed="true" aria-label="Expand left panel" title="Expand left panel">></button>
         </div>
       </div>
-      <div class="leftQuickActions" aria-label="Quick actions">
-        <button id="btnAddNode" class="leftQuickBtn" type="button" aria-label="Add node" title="Add node (Tab)">+</button>
-        <button id="btnLayoutMenu" class="leftQuickBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Layout options" title="Hold left-click for layout options">▦</button>
-        <button id="btnQuickUndo" class="leftQuickBtn" type="button" aria-label="Undo" title="Undo (Ctrl/Cmd + Z)">&#8630;</button>
-        <button id="btnQuickRedo" class="leftQuickBtn" type="button" aria-label="Redo" title="Redo (Ctrl/Cmd + Shift + R)">&#8631;</button>
-        <button id="btnQuickSave" class="leftQuickBtn" type="button" aria-label="Save" title="Save (Ctrl/Cmd + S)">&#128190;</button>
-      </div>
       <div class="content">
-        <div class="menuGrid">
-          <div class="menuTile" id="btnNew">New</div>
-          <div class="menuTile" id="btnImport">Import</div>
-          <div class="menuTile" id="btnExport">Export</div>
-          <div class="menuTile" id="btnHelp">Help</div>
-          <div class="menuTile" id="btnClearCache">Clear Cache</div>
-          <div class="menuTile" id="btnSettings">⚙ Settings</div>
+        <div class="utilityActions">
+          <button type="button" id="btnHelp">Help</button>
+          <button type="button" id="btnSettings">Settings</button>
+          <button type="button" id="btnClearCache">Clear cache</button>
         </div>
-
-        <div style="display:grid; gap:10px;">
-          <input id="projectName" type="text" placeholder="Project name (e.g. My Shot 01)" />
-
-          <div style="display:flex; gap:10px;">
-            <button id="btnSaveNamed" style="flex:1;">Save</button>
-            <button id="btnLoadNamed" style="flex:1;">Load</button>
+        <details class="localSection" open>
+          <summary class="sectionHeading"><strong id="localProjectsTitle">Local projects</strong><span>On this device</span></summary>
+          <div class="localSectionBody">
+          <div class="localActions">
+            <button type="button" id="btnImport">Import</button>
+            <button type="button" id="btnExport">Export</button>
           </div>
-
+          <label class="srOnly" for="projectName">Local project name</label>
+          <input id="projectName" type="text" placeholder="Project name" />
+          <div class="localActions">
+            <button id="btnSaveNamed" type="button">Save</button>
+            <button id="btnLoadNamed" type="button">Load</button>
+          </div>
+          <label class="srOnly" for="projectList">Saved local projects</label>
           <select id="projectList"></select>
-
-          <div style="display:flex; gap:10px;">
-            <button id="btnDeleteProject" class="danger" style="flex:1;">Delete</button>
+          <button type="button" id="btnDeleteProject" class="danger">Delete local project</button>
           </div>
+        </details>
+      </div>
+      <div class="leftQuickActions" aria-label="Quick actions">
+        <button type="button" id="btnNew" class="newProjectBtn" aria-label="New project" title="Start a new canvas for local or cloud saving">New</button>
+        <div class="leftActionRow" aria-label="Layout and history">
+          <button id="btnLayoutMenu" class="leftQuickBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Layout options" title="Hold left-click for layout options">▦</button>
+          <button id="btnQuickUndo" class="leftQuickBtn" type="button" aria-label="Undo" title="Undo (Ctrl/Cmd + Z)">&#8630;</button>
+          <button id="btnQuickRedo" class="leftQuickBtn" type="button" aria-label="Redo" title="Redo (Ctrl/Cmd + Shift + R)">&#8631;</button>
         </div>
-        <section id="cloudPanel" class="cloudPanel" hidden aria-label="Online projects">
-          <strong>Online projects</strong>
-          <div id="cloudSignedOut">
-            <label for="cloudEmail">Email</label>
-            <input id="cloudEmail" type="email" autocomplete="email" placeholder="you@example.com" />
-            <button type="button" id="cloudSendCode">Send login code</button>
-            <label for="cloudCode">Email code</label>
-            <input id="cloudCode" type="text" inputmode="numeric" autocomplete="one-time-code" />
-            <button type="button" id="cloudVerifyCode">Sign in</button>
-          </div>
-          <div id="cloudSignedIn" hidden>
-            <div id="cloudAccount"></div>
-            <button type="button" id="cloudSignOut">Sign out</button>
-            <label for="cloudProjectName">Online project name</label>
-            <input id="cloudProjectName" type="text" maxlength="120" placeholder="Project name" />
-            <button type="button" id="cloudCreate">Save current as new online project</button>
-            <button type="button" id="cloudCopyLocal">Copy selected local project online</button>
-            <label for="cloudProjectList">Online projects</label>
-            <select id="cloudProjectList"></select>
-            <button type="button" id="cloudRefresh">Refresh online list</button>
-            <button type="button" id="cloudLoad">Load selected online project</button>
-            <button type="button" id="cloudUpdate">Update selected online project</button>
-            <button type="button" id="cloudDelete" class="danger">Delete selected online project</button>
-          </div>
-          <div id="cloudStatus" role="status" aria-live="polite"></div>
-        </section>
+        <div id="cloudShortcuts" class="leftActionRow" aria-label="Cloud projects" hidden>
+          <button id="cloudOpen" class="leftQuickBtn cloudAvatar" type="button" aria-label="Account and cloud projects" aria-haspopup="dialog" title="Account and cloud projects" hidden>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1a7 7 0 0 1 14 0v1"/></svg>
+          </button>
+          <button id="cloudQuickSave" type="button" title="Save a new cloud project" aria-keyshortcuts="Control+s Meta+s">Save</button>
+          <button id="cloudQuickSaveAs" type="button" aria-haspopup="dialog" title="Save a new copy as a cloud project">Save as</button>
+        </div>
+        <button id="btnAddNode" class="leftQuickBtn addNodeBtn" type="button" aria-label="Add node" title="Add node (Tab)"><span aria-hidden="true">+</span><span class="addNodeLabel">Add node</span><kbd>Tab</kbd></button>
       </div>
     </section>
+
+    <dialog id="cloudPanel" class="cloudPanel" aria-labelledby="cloudTitle">
+      <header class="cloudHeader">
+        <div><h2 id="cloudTitle">Load project</h2><p id="cloudSubtitle">Choose a folder and load a project</p></div>
+        <div class="cloudHeaderActions">
+          <div id="cloudAccountBar" class="cloudAccountBar" hidden>
+            <span id="cloudAccount"></span>
+            <button type="button" id="cloudSignOut" class="cloudIconBtn" aria-label="Sign out" title="Sign out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v16h5M14 8l4 4-4 4M8 12h12"/></svg></button>
+          </div>
+          <button type="button" id="cloudClose" class="cloudIconBtn" aria-label="Close cloud workspace" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        </div>
+      </header>
+      <div id="cloudSignedOut" class="cloudAuth">
+        <p>Sign in or create an account with your email.</p>
+        <label for="cloudEmail">Email</label>
+        <div class="cloudAuthRow">
+          <input id="cloudEmail" type="email" autocomplete="email" placeholder="you@example.com" />
+          <button type="button" id="cloudSendCode" class="cloudIconBtn" aria-label="Send email code" title="Send email code"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></button>
+        </div>
+        <label for="cloudCode">Email code</label>
+        <div class="cloudAuthRow">
+          <input id="cloudCode" type="text" inputmode="numeric" autocomplete="one-time-code" />
+          <button type="button" id="cloudVerifyCode" class="cloudIconBtn" aria-label="Sign in with email code" title="Sign in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h5v16h-5M10 8l4 4-4 4M3 12h11"/></svg></button>
+        </div>
+      </div>
+      <div id="cloudSignedIn" hidden>
+        <div class="cloudBrowser">
+          <section class="cloudFolders" aria-label="Folders">
+            <div class="cloudSectionTitle"><strong>Folders</strong><button type="button" id="cloudFolderCreate" class="cloudIconBtn" aria-label="New folder" title="New folder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5h6l2 2h10v13H3ZM12 10v7M8.5 13.5h7"/></svg></button></div>
+            <label class="srOnly" for="cloudFolderList">Choose folder</label>
+            <select id="cloudFolderList" size="7"></select>
+            <div class="cloudActions">
+              <button type="button" id="cloudFolderRename" class="cloudIconBtn" aria-label="Rename folder" title="Rename folder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 12-12 4 4L8 20H4ZM13 7l4 4"/></svg></button>
+              <button type="button" id="cloudFolderDelete" class="cloudIconBtn danger" aria-label="Delete folder" title="Delete folder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg></button>
+            </div>
+            <div id="cloudFolderDeleteOptions" class="cloudDeleteOptions" hidden>
+              <p>Move projects before deleting, or delete them permanently.</p>
+              <label for="cloudDeleteDestination">Move projects to</label>
+              <select id="cloudDeleteDestination"></select>
+              <div class="cloudActions">
+                <button type="button" id="cloudFolderMoveDelete" class="cloudIconBtn" aria-label="Move projects and delete folder" title="Move projects and delete folder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5h6l2 2h10v13H3M7 13h10m-4-4 4 4-4 4"/></svg></button>
+                <button type="button" id="cloudFolderDeleteAll" class="cloudIconBtn danger" aria-label="Permanently delete folder and projects" title="Permanently delete folder and projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 4 6 7m0-7-6 7"/></svg></button>
+                <button type="button" id="cloudFolderDeleteCancel" class="cloudIconBtn" aria-label="Cancel folder deletion" title="Cancel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+              </div>
+            </div>
+          </section>
+          <section class="cloudProjects" aria-label="Projects">
+            <div class="cloudSectionTitle"><strong id="cloudFolderTitle">Projects</strong><button type="button" id="cloudRefresh" class="cloudIconBtn" aria-label="Refresh projects" title="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 14-2l1 6M4 12l1 6a8 8 0 0 0 14-2"/></svg></button></div>
+            <label class="srOnly" for="cloudProjectList">Projects in selected folder</label>
+            <select id="cloudProjectList" size="7"></select>
+            <div id="cloudLoadActions" class="cloudActions">
+              <button type="button" id="cloudLoad" class="cloudIconBtn" aria-label="Load selected project" title="Load selected project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6"/></svg></button>
+              <button type="button" id="cloudMoveToggle" class="cloudIconBtn" aria-label="Move selected project" title="Move selected project" aria-expanded="false" aria-controls="cloudMoveOptions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5h6l2 2h10v13H3M7 13h10m-4-4 4 4-4 4"/></svg></button>
+              <button type="button" id="cloudDelete" class="cloudIconBtn danger" aria-label="Delete selected project" title="Delete selected project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg></button>
+            </div>
+            <div id="cloudMoveOptions" class="cloudMoveOptions" hidden>
+              <strong id="cloudMoveTitle">Move project</strong>
+              <label for="cloudMoveDestination">Destination folder</label>
+              <div class="cloudMove">
+                <select id="cloudMoveDestination"></select>
+                <button type="button" id="cloudMove" class="cloudIconBtn" aria-label="Confirm move" title="Confirm move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button>
+                <button type="button" id="cloudMoveCancel" class="cloudIconBtn" aria-label="Cancel move" title="Cancel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+              </div>
+            </div>
+            <div id="cloudSave" class="cloudSave" hidden>
+              <label for="cloudProjectName">Save current canvas as</label>
+              <div>
+                <input id="cloudProjectName" type="text" maxlength="120" placeholder="Project name" />
+                <button type="button" id="cloudCreate" class="cloudIconBtn" aria-label="Save as new project in selected folder" title="Save as new project in selected folder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3ZM7 3v6h10V3M7 21v-8h10v8"/></svg></button>
+                <button type="button" id="cloudUpdate" class="cloudIconBtn" aria-label="Replace selected project with current canvas" title="Replace selected project with current canvas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 14-2l1 6M4 12l1 6a8 8 0 0 0 14-2"/></svg></button>
+                <button type="button" id="cloudCopyLocal" class="cloudIconBtn" aria-label="Copy selected local project to selected folder" title="Copy selected local project to selected folder"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg></button>
+              </div>
+              <p>Choose a folder for a new save, or select an existing project to replace it.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div id="cloudStatus" role="status" aria-live="polite"></div>
+    </dialog>
 
     <!-- PREVIEW (Center Top) -->
     <section class="panel preview">
       <div class="hdr">
-        <div class="title">Preview <span class="pill" id="previewOutputBadge">16:9</span></div>
+        <div class="title previewProjectTitle"><span id="previewProjectName" title="Untitled">Untitled</span><span class="pill" id="previewOutputBadge">16:9</span></div>
         <div class="btns" style="flex:1; justify-content:flex-start;">
           <label style="display:flex; align-items:center; gap:8px; font-size:12px; color:var(--muted);">
             Screen
@@ -3807,10 +3856,21 @@
   const toast = window.createOniwireToast({ toastEl, state, durationMs: 3200 });
   window.bindOniwireGlobalErrorHandlers({ toast });
 
+let cloudProjectUi = null;
+let activeProjectName = "";
+let activeProjectGeneration = 0;
+function setActiveProjectName(name){
+  activeProjectName = String(name || "").trim();
+  const label = document.getElementById("previewProjectName");
+  label.textContent = activeProjectName || "Untitled";
+  label.title = label.textContent;
+}
 const utilsApi = window.createOniwireUtilsApi({
   serializeGraph,
   loadGraph,
-  toast
+  toast,
+  setActiveProjectName,
+  getProjectGeneration: () => activeProjectGeneration
 });
 
 const getSaveIndex = utilsApi.getSaveIndex;
@@ -3836,11 +3896,13 @@ const previewOutputBadge = document.getElementById("previewOutputBadge");
 utilsApi.bindProjectButtons();
 
 if(!packageInsideMode && typeof window.initOniwireCloud === "function") try {
-window.initOniwireCloud({
+cloudProjectUi = window.initOniwireCloud({
   utilsApi,
   serializeGraph,
   loadGraph,
   pushHistory,
+  toast,
+  setActiveProjectName,
   validateGraph: (graph) => {
     if(!window.oniwireHasSafeProjectIds(graph) || !Array.isArray(graph.wires)) return false;
     const ids = new Set();
@@ -6163,6 +6225,7 @@ const HELP_GENERAL_PAGES = {
           <li><kbd>Ctrl/Cmd + Shift + R</kbd> redo the last undone action.</li>
           <li><kbd>Ctrl/Cmd + C</kbd> copy selected node(s).</li>
           <li><kbd>Ctrl/Cmd + V</kbd> paste copied node(s).</li>
+          <li><kbd>Ctrl/Cmd + S</kbd> save the current cloud project, or open the save view for a new project.</li>
           <li><kbd>Delete</kbd> / <kbd>Backspace</kbd> delete selected node(s) or selected Pen points.</li>
           <li><kbd>B</kbd> toggle bypass on selected node(s).</li>
           <li><kbd>I</kbd> open the color picker (eyedropper).</li>
@@ -13105,11 +13168,17 @@ async function evaluate(){
   }
 
   function handleSaveAction(){
+    if(cloudProjectUi) return cloudProjectUi.save();
     const name = document.getElementById("projectName")?.value;
-    saveNamed(name);
+    return saveNamed(name);
   }
 
   window.addEventListener("keydown", (e) => {
+    if((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "s"){
+      e.preventDefault();
+      if(!e.repeat) handleSaveAction();
+      return;
+    }
     if(helpVisible) return;
 
     // Protect current graph from accidental browser reload.
@@ -13131,17 +13200,6 @@ async function evaluate(){
       e.preventDefault();
       handleRedoAction();
       return;
-    }
-
-    if((e.ctrlKey || e.metaKey) && !e.shiftKey){
-      const key = e.key.toLowerCase();
-
-      if(key === "s"){
-        if(isTypingTarget(e.target)) return;
-        e.preventDefault();
-        handleSaveAction();
-        return;
-      }
     }
 
     if(e.code !== "Space") return;
@@ -13696,6 +13754,7 @@ async function evaluate(){
 
 function serializeGraph(){
   return {
+    name: activeProjectName,
     version: "0.2.1",
     nextId: state.nextId,
     nextGroupId: state.nextGroupId,
@@ -14301,6 +14360,8 @@ function loadGraph(data){
   }
   if(!window.oniwireHasSafeProjectIds(data)) throw new Error("Invalid project identifiers; your current work was not changed.");
 
+  cloudProjectUi?.resetSaveTarget();
+  activeProjectGeneration++;
   state.nodes.clear();
   state.groups.clear();
   state.wires = [];
@@ -14367,6 +14428,7 @@ function loadGraph(data){
   render();
   evaluateAndRender();
   renderInspector();
+  setActiveProjectName(data.name);
   toast("Loaded OK");
 }
 
@@ -14446,7 +14508,7 @@ function loadGraph(data){
     if(isTypingTarget(e.target)) return;
     const key = String(e.key || "").toLowerCase();
     const blocked = key === "f12"
-      || (e.ctrlKey && !e.shiftKey && (key === "s" || key === "u" || key === "p"))
+      || (e.ctrlKey && !e.shiftKey && (key === "u" || key === "p"))
       || (e.ctrlKey && e.shiftKey && (key === "i" || key === "j" || key === "c"));
     if(!blocked) return;
     e.preventDefault();
@@ -14775,6 +14837,9 @@ function loadGraph(data){
   }
 
   function resetGraph(){
+    cloudProjectUi?.resetSaveTarget();
+    activeProjectGeneration++;
+    setActiveProjectName("");
     try{
       state.nodes.clear();
       state.groups.clear();

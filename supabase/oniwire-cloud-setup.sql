@@ -1,6 +1,27 @@
 -- Run only in a new, dedicated Supabase test project.
 begin;
 
+create table public.oniwire_cloud_folders (
+  id uuid primary key,
+  owner_id uuid not null references auth.users(id) on delete cascade,
+  name text not null check (char_length(btrim(name)) between 1 and 120),
+  unique (owner_id, id),
+  unique (owner_id, name)
+);
+
+alter table public.oniwire_cloud_folders enable row level security;
+revoke all on public.oniwire_cloud_folders from public, anon, authenticated;
+grant select, insert, update, delete on public.oniwire_cloud_folders to authenticated;
+create policy "Users read their folders" on public.oniwire_cloud_folders
+  for select to authenticated using ((select auth.uid()) = owner_id);
+create policy "Users create their folders" on public.oniwire_cloud_folders
+  for insert to authenticated with check ((select auth.uid()) = owner_id);
+create policy "Users update their folders" on public.oniwire_cloud_folders
+  for update to authenticated using ((select auth.uid()) = owner_id)
+  with check ((select auth.uid()) = owner_id);
+create policy "Users delete their folders" on public.oniwire_cloud_folders
+  for delete to authenticated using ((select auth.uid()) = owner_id);
+
 create table public.oniwire_cloud_projects (
   id uuid primary key,
   owner_id uuid not null references auth.users(id) on delete cascade,
@@ -9,8 +30,10 @@ create table public.oniwire_cloud_projects (
   object_path text generated always as
     (owner_id::text || '/' || id::text || '/' || revision::text || '.json') stored,
   size_bytes integer not null check (size_bytes between 1 and 50000000),
+  folder_id uuid,
   updated_at timestamptz not null default now(),
-  unique (owner_id, name)
+  unique (owner_id, name),
+  foreign key (owner_id, folder_id) references public.oniwire_cloud_folders (owner_id, id)
 );
 
 alter table public.oniwire_cloud_projects enable row level security;
