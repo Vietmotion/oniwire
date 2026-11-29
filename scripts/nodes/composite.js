@@ -6,7 +6,8 @@ window.createOniwireCompositeNodeDef = function createOniwireCompositeNodeDef({
   buildRampMaskUrl,
   buildGradientMaskUrl,
   buildShapeMaskUrl,
-  startLiveMaskUpdate
+  startLiveMaskUpdate,
+  getCanvasSize
 }){
   const compositeInvertStateByNode = new Map();
   const INVERT_REFRESH_MIN_INTERVAL_MS = 45;
@@ -258,7 +259,15 @@ window.createOniwireCompositeNodeDef = function createOniwireCompositeNodeDef({
         liveMaskHost.style.zIndex = "-1";
         liveMaskHost.setAttribute("aria-hidden", "true");
 
-        const liveMaskDriver = liveMaskEl.cloneNode(true);
+        let liveMaskDriver = liveMaskEl.cloneNode(true);
+        if(liveMaskEl.dataset?.packageCanvas === "true"){
+          const canvas = getCanvasSize();
+          const canvasDriver = document.createElement("div");
+          canvasDriver.style.width = `${canvas.width}px`;
+          canvasDriver.style.height = `${canvas.height}px`;
+          canvasDriver.appendChild(liveMaskDriver);
+          liveMaskDriver = canvasDriver;
+        }
         liveMaskDriver.style.position = "absolute";
         liveMaskDriver.style.inset = "0";
         liveMaskDriver.style.pointerEvents = "none";

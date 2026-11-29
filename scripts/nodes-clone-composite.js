@@ -8,7 +8,8 @@ window.createOniwireCloneCompositeNodeDefs = function createOniwireCloneComposit
     buildRampMaskUrl,
     buildGradientMaskUrl,
     buildShapeMaskUrl,
-    startLiveMaskUpdate
+    startLiveMaskUpdate,
+    getCanvasSize
   } = deps;
 
   const cloneCompositeNodes = {
@@ -21,7 +22,8 @@ window.createOniwireCloneCompositeNodeDefs = function createOniwireCloneComposit
       buildRampMaskUrl,
       buildGradientMaskUrl,
       buildShapeMaskUrl,
-      startLiveMaskUpdate
+      startLiveMaskUpdate,
+      getCanvasSize
     })
   };
 

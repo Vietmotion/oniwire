@@ -16,6 +16,18 @@ Some fonts and export-library fallbacks are loaded from external services. A net
 
 New Image, Generate Image, Generate Video, and Shape nodes start centered on the current output canvas, at approximately 58% of its size. Existing nodes and saved projects keep their positions and sizes.
 
+## Package
+
+Use **Add node** in the left panel to create a **Package** from **Operations**, then drag one or more existing nodes onto it. Alternatively, select nodes and choose **Package** using Tab search to pack them immediately. New Packages have one **Out** and no inputs. Include the source of every incoming wire, or disconnect that wire first; multiple outgoing wires are allowed only when they share the same source output. If a selection touches a group, select all its members. Cyclic graphs, bypassed nodes/groups, Output, Generate Image and Generate Video cannot be added.
+
+Double-click a Package, or select it and click **View Package** in the Inspector, to edit it in the Node Editor. Connect a node to **Package Output** to choose its result; this does not change the project's Output. Package Output's **Resolution** can match Main or use a custom width and height in pixels. A custom resolution defines a transparent canvas with its own coordinates and clips anything outside it. If no unambiguous result exists, choose it inside before connecting the Package outside. The breadcrumb's **Main** button saves the edit and returns; **Discard edits** abandons it after confirmation. **Unpack** restores nodes, connections and groups; moving the Package also moves its restored contents. Custom-resolution Packages cannot currently be unpacked or exported as animation JSON, embed JS, SVG or Lottie without first switching to **Match Main**, because those operations cannot yet preserve the custom canvas. Switching to Match Main may change the result. Remove a Package from any outer group before unpacking. Older Packages retain their existing ports and connections; unpack an older Package with connected ports before adding more nodes. Copying, duplicating, nesting, and bypassing Packages are not supported. Embedded image data remains in the project.
+
+Selected nodes can be copied between Main and a Package in the same open tab, including wires between selected nodes. Copying the nodes out does not preserve a Package's custom canvas or clipping. If the tab is reloaded or closed, copy the nodes again.
+
+Cache is optional. Ramp-only Packages and static layers made from Color, Gradient, Ramp, Reroute, Shape, embedded Image, Clone, unmasked Composite, unmasked Blur, Glow and ColorCorrect are supported when no external inputs or internal masks are connected. One connected output may feed Output, Glow, Clone, ColorCorrect, Transform or Blur's `in`, or a Composite layer input. Other downstream connections and multiple outputs are recomputed. Images must be embedded static PNG or JPEG, with a data URL no larger than 64 MiB; APNG, GIF, WebP, external URLs and other formats are recomputed. Layers whose expanded image references exceed 128 MiB are also recomputed. The cache stores image references, not copies of image data; the project must retain the embedded images. Changes to image data invalidate the cache. Unsafe layers, animation and masks are recomputed.
+
+Choose **Browser** or **User folder** in the Package Inspector. Browser cache uses IndexedDB, is subject to browser storage quotas, and is not automatically cleaned up. Folder cache requires the File System Access API, a secure context and write permission; choose a dedicated cache folder and select it again after reopening. Oniwire does not automatically delete or overwrite existing cache entries in that folder: when its 512 MiB cache budget is full, remove unwanted cache files manually. A corrupt existing folder entry is not overwritten; remove that cache file manually to allow it to be rebuilt. Missing, inaccessible or corrupt cache is recomputed, with an error shown for access or corruption. Project saves retain the editable Package; supported animation JSON/embed, SVG and Lottie exports expand Match Main Packages to ordinary nodes. Other export-format limitations still apply.
+
 ## Kling generation (local preview)
 
 These experimental nodes use Kling Image 4.0 and a selection of Kling Video models. They require Node.js 18 or newer, a Kling API Key and an account eligible for the selected model. Image trial credits may not cover video, and video plans and prices can vary by model. In PowerShell, from the repository root:
@@ -50,11 +62,23 @@ Switching models automatically adjusts incompatible settings and reports the cha
 
 Connect `layer` to the graph and use the timeline; the clip loops if the project is longer. MP4 and PNG-sequence exports render the video frames. Graph preview and graph MP4 export are silent, even when the original has audio. Use **Download video** for the original MP4, including any generated audio.
 
-Video generation has not been tested with a real Kling account. Results are limited to MP4 files up to 30 MB and are embedded in saved projects, which can substantially increase project size and memory usage. Save the project and download the original promptly: Kling's result URLs expire. If a submission or download fails, check the shown task ID in Kling before retrying to avoid another charge. Lottie and the separate embed player do not support this node.
+Video generation has not been tested with a real Kling account. Results are limited to MP4 files up to 30 MB and are embedded in saved projects, which can substantially increase project size and memory usage; cloud projects have a separate 50 MB limit. Save the project and download the original promptly: Kling's result URLs expire. If a submission or download fails, check the shown task ID in Kling before retrying to avoid another charge. Lottie and the separate embed player do not support this node.
 
 Generation is not triggered by rendering or opening a project. No API calls or charges are made by the automated tests. The node can display previously saved results on the static GitHub Pages app, but generating there needs a separately deployed, authenticated backend. The local server is deliberately bound to `127.0.0.1` and is **not** a production/public server; do not expose it to the internet or share its port. Other programs or users on the same machine may be able to access the local service, so only run it on a trusted machine. Projects saved under the local server's origin are separate from those saved on GitHub Pages or a different local port.
 
 Official references: [Image 4.0 API](https://kling.ai/document-api/api/image/4-0/image-generation), [Video 3.0 text-to-video](https://kling.ai/document-api/api/video/3-0-omni/text-to-video), [image-to-video](https://kling.ai/document-api/api/video/3-0-omni/image-to-video), [authentication](https://kling.ai/document-api/api/get-started/authentication), and [Image 4.0 access requirements](https://kling.ai/document-api/api/usage-guide/kling-image-4-0).
+
+## Online projects (experimental private test)
+
+`scripts/cloud-config.js` points to the Supabase test project using its **publishable** key. These values are public browser configuration; never put a secret or service-role key, password, or email code in the app, repository, or chat. Two test accounts signed in, saved and loaded projects, and each saw only its own project in the app. A direct read test confirmed that one account could read its own project but not the other account's project row or file; an unauthenticated public-file request was also rejected. A live conflict test rejected a stale update and preserved the newer version. A simulated upload network failure reported an error and did not create a project. Not all failure or storage operations have been tested live; do not use online storage for important or sensitive projects yet.
+
+For a new test project, use the schema in `supabase/oniwire-cloud-setup.sql`. The existing partially configured test project was completed with `supabase/oniwire-cloud-complete-existing.sql`; do not rerun it or the new-project script on that project. Email authentication, a Magic Link email template containing `{{ .Token }}`, custom SMTP, disabled public signups, and an existing test user are also required. Client-side signup suppression is not a substitute for disabling signups in Supabase. Supabase's default email service is rate-limited and only supports eligible team addresses. See [email OTP](https://supabase.com/docs/guides/auth/auth-email-passwordless), [email templates](https://supabase.com/docs/guides/auth/auth-email-templates), and [custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp).
+
+Start the app on a local web server, then use **Online projects** to request a code and sign in. The online controls save the current canvas as a new snapshot, explicitly copy a selected local save, load, update, or delete an online project. Local and online projects are separate: signing in does not migrate local saves, and an online save does not update a local save. Loading replaces the current canvas after confirmation; save current work locally first. Concurrent online updates are rejected rather than silently overwriting a newer version.
+
+Sign-in uses the email code, not session tokens supplied in a URL. Imported and loaded projects must use node and group IDs containing only letters, digits, underscores, or hyphens; projects with other IDs are rejected before replacing the current canvas.
+
+Each serialized online project is limited to 50,000,000 bytes, including embedded images and fonts. Larger projects use resumable upload above 6,000,000 bytes. Upload or network failures may leave unreferenced files that count toward storage; cleanup failures are reported. Supabase plan quotas and inactivity restrictions also apply. Keep independent backups, as online saves are not a backup or version-history system.
 
 ## Project Layout
 
@@ -75,6 +99,7 @@ Run the core scene smoke test and inspect regression snapshot coverage with:
 npm run core:smoke
 npm run regression:status
 npm run test:kling
+npm run test:cloud
 ```
 
 ## GitHub Pages

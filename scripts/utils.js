@@ -24,7 +24,25 @@ window.bindOniwireGlobalErrorHandlers = function bindOniwireGlobalErrorHandlers(
 };
 
 window.oniwireEscapeAttr = function oniwireEscapeAttr(s){
-	return String(s).replaceAll('"','&quot;');
+	return String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+		.replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+};
+
+window.oniwireHasSafeProjectIds = function oniwireHasSafeProjectIds(graph){
+	const validId = id => (typeof id === "string" || (typeof id === "number" && Number.isFinite(id))) &&
+		/^[A-Za-z0-9_-]+$/.test(String(id));
+	const pending = [graph];
+	while(pending.length){
+		const current = pending.pop();
+		if(!current || !Array.isArray(current.nodes) ||
+			(current.groups !== undefined && !Array.isArray(current.groups))) return false;
+		if((current.groups || []).some(group => !group || !validId(group.id))) return false;
+		for(const node of current.nodes){
+			if(!node || !validId(node.id)) return false;
+			if(node.type === "Package" && node.params?.graph !== undefined) pending.push(node.params.graph);
+		}
+	}
+	return true;
 };
 
 window.oniwirePortKey = function oniwirePortKey(nodeId, kind, port){
@@ -239,7 +257,7 @@ window.createOniwireUtilsApi = function createOniwireUtilsApi(deps){
 			toast(`Loaded: ${name} ✅`);
 		}catch(e){
 			console.error(e);
-			toast("Load failed.");
+			toast(`Load failed: ${e.message}`);
 		}
 	}
 
@@ -283,7 +301,7 @@ window.createOniwireUtilsApi = function createOniwireUtilsApi(deps){
 				toast(`Imported: ${file.name} ✅`);
 			}catch(e){
 				console.error(e);
-				toast("Import failed (invalid JSON).");
+				toast(`Import failed: ${e.message}`);
 			}
 		};
 
@@ -321,6 +339,7 @@ window.createOniwireUtilsApi = function createOniwireUtilsApi(deps){
 		setSaveIndex,
 		keyFor,
 		refreshProjectList,
+		getProjectBlob,
 		saveNamed,
 		loadNamed,
 		deleteNamed,

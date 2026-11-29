@@ -9,7 +9,7 @@ window.createOniwireNodeMenuApi = function createOniwireNodeMenuApi(deps){
 
   const NODE_GROUPS = {
     generator: ["Color", "Gradient", "Particle", "Ramp", "Shape", "Text", "Image", "GenerateImage", "GenerateVideo", "Pen"],
-    operation: ["Transform", "Clone", "Composite", "Group", "ColorCorrect"],
+    operation: ["Transform", "Clone", "Composite", "Group", "Package", "ColorCorrect"],
     motion: ["MotionIn", "Motion", "MotionOut"],
     effect: ["Blur", "Erode", "Mirror", "Glow", "Curves", "Stylize"],
     output: ["Output"]

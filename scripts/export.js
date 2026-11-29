@@ -1,6 +1,7 @@
 window.createOniwireExportApi = function createOniwireExportApi(deps){
 	const {
 		serializeGraph,
+		serializeExportGraph = serializeGraph,
 		toast,
 		state,
 		previewBase
@@ -48,7 +49,7 @@ window.createOniwireExportApi = function createOniwireExportApi(deps){
 		const ratio = resolveOutputRatio(outNode);
 		const totalFrames = Math.round(duration * fps);
 
-		const payload = serializeGraph();
+		const payload = serializeExportGraph();
 		payload.name = name;
 
 		return {
@@ -917,9 +918,10 @@ window.createOniwireExportApi = function createOniwireExportApi(deps){
 		const w = Math.max(1, Math.round(previewBase.w));
 		const h = Math.max(1, Math.round(previewBase.h));
 
-		const nodesById = new Map(Array.from(state.nodes.values()).map(n => [String(n.id), n]));
+		const exportGraph = serializeExportGraph();
+		const nodesById = new Map(exportGraph.nodes.map(n => [String(n.id), n]));
 		const inboundByNode = new Map();
-		for(const wire of state.wires){
+		for(const wire of exportGraph.wires){
 			const toId = String(wire.to?.nodeId || "");
 			if(!inboundByNode.has(toId)) inboundByNode.set(toId, []);
 			inboundByNode.get(toId).push(wire);
@@ -2791,9 +2793,10 @@ window.createOniwireExportApi = function createOniwireExportApi(deps){
 			? Math.max(1, Math.round(Number(outNode.params?.customHeight) || 0))
 			: Math.max(1, Math.round(Number(previewBase?.h) || 720));
 
-		const nodesById = new Map(Array.from(state.nodes.values()).map(n => [String(n.id), n]));
+		const exportGraph = serializeExportGraph();
+		const nodesById = new Map(exportGraph.nodes.map(n => [String(n.id), n]));
 		const inboundByNode = new Map();
-		for(const wire of state.wires){
+		for(const wire of exportGraph.wires){
 			const toId = String(wire.to?.nodeId || "");
 			if(!inboundByNode.has(toId)) inboundByNode.set(toId, []);
 			inboundByNode.get(toId).push(wire);

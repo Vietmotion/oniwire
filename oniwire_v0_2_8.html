@@ -4,8 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Oniwire (v0.2.8 | 2026-07-03 00:00)</title>
+  <meta name="description" content="A node-based tool for image editing and vector design. Motion features are in development.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://oniwire.app/">
+  <meta property="og:title" content="Oniwire - Visual Creation App">
+  <meta property="og:description" content="A node-based tool for image editing and vector design. Motion features are in development.">
+  <meta property="og:image" content="https://oniwire.app/og-image.png?v=20261128-logo">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Oniwire logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Oniwire - Visual Creation App">
+  <meta name="twitter:description" content="A node-based tool for image editing and vector design. Motion features are in development.">
+  <meta name="twitter:image" content="https://oniwire.app/og-image.png?v=20261128-logo">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20260704">
-  <link rel="stylesheet" href="styles.css?v=20261127-kling">
+  <link rel="stylesheet" href="styles.css?v=20261128-package">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Poppins:wght@100;200;300;400;500;600;700;800;900&family=Montserrat:wght@100;200;300;400;500;600;700;800;900&family=Roboto:wght@100;300;400;500;700;900&family=Open+Sans:wght@300;400;500;600;700;800&family=Lato:wght@100;300;400;700;900&family=Nunito:wght@200;300;400;500;600;700;800;900&family=Raleway:wght@100;200;300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&family=Merriweather:wght@300;400;700;900&family=Source+Sans+3:wght@200;300;400;500;600;700;800;900&family=Ubuntu:wght@300;400;500;700&family=Work+Sans:wght@100;200;300;400;500;600;700;800;900&family=DM+Sans:wght@100;200;300;400;500;600;700;800;900&family=Manrope:wght@200;300;400;500;600;700;800&family=Mulish:wght@200;300;400;500;600;700;800;900&family=Oswald:wght@200;300;400;500;600;700&family=Bebas+Neue&family=Fira+Sans:wght@100;200;300;400;500;600;700;800;900&family=PT+Sans:wght@400;700&family=Noto+Sans:wght@100;200;300;400;500;600;700;800;900&family=Quicksand:wght@300;400;500;600;700&family=Rubik:wght@300;400;500;600;700;800;900&family=Karla:wght@200;300;400;500;600;700;800&family=Inconsolata:wght@200;300;400;500;600;700;800;900&display=swap">
@@ -94,9 +108,9 @@
     }
   </style>
   <script src="vendor/html2canvas.min.js"></script>
-  <script src="scripts/export.js?v=20261126"></script>
-  <script src="scripts/node-menu.js?v=20261127"></script>
-  <script src="scripts/node-search.js?v=20261127"></script>
+  <script src="scripts/export.js?v=20261129-cloud-package"></script>
+  <script src="scripts/node-menu.js?v=20261129-cloud-package"></script>
+  <script src="scripts/node-search.js?v=20261128-package2"></script>
   <script src="scripts/nodes/color.js"></script>
   <script src="scripts/nodes/gradient.js"></script>
   <script src="scripts/nodes/particle.js?v=20260704"></script>
@@ -119,12 +133,22 @@
   <script src="scripts/nodes/curves.js"></script>
   <script src="scripts/nodes/stylize.js"></script>
   <script src="scripts/nodes/clone.js"></script>
-  <script src="scripts/nodes/composite.js?v=20260620b"></script>
+  <script src="scripts/nodes/composite.js?v=20261128-package"></script>
   <script src="scripts/nodes/output.js"></script>
   <script src="scripts/nodes/reroute.js"></script>
-  <script src="scripts/nodes-clone-composite.js"></script>
+  <script src="scripts/nodes-clone-composite.js?v=20261128-package"></script>
   <script src="scripts/nodes.js?v=20261127"></script>
-  <script src="scripts/utils.js"></script>
+  <script src="scripts/utils.js?v=20261129-cloud-package"></script>
+  <script src="scripts/package-graph.js?v=20261128"></script>
+  <script src="scripts/package-evaluate.js"></script>
+  <script src="scripts/package-cache.js"></script>
+  <script src="scripts/package-layer-cache.js"></script>
+  <script src="scripts/package-inside.js?v=20261128"></script>
+  <script src="scripts/package-inside-editor.js?v=20261128-package2"></script>
+  <script src="scripts/package-ui.js?v=20261128-package3"></script>
+  <script src="scripts/cloud-config.js"></script>
+  <script src="scripts/cloud-service.js"></script>
+  <script src="scripts/cloud-ui.js"></script>
 </head>
 <body>
   <div class="app inspectorExpanded">
@@ -139,6 +163,7 @@
         </div>
       </div>
       <div class="leftQuickActions" aria-label="Quick actions">
+        <button id="btnAddNode" class="leftQuickBtn" type="button" aria-label="Add node" title="Add node (Tab)">+</button>
         <button id="btnLayoutMenu" class="leftQuickBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Layout options" title="Hold left-click for layout options">▦</button>
         <button id="btnQuickUndo" class="leftQuickBtn" type="button" aria-label="Undo" title="Undo (Ctrl/Cmd + Z)">&#8630;</button>
         <button id="btnQuickRedo" class="leftQuickBtn" type="button" aria-label="Redo" title="Redo (Ctrl/Cmd + Shift + R)">&#8631;</button>
@@ -168,6 +193,32 @@
             <button id="btnDeleteProject" class="danger" style="flex:1;">Delete</button>
           </div>
         </div>
+        <section id="cloudPanel" class="cloudPanel" hidden aria-label="Online projects">
+          <strong>Online projects</strong>
+          <div id="cloudSignedOut">
+            <label for="cloudEmail">Email</label>
+            <input id="cloudEmail" type="email" autocomplete="email" placeholder="you@example.com" />
+            <button type="button" id="cloudSendCode">Send login code</button>
+            <label for="cloudCode">Email code</label>
+            <input id="cloudCode" type="text" inputmode="numeric" autocomplete="one-time-code" />
+            <button type="button" id="cloudVerifyCode">Sign in</button>
+          </div>
+          <div id="cloudSignedIn" hidden>
+            <div id="cloudAccount"></div>
+            <button type="button" id="cloudSignOut">Sign out</button>
+            <label for="cloudProjectName">Online project name</label>
+            <input id="cloudProjectName" type="text" maxlength="120" placeholder="Project name" />
+            <button type="button" id="cloudCreate">Save current as new online project</button>
+            <button type="button" id="cloudCopyLocal">Copy selected local project online</button>
+            <label for="cloudProjectList">Online projects</label>
+            <select id="cloudProjectList"></select>
+            <button type="button" id="cloudRefresh">Refresh online list</button>
+            <button type="button" id="cloudLoad">Load selected online project</button>
+            <button type="button" id="cloudUpdate">Update selected online project</button>
+            <button type="button" id="cloudDelete" class="danger">Delete selected online project</button>
+          </div>
+          <div id="cloudStatus" role="status" aria-live="polite"></div>
+        </section>
       </div>
     </section>
 
@@ -256,22 +307,6 @@
 
     <!-- NODE EDITOR (Bottom spans Center+Right) -->
     <section class="panel editorWrap">
-      <div class="hdr">
-        <div class="title">
-          Node Editor
-          <div class="hdrInlineControls">
-            <div class="nodeGroups" id="nodeButtons">
-              <button type="button" class="nodeCategoryBtn active" data-group="generator">Generator</button>
-              <button type="button" class="nodeCategoryBtn" data-group="operation">Operation</button>
-              <button type="button" class="nodeCategoryBtn" data-group="motion">Motion</button>
-              <button type="button" class="nodeCategoryBtn" data-group="effect">Effect</button>
-              <button type="button" class="nodeCategoryBtn" data-group="output">Output</button>
-              <div id="nodeDropdown" class="nodeDropdown hidden" role="menu" aria-hidden="true"></div>
-            </div>
-        </div>
-      </div>
-      </div>
-
       <div class="editor" id="editor">
         <div class="toast" id="toast"></div>
 
@@ -429,6 +464,11 @@
 
 
 (() => {
+  const packageInsideMode = new URLSearchParams(location.search).get("oniwireInside") === "1";
+  let packageInsideMainOutputParams = null;
+  let packageEvaluationCanvas = null;
+  const packageConnectedInputs = new Set();
+  const packageConnectedOutputs = new Set();
   // -----------------------------
   // State
   // -----------------------------
@@ -487,9 +527,9 @@
   const EDITOR_MIN_ZOOM = 0.06;
   const EDITOR_MAX_ZOOM = 4.5;
 
-  let copyBuffer = null;
+  const nodeClipboard = (packageInsideMode && window.parent !== window && window.parent.oniwireNodeClipboard) ||
+    (window.oniwireNodeClipboard = { buffer: null, marker: "" });
   let pasteOffsetCount = 0;
-  let preferNodePasteOnce = false;
   const NODE_CLIPBOARD_MARKER = "__ONIWIRE_NODE_CLIPBOARD__";
 
   const renderRoot = document.getElementById("renderRoot");
@@ -3795,8 +3835,32 @@ const previewOutputBadge = document.getElementById("previewOutputBadge");
 
 utilsApi.bindProjectButtons();
 
+if(!packageInsideMode && typeof window.initOniwireCloud === "function") try {
+window.initOniwireCloud({
+  utilsApi,
+  serializeGraph,
+  loadGraph,
+  pushHistory,
+  validateGraph: (graph) => {
+    if(!window.oniwireHasSafeProjectIds(graph) || !Array.isArray(graph.wires)) return false;
+    const ids = new Set();
+    for(const node of graph.nodes){
+      if(!node || !node.id || !Object.prototype.hasOwnProperty.call(NODE_DEFS, node.type) || ids.has(String(node.id))) return false;
+      ids.add(String(node.id));
+    }
+    return graph.wires.every(w => w?.from?.nodeId && w?.to?.nodeId &&
+      typeof w.from.port === "string" && typeof w.to.port === "string" &&
+      ids.has(String(w.from.nodeId)) && ids.has(String(w.to.nodeId)));
+  }
+});
+} catch(error){
+  console.error("Online features could not start:", error);
+  toast("Online features unavailable. Local projects still work.");
+}
+
 const exportApi = window.createOniwireExportApi({
   serializeGraph,
+  serializeExportGraph,
   toast,
   state,
   previewBase
@@ -3816,7 +3880,10 @@ function isLottieRestrictionEnabled(){
 
 function getUnsupportedTypesInGraphForLottie(){
   const blocked = [];
-  for(const node of state.nodes.values()){
+  let nodes;
+  try{ nodes = serializeExportGraph().nodes; }
+  catch(error){ return ["Package (cannot unpack for export)"]; }
+  for(const node of nodes){
     if(!LOTTIE_ALLOWED_NODE_TYPES.has(node.type)) blocked.push(node.type);
   }
   return Array.from(new Set(blocked));
@@ -3897,10 +3964,17 @@ function syncPreviewOutputBadge(outNode){
     previewOutputBadge.textContent = "No Output";
     return;
   }
+  if(packageInsideMode && outNode.id === window.oniwirePackageInside.PREVIEW){
+    previewOutputBadge.textContent = `Package · ${previewBase.w}×${previewBase.h}`;
+    return;
+  }
   const ratio = getEffectiveOutputRatio(outNode);
   previewOutputBadge.textContent = `Output ${String(outNode.id)} · ${ratio}`;
 }
 function canAddNodeType(type){
+  if(packageInsideMode && ["Output", "Package", "GenerateImage", "GenerateVideo", "PackageInput", "PackageOutput"].includes(type)){
+    return { ok: false, reason: `${type} cannot be added inside a Package.` };
+  }
   if(type === "Group") return { ok: true };
   if(!isLottieRestrictionEnabled()) return { ok: true };
   if(LOTTIE_ALLOWED_NODE_TYPES.has(type)) return { ok: true };
@@ -3983,8 +4057,8 @@ utilsApi.initProjectUtils();
     const rx = Math.max(1, width / 2);
     const ry = Math.max(1, height / 2);
 
-    const w = previewBase?.w || 1280;
-    const h = previewBase?.h || 720;
+    const w = packageEvaluationCanvas?.width || previewBase?.w || 1280;
+    const h = packageEvaluationCanvas?.height || previewBase?.h || 720;
 
     // Use alpha-driven fills so CSS masking works consistently across engines.
     const baseFill = invert ? "rgba(255,255,255,1)" : "rgba(255,255,255,0)";
@@ -4109,8 +4183,8 @@ utilsApi.initProjectUtils();
     const list = normalizeRampStops(stops);
     if(list.length === 0) return null;
 
-    const w = previewBase?.w || 1280;
-    const h = previewBase?.h || 720;
+    const w = packageEvaluationCanvas?.width || previewBase?.w || 1280;
+    const h = packageEvaluationCanvas?.height || previewBase?.h || 720;
 
     const stopMarkup = list.map(s => {
       const { r, g, b } = parseHexColor(s.color);
@@ -4154,8 +4228,8 @@ utilsApi.initProjectUtils();
   function buildGradientMaskUrl(meta, invert = false){
     if(!meta || !Array.isArray(meta.stops) || meta.stops.length === 0) return null;
 
-    const w = previewBase?.w || 1280;
-    const h = previewBase?.h || 720;
+    const w = packageEvaluationCanvas?.width || previewBase?.w || 1280;
+    const h = packageEvaluationCanvas?.height || previewBase?.h || 720;
     const stops = normalizeRampStops(meta.stops);
 
     const stopMarkup = stops.map(s => {
@@ -5762,7 +5836,7 @@ utilsApi.initProjectUtils();
     hasMotionFlag,
     startLiveMaskUpdate,
     getWires: () => state.wires,
-    getCanvasSize: () => ({ width: previewBase?.w || 1280, height: previewBase?.h || 720 }),
+    getCanvasSize: () => packageEvaluationCanvas || ({ width: previewBase?.w || 1280, height: previewBase?.h || 720 }),
     getOutputDuration: () => {
       const outNode = findActiveOutputNode();
       return Math.max(0.5, Number(outNode?.params?.duration) || 5);
@@ -5780,7 +5854,8 @@ utilsApi.initProjectUtils();
     buildRampMaskUrl,
     buildGradientMaskUrl,
     buildShapeMaskUrl,
-    startLiveMaskUpdate
+    startLiveMaskUpdate,
+    getCanvasSize: () => packageEvaluationCanvas || ({ width: previewBase?.w || 1280, height: previewBase?.h || 720 })
   });
   const CLONE_COMPOSITE_NODE_DEFS = cloneCompositeDefsApi.cloneCompositeNodes;
 
@@ -5848,13 +5923,29 @@ utilsApi.initProjectUtils();
       propagateMotionFlag,
       state,
       measureLayerBounds,
-      getCanvasSize: () => ({ width: previewBase?.w || 1280, height: previewBase?.h || 720 })
+      getCanvasSize: () => packageEvaluationCanvas || ({ width: previewBase?.w || 1280, height: previewBase?.h || 720 })
     }),
     ...MOTION_GLOW_NODE_DEFS,
     ...CLONE_COMPOSITE_NODE_DEFS,
+    Package: {
+      inputs: node => [...new Set((node.params?.inputs || []).map(binding => binding.port))],
+      outputs: node => node.params?.singleOutput ? ["out1"] : (node.params?.outputs || []).map(binding => binding.port),
+      defaults: {},
+      icon: "📦",
+      inspector: () => []
+    },
+    PackageInput: { inputs: [], outputs: ["out"], defaults: {}, icon: "↪", run: () => null, inspector: () => [] },
+    PackageOutput: { inputs: ["in"], outputs: ["out"], defaults: {}, icon: "↩", run: (_node, inputs) => inputs.in,
+      inspector: node => node.params?.singleOutput ? [
+        { k: "sizeMode", type: "select", label: "Resolution", options: [
+          { value: "inherit", label: "Match Main" }, { value: "custom", label: "Custom" }
+        ] },
+        { type: "size2d", label: "Size (px)", kx: "width", ky: "height", showIf: { k: "sizeMode", equals: "custom" } }
+      ] : [] },
     Output: window.createOniwireOutputNodeDef(),
     Reroute: window.createOniwireRerouteNodeDef()
   };
+  if(packageInsideMode) NODE_DEFS.Output.inspector = () => [];
 
   if(NODE_DEFS.Text){
     const textDef = NODE_DEFS.Text;
@@ -6256,10 +6347,12 @@ const NODE_CATEGORIES = {
   Curves: "Operations",
   Stylize: "Operations",
   Group: "Editor",
+  Package: "Operations",
   Output: "Output",
 };
 
 const NODE_DISPLAY_NAMES = {
+  PackageOutput: "Package Output",
   GenerateImage: "Generate Image",
   GenerateVideo: "Generate Video",
   ColorCorrect: "Color Corrector",
@@ -6346,6 +6439,7 @@ const nodeSearchApi = window.createOniwireNodeSearchApi({
   clamp,
   editorToWorld,
   addNode,
+  packSelection: position => packageApi.packSelection(position),
   canAddNodeType,
   onBlockedNodeType: (_type, reason) => toast(reason || "Node blocked by export mode"),
   toast,
@@ -6362,8 +6456,15 @@ nodeSearchApi.bind();
   // -----------------------------
   // Graph evaluation
   // -----------------------------
+  let packageApi = null;
   function findWireToInput(nodeId, inPort){
     return state.wires.find(w => w.to.nodeId === nodeId && w.to.port === inPort);
+  }
+  function isPackageInputConnectedOutside(nodeId, port){
+    if(!packageInsideMode) return false;
+    const wire = findWireToInput(String(nodeId), port);
+    const source = wire && state.nodes.get(String(wire.from.nodeId));
+    return source?.type === "PackageInput" && packageConnectedInputs.has(source.params?.port);
   }
   function getNodeInputPorts(node, def){
     const raw = (typeof def?.inputs === "function") ? def.inputs(node) : def?.inputs;
@@ -6373,6 +6474,22 @@ nodeSearchApi.bind();
   function getNodeOutputPorts(node, def){
     const raw = (typeof def?.outputs === "function") ? def.outputs(node) : def?.outputs;
     return Array.isArray(raw) ? raw : [];
+  }
+
+  function markNodeOutput(node, outVal){
+    const outEl = outVal?.el;
+    const inset = String(outEl?.style?.inset || "").trim();
+    const isCanvasWrap = outEl && outEl.style && outEl.style.position === "absolute" && (inset === "0" || inset === "0px");
+    if(isCanvasWrap){
+      const nodeIdToken = String(node.id);
+      const existingTokens = String(outEl.dataset.previewOverflowNodeIds || outEl.dataset.previewOverflowNodeId || "")
+        .split(/\s+/).map(token => token.trim()).filter(Boolean);
+      if(!existingTokens.includes(nodeIdToken)) existingTokens.push(nodeIdToken);
+      outEl.dataset.previewOverflowNodeIds = existingTokens.join(" ");
+      if(!outEl.dataset.previewOverflowNodeId) outEl.dataset.previewOverflowNodeId = nodeIdToken;
+      outEl.style.overflow = "hidden";
+    }
+    return outVal;
   }
 
   function topoSortNodeIds(){
@@ -6436,6 +6553,22 @@ async function evaluate(){
       }
     }
 
+    if(node.type === "Package"){
+      if(node.bypassed || isNodeBypassedByGroup(nodeId)){
+        toast("Package cannot be bypassed. Enable its group or Unpack it.");
+        cache.set(nodeId, {});
+        continue;
+      }
+      try{
+        cache.set(nodeId, await packageApi.evaluatePackage(node, inputValues));
+      }catch(error){
+        console.error("Package evaluation failed:", error);
+        toast(`Package error: ${error.message || error}`);
+        cache.set(nodeId, {});
+      }
+      continue;
+    }
+
     let outVal = null;
     if(node.bypassed || isNodeBypassedByGroup(nodeId)){
       // Pass the first connected input straight through, or null
@@ -6448,22 +6581,7 @@ async function evaluate(){
           outVal = await outVal;
         }
 
-        const outEl = outVal?.el;
-        const inset = String(outEl?.style?.inset || "").trim();
-        const isCanvasWrap = outEl && outEl.style && outEl.style.position === "absolute" && (inset === "0" || inset === "0px");
-        if(isCanvasWrap){
-          const nodeIdToken = String(node.id);
-          const existingTokens = String(outEl.dataset.previewOverflowNodeIds || outEl.dataset.previewOverflowNodeId || "")
-            .split(/\s+/)
-            .map(token => token.trim())
-            .filter(Boolean);
-          if(!existingTokens.includes(nodeIdToken)) existingTokens.push(nodeIdToken);
-          outEl.dataset.previewOverflowNodeIds = existingTokens.join(" ");
-          if(!outEl.dataset.previewOverflowNodeId){
-            outEl.dataset.previewOverflowNodeId = nodeIdToken;
-          }
-          outEl.style.overflow = "hidden";
-        }
+        markNodeOutput(node, outVal);
       }
       catch(e){ console.error(e); outVal = null; }
     }
@@ -6478,10 +6596,22 @@ async function evaluate(){
 
 
 
+  let evaluationRevision = 0;
   async function evaluateAndRender(){
+    const revision = ++evaluationRevision;
     renderRoot.innerHTML = "";
 
     const outNode = findActiveOutputNode();
+    if(packageInsideMode && outNode?.id === window.oniwirePackageInside.PREVIEW && packageInsideMainOutputParams){
+      const proxy = [...state.nodes.values()].find(node => node.type === "PackageOutput" && node.params?.singleOutput);
+      if(proxy?.params?.sizeMode === "custom" && Number.isSafeInteger(proxy.params.width) &&
+         Number.isSafeInteger(proxy.params.height) && proxy.params.width > 0 && proxy.params.height > 0){
+        Object.assign(outNode.params, { ratioMode: "custom", customWidth: proxy.params.width,
+          customHeight: proxy.params.height, ratio: `${proxy.params.width}:${proxy.params.height}` });
+      }else if(proxy?.params?.sizeMode !== "custom"){
+        Object.assign(outNode.params, packageInsideMainOutputParams);
+      }
+    }
     if(!outNode){
       syncPreviewOutputBadge(null);
       const msg = document.createElement("div");
@@ -6506,6 +6636,7 @@ async function evaluate(){
 
 
     const cache = await evaluate();
+    if(revision !== evaluationRevision) return;
     const wire = findWireToInput(outNode.id, "in");
     const inVal = wire ? cache.get(wire.from.nodeId)?.[wire.from.port] : null;
     const finalLayer = NODE_DEFS.Output.run(outNode, { in: inVal });
@@ -7103,11 +7234,32 @@ async function evaluate(){
 
   function completeConnectionToInput(nodeId, port){
     if(!state.connecting) return false;
+    if(isPackageInputConnectedOutside(nodeId, port)){
+      state.connecting = null;
+      state.rewiringFromInput = null;
+      state.rewireOriginalWire = null;
+      state.rewireSnapshotWires = null;
+      toast("This input is connected in Main. Disconnect it there before rewiring inside.");
+      renderActiveDots();
+      requestWireDraw();
+      return false;
+    }
 
     const from = {
       nodeId: String(state.connecting.nodeId),
       port: String(state.connecting.port)
     };
+    const sourceNode = state.nodes.get(from.nodeId);
+    if(sourceNode?.type === "Package" && sourceNode.params?.singleOutput && !sourceNode.params.outputs.length){
+      state.connecting = null;
+      state.rewiringFromInput = null;
+      state.rewireOriginalWire = null;
+      state.rewireSnapshotWires = null;
+      toast("Connect a node to Package Output inside the Package first.");
+      renderActiveDots();
+      requestWireDraw();
+      return false;
+    }
     const to = {
       nodeId: String(nodeId),
       port: String(port)
@@ -7864,7 +8016,7 @@ async function evaluate(){
 
       const memberCount = getNodeIdsInsideGroup(group).length;
       wrap.innerHTML = `
-        <div class="groupHeader" data-gid="${group.id}" title="Drag to move group and nodes inside.">
+        <div class="groupHeader" data-gid="${escapeAttr(group.id)}" title="Drag to move group and nodes inside.">
           <span class="groupLabel" contenteditable="true" spellcheck="false">${escapeAttr(group.label || "Group")}</span>
           <div class="groupHeaderRight">
             <span class="groupBadge">${memberCount} node${memberCount === 1 ? "" : "s"}</span>
@@ -7898,6 +8050,10 @@ async function evaluate(){
       });
       bypassBtn?.addEventListener("click", (e) => {
         e.stopPropagation();
+        if(!group.bypassed && (group.memberIds || []).some(id => state.nodes.get(String(id))?.type === "Package")){
+          toast("Unpack Package before bypassing its group.");
+          return;
+        }
         pushHistory();
         group.bypassed = !group.bypassed;
         render();
@@ -8035,6 +8191,8 @@ async function evaluate(){
     nodesEl.innerHTML = "";
 
     for(const node of state.nodes.values()){
+      if(packageInsideMode && (node.type === "PackageInput" ||
+          node.id === window.oniwirePackageInside.PREVIEW)) continue;
       const def = NODE_DEFS[node.type];
       if(!def) continue;
 
@@ -8087,7 +8245,8 @@ async function evaluate(){
           const mw = editorToWorld(m.x, m.y);
           const dragNode = state.nodes.get(String(dragNodeId));
           if(!dragNode) return;
-          state.draggingNode = { id: dragNodeId, ox: mw.x - dragNode.pos.x, oy: mw.y - dragNode.pos.y };
+          state.draggingNode = { id: dragNodeId, ox: mw.x - dragNode.pos.x, oy: mw.y - dragNode.pos.y,
+            startX: ev.clientX, startY: ev.clientY, positions: new Map([[String(dragNodeId), { ...dragNode.pos }]]) };
         });
         // Right-click to delete
         el.addEventListener("contextmenu", (ev) => {
@@ -8115,6 +8274,10 @@ async function evaluate(){
               requestWireDraw();
               ev.preventDefault();
             } else if(io === "in"){
+              if(isPackageInputConnectedOutside(nId, port)){
+                toast("This input is connected in Main. Disconnect it there before rewiring inside.");
+                return;
+              }
               const existing = findWireToInput(nId, port);
               if(existing){
                 state.connecting = { nodeId: String(existing.from.nodeId), port: String(existing.from.port) };
@@ -8141,6 +8304,10 @@ async function evaluate(){
             ev.stopPropagation();
             const nId = dot.getAttribute("data-node");
             const port = dot.getAttribute("data-name");
+            if(isPackageInputConnectedOutside(nId, port)){
+              toast("This input is connected in Main. Disconnect it there before rewiring inside.");
+              return;
+            }
             const existing = findWireToInput(nId, port);
             if(!existing) return;
             pushHistory();
@@ -8175,8 +8342,8 @@ async function evaluate(){
         <div class="nh" title="Drag node. Click body to select.">
           <div class="nname">${def.icon} ${escapeAttr(nodeName)}</div>
           <div style="display:flex;align-items:center;gap:6px;">
-            <button class="btn-bypass" data-id="${node.id}" title="Bypass node (B)" style="opacity:${node.bypassed ? 1 : 0.35}">👁</button>
-            <div class="ntype">${node.id}</div>
+            <button class="btn-bypass" data-id="${escapeAttr(node.id)}" title="Bypass node (B)" style="${node.type === "PackageOutput" ? "display:none;" : ""}opacity:${node.bypassed ? 1 : 0.35}">👁</button>
+            <div class="ntype">${node.type === "PackageOutput" ? "" : escapeAttr(node.id)}</div>
           </div>
         </div>
         <div class="nbody">
@@ -8184,16 +8351,16 @@ async function evaluate(){
             <div class="portcol">
               ${getNodeInputPorts(node, def).map(p => `
                 <div class="port">
-                  <div class="dot in" data-io="in" data-port="${portKey(node.id,"in",p)}" data-node="${node.id}" data-name="${p}"></div>
-                  <span>${p}</span>
+                  <div class="dot in" data-io="in" data-port="${escapeAttr(portKey(node.id,"in",p))}" data-node="${escapeAttr(node.id)}" data-name="${escapeAttr(p)}"></div>
+                  <span>${escapeAttr(p)}</span>
                 </div>
               `).join("")}
             </div>
             <div class="portcol" style="justify-self:end;">
-              ${getNodeOutputPorts(node, def).map(p => `
+              ${(node.type === "PackageOutput" ? [] : getNodeOutputPorts(node, def)).map(p => `
                 <div class="port" style="justify-content:flex-end;">
-                  <span>${p}</span>
-                  <div class="dot out" data-io="out" data-port="${portKey(node.id,"out",p)}" data-node="${node.id}" data-name="${p}"></div>
+                  <span>${node.type === "Package" && node.params?.singleOutput ? "Out" : escapeAttr(p)}</span>
+                  <div class="dot out" data-io="out" data-port="${escapeAttr(portKey(node.id,"out",p))}" data-node="${escapeAttr(node.id)}" data-name="${escapeAttr(p)}"></div>
                 </div>
               `).join("")}
             </div>
@@ -8207,6 +8374,15 @@ async function evaluate(){
           selectNode(node.id, ev.ctrlKey || ev.metaKey, ev.shiftKey);
         }
       });
+      if(node.type === "Package" && !packageInsideMode){
+        el.addEventListener("dblclick", ev => {
+          if(ev.target.closest(".dot, .btn-bypass")) return;
+          ev.preventDefault();
+          ev.stopPropagation();
+          selectNode(node.id);
+          packageApi.openInside();
+        });
+      }
 
       // Drag node header (respects zoom)
       const header = el.querySelector(".nh");
@@ -8219,6 +8395,7 @@ async function evaluate(){
           ev.stopPropagation();
           const n = state.nodes.get(node.id);
           if(!n) return;
+          if(n.type === "Package"){ toast("Unpack Package before bypassing."); return; }
           n.bypassed = !n.bypassed;
           render();
           evaluateAndRender();
@@ -8282,6 +8459,9 @@ async function evaluate(){
             oy: mWorld.y - dragNode.pos.y
           };
         }
+        state.draggingNode.startX = ev.clientX;
+        state.draggingNode.startY = ev.clientY;
+        state.draggingNode.positions = new Map(dragIds.map(id => [String(id), { ...state.nodes.get(String(id)).pos }]));
       });
 
       // Port drag-to-connect
@@ -8304,6 +8484,10 @@ async function evaluate(){
             requestWireDraw();
             ev.preventDefault();
           } else if(io === "in"){
+            if(isPackageInputConnectedOutside(nodeId, port)){
+              toast("This input is connected in Main. Disconnect it there before rewiring inside.");
+              return;
+            }
             // If connected, start rewiring from the current source without deleting first.
             const existing = findWireToInput(nodeId, port);
             if(existing){
@@ -8336,6 +8520,10 @@ async function evaluate(){
           ev.stopPropagation();
           const nodeId = dot.getAttribute("data-node");
           const port = dot.getAttribute("data-name");
+          if(isPackageInputConnectedOutside(nodeId, port)){
+            toast("This input is connected in Main. Disconnect it there before rewiring inside.");
+            return;
+          }
           const existing = findWireToInput(nodeId, port);
           if(!existing) return;
           pushHistory();
@@ -9391,19 +9579,130 @@ async function evaluate(){
     const header = `
       <div style="display:flex; gap:10px; align-items:center; margin-bottom:12px;">
         <div class="pill">${def.icon} ${getNodeDisplayName(node.type)}</div>
-        <div class="pill">id: ${node.id}</div>
+        ${node.type === "PackageOutput" ? "" : `<div class="pill">id: ${escapeAttr(node.id)}</div>`}
       </div>
     `;
 
     inspectorBody.innerHTML = header + `
       <div class="kv">
-        <div class="row">
+        ${node.type === "PackageOutput" ? "" : `<div class="row">
           <label>Name</label>
           <input data-node-name type="text" value="${escapeAttr(String(node.name || getNodeDisplayName(node.type)))}" placeholder="${escapeAttr(getNodeDisplayName(node.type))}" />
-        </div>
+        </div>`}
         ${fields.map(f => renderInspectorField(node, f)).join("")}
       </div>
     `;
+
+    if(node.type === "Package" && packageApi){
+      const controls = document.createElement("div");
+      controls.className = "packageInspector";
+      const view = document.createElement("button");
+      view.type = "button";
+      view.textContent = "View Package";
+      view.addEventListener("click", () => packageApi.openInside());
+      const unpack = document.createElement("button");
+      unpack.type = "button";
+      unpack.textContent = "Unpack";
+      unpack.addEventListener("click", () => packageApi.unpack());
+      const label = document.createElement("label");
+      label.textContent = "Cache ";
+      const cache = document.createElement("select");
+      cache.setAttribute("aria-label", "Package cache");
+      for(const [value, text] of [["off", "Off"], ["browser", "Browser"], ["folder", "User folder"]]){
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = text;
+        cache.appendChild(option);
+      }
+      cache.value = node.params.cacheMode || "off";
+      cache.addEventListener("change", async () => {
+        try{
+          if(cache.value === "folder") await packageApi.chooseCacheFolder();
+          pushHistory();
+          node.params.cacheMode = cache.value;
+          evaluateAndRender();
+          renderInspector();
+        }catch(error){
+          cache.value = node.params.cacheMode || "off";
+          if(error.name !== "AbortError") toast(`Package cache: ${error.message}`);
+        }
+      });
+      label.appendChild(cache);
+      const chooseFolder = document.createElement("button");
+      chooseFolder.type = "button";
+      chooseFolder.textContent = "Choose cache folder";
+      chooseFolder.hidden = cache.value !== "folder";
+      chooseFolder.addEventListener("click", async () => {
+        try{
+          await packageApi.chooseCacheFolder();
+          toast("Package cache folder selected for this session.");
+          evaluateAndRender();
+        }catch(error){ if(error.name !== "AbortError") toast(`Package cache: ${error.message}`); }
+      });
+      const status = document.createElement("div");
+      status.className = "packageGraphStatus";
+      status.textContent = packageApi.getCacheStatus(node);
+      controls.append(view, unpack, label, chooseFolder, status);
+      inspectorBody.appendChild(controls);
+    }
+
+    if(packageInsideMode && !["Output", "PackageInput", "PackageOutput"].includes(node.type) &&
+       ![...state.nodes.values()].some(item => item.type === "PackageOutput" && item.params?.singleOutput)){
+      const ports = getNodeOutputPorts(node, def);
+      if(ports.length){
+        const controls = document.createElement("div");
+        controls.className = "packageInspector";
+        const source = document.createElement("select");
+        source.setAttribute("aria-label", "Node output");
+        for(const port of ports){
+          const option = document.createElement("option");
+          option.value = port;
+          option.textContent = port;
+          source.appendChild(option);
+        }
+        const destination = document.createElement("select");
+        destination.setAttribute("aria-label", "Package output");
+        for(const proxy of state.nodes.values()){
+          if(proxy.type !== "PackageOutput") continue;
+          const option = document.createElement("option");
+          option.value = proxy.params.port;
+          option.textContent = proxy.params.port;
+          destination.appendChild(option);
+        }
+        const newOutput = document.createElement("option");
+        newOutput.value = "";
+        newOutput.textContent = "New output";
+        destination.appendChild(newOutput);
+        const assign = document.createElement("button");
+        assign.type = "button";
+        assign.textContent = "Set Package output";
+        assign.addEventListener("click", () => {
+          let port = destination.value;
+          if(!port){
+            let i = 1;
+            while(state.nodes.has(`__package_output_out${i}`)) i++;
+            port = `out${i}`;
+          }
+          const proxyId = `__package_output_${port}`;
+          pushHistory();
+          if(!state.nodes.has(proxyId)){
+            state.nodes.set(proxyId, window.oniwirePackageInside.makeProxy("PackageOutput", port, { x: 0, y: 0 }));
+          }
+          state.wires = state.wires.filter(w => String(w.to.nodeId) !== proxyId || w.to.port !== "in");
+          state.wires.push({ from: { nodeId: String(node.id), port: source.value }, to: { nodeId: proxyId, port: "in" } });
+          if(!state.wires.some(w => String(w.to.nodeId) === window.oniwirePackageInside.PREVIEW)){
+            state.wires.push({ from: { nodeId: proxyId, port: "out" },
+              to: { nodeId: window.oniwirePackageInside.PREVIEW, port: "in" } });
+          }
+          render();
+          renderInspector();
+          evaluateAndRender();
+          toast(`Package ${port} now uses ${node.name || node.type}.${source.value}.`);
+        });
+        controls.append(source, destination, assign);
+        inspectorBody.appendChild(controls);
+      }
+    }
 
     if(node.type === "GenerateVideo" || node.type === "GenerateImage"){
       const connection = document.createElement("div");
@@ -10096,6 +10395,10 @@ async function evaluate(){
         }
 
         evaluateAndRender();
+
+        if(node.type === "PackageOutput" && k === "sizeMode" && opts.commit){
+          renderInspector();
+        }
 
         if(node.type === "GenerateVideo" && k === "model"){
           renderInspector();
@@ -12833,32 +13136,6 @@ async function evaluate(){
     if((e.ctrlKey || e.metaKey) && !e.shiftKey){
       const key = e.key.toLowerCase();
 
-      if(key === "c"){
-        if(isTypingTarget(e.target)) return;
-        e.preventDefault();
-        // Prefer native copy pipeline so we can stamp clipboard with an internal marker.
-        let copiedViaNative = false;
-        try{
-          if(typeof document.execCommand === "function"){
-            copiedViaNative = document.execCommand("copy");
-          }
-        }catch(_){/* ignore */}
-        if(!copiedViaNative){
-          copySelectedNodes();
-        }
-        return;
-      }
-
-      if(key === "v"){
-        if(isTypingTarget(e.target)) return;
-        // Ctrl/Cmd+V inside editor should prioritize Oniwire node clipboard once.
-        preferNodePasteOnce = true;
-        // Don't preventDefault here — let the paste event fire so it can
-        // handle image/text auto-create. pasteCopiedNodes() is called as
-        // fallback inside the paste handler when there's no clipboard content.
-        return;
-      }
-
       if(key === "s"){
         if(isTypingTarget(e.target)) return;
         e.preventDefault();
@@ -12891,27 +13168,16 @@ async function evaluate(){
     if(helpVisible) return;
     if(isTypingTarget(e.target)) return;
 
-    const preferNodePaste = preferNodePasteOnce;
-    preferNodePasteOnce = false;
-
     const clipboardData = e.clipboardData;
-    const hasNodeClipboardMarker = Boolean(
-      clipboardData && (
-        (clipboardData.types && Array.from(clipboardData.types).includes("application/x-oniwire-nodes"))
-        || clipboardData.getData("application/x-oniwire-nodes") === NODE_CLIPBOARD_MARKER
-        || clipboardData.getData("text/plain") === NODE_CLIPBOARD_MARKER
-      )
-    );
-
-    // --- Priority: internal node clipboard (when invoked by Ctrl/Cmd+V) ---
-    if(
-      preferNodePaste
-      && copyBuffer && copyBuffer.nodes && copyBuffer.nodes.length > 0
-      && hasNodeClipboardMarker
-    ){
+    const pastedText = clipboardData && clipboardData.getData("text/plain");
+    if(pastedText === NODE_CLIPBOARD_MARKER || pastedText?.startsWith(NODE_CLIPBOARD_MARKER + ":")){
       e.preventDefault();
       e.stopPropagation();
-      pasteCopiedNodes();
+      if(pastedText === nodeClipboard.marker && nodeClipboard.buffer){
+        pasteCopiedNodes();
+      }else{
+        toast("Copied nodes are no longer available. Copy them again.");
+      }
       return;
     }
 
@@ -12931,7 +13197,6 @@ async function evaluate(){
     }
 
     // --- Text paste ---
-    const pastedText = e.clipboardData && e.clipboardData.getData("text/plain");
     if(pastedText && pastedText.trim()){
       e.preventDefault();
       e.stopPropagation();
@@ -12948,9 +13213,8 @@ async function evaluate(){
       return;
     }
 
-    // --- Fallback: paste copied Oniwire nodes ---
     e.preventDefault();
-    pasteCopiedNodes();
+    toast("Clipboard does not contain text, an image, or copied nodes.");
   });
 
   editorEl.addEventListener("mousedown", (e) => {
@@ -13054,6 +13318,13 @@ async function evaluate(){
     // Dragging node (world coords)
     if(state.draggingNode){
       const mw = editorToWorld(m.x, m.y);
+      document.querySelectorAll(".node.packageDropTarget").forEach(el => el.classList.remove("packageDropTarget"));
+      if(!packageInsideMode && !state.draggingNode.kind &&
+          Math.hypot(e.clientX - state.draggingNode.startX, e.clientY - state.draggingNode.startY) > 5){
+        const dragged = state.draggingNode.ids ? [...state.draggingNode.ids].map(String) : [String(state.draggingNode.id)];
+        const target = findPackageDropTarget(e.clientX, e.clientY, dragged);
+        if(target) target.classList.add("packageDropTarget");
+      }
 
       if(state.draggingNode.kind === "groupResize"){
         const g = state.groups.get(String(state.draggingNode.id));
@@ -13186,6 +13457,16 @@ async function evaluate(){
     if(state.connecting) requestWireDraw();
   });
 
+  function findPackageDropTarget(x, y, draggedIds){
+    const targets = [...nodesEl.querySelectorAll(".node[data-id]")].reverse();
+    return targets.find(el => {
+      const id = String(el.dataset.id);
+      if(draggedIds.includes(id) || state.nodes.get(id)?.type !== "Package") return false;
+      const rect = el.getBoundingClientRect();
+      return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+    }) || null;
+  }
+
   window.addEventListener("mouseup", (e) => {
     const dragSnapshot = state.draggingNode;
     const wasSingleDrag = Boolean(dragSnapshot && !dragSnapshot.ids && !dragSnapshot.kind);
@@ -13195,7 +13476,25 @@ async function evaluate(){
         : (!dragSnapshot.kind && dragSnapshot.id ? [String(dragSnapshot.id)] : []))
       : [];
     let insertedByDrop = false;
-    if(e.button === 0 && wasSingleDrag){
+    let packageDrop = false;
+    if(e.button === 0 && dragSnapshot && !dragSnapshot.kind && !packageInsideMode &&
+        Math.hypot(e.clientX - dragSnapshot.startX, e.clientY - dragSnapshot.startY) > 5){
+      const target = findPackageDropTarget(e.clientX, e.clientY, draggedNodeIds);
+      if(target){
+        packageDrop = true;
+        insertedByDrop = packageApi.addToPackage(target.dataset.id, draggedNodeIds, dragSnapshot.positions);
+        if(!insertedByDrop){
+          for(const [id, position] of dragSnapshot.positions || []){
+            const node = state.nodes.get(String(id));
+            if(node) node.pos = { ...position };
+          }
+          render();
+          requestWireDraw();
+        }
+      }
+    }
+    document.querySelectorAll(".node.packageDropTarget").forEach(el => el.classList.remove("packageDropTarget"));
+    if(e.button === 0 && wasSingleDrag && !packageDrop){
       insertedByDrop = autoInsertDraggedNodeIntoWire(dragSnapshot.id);
     }
     // If a reroute dot was dragged, force a full node-editor re-render so the dot
@@ -13208,7 +13507,7 @@ async function evaluate(){
       }
     }
 
-    const groupOwnershipChanged = draggedNodeIds.length > 0
+    const groupOwnershipChanged = draggedNodeIds.length > 0 && !insertedByDrop && !packageDrop
       ? syncDraggedNodesGroupOwnership(draggedNodeIds)
       : false;
 
@@ -13431,11 +13730,21 @@ function serializeGraph(){
   };
 }
 
+function serializeExportGraph(){
+  const graph = serializeGraph();
+  return packageApi ? packageApi.flattenGraph(graph) : graph;
+}
+
 function copySelectedNodes(){
   const ids = getSelectedNodeIds();
+  if(ids.some(id => ["Package", "PackageInput", "PackageOutput"].includes(state.nodes.get(String(id))?.type) ||
+      (packageInsideMode && String(id) === window.oniwirePackageInside.PREVIEW))){
+    toast("Package and boundary nodes cannot be copied.");
+    return false;
+  }
   if(ids.length === 0){
     toast("No nodes selected to copy.");
-    return;
+    return false;
   }
 
   const nodes = [];
@@ -13469,9 +13778,9 @@ function copySelectedNodes(){
       to: { nodeId: String(w.to.nodeId), port: w.to.port }
     }));
 
-  copyBuffer = { nodes, wires };
+  nodeClipboard.buffer = { nodes, wires };
   pasteOffsetCount = 0;
-  toast(`Copied ${nodes.length} node${nodes.length > 1 ? "s" : ""}.`);
+  return true;
 }
 
 function duplicateNodesByIds(ids, options = {}){
@@ -13479,6 +13788,11 @@ function duplicateNodesByIds(ids, options = {}){
     ? ids.map(id => String(id)).filter(id => state.nodes.has(id))
     : [];
   if(!normalizedIds.length) return [];
+  if(normalizedIds.some(id => ["Package", "PackageInput", "PackageOutput"].includes(state.nodes.get(id)?.type) ||
+      (packageInsideMode && id === window.oniwirePackageInside.PREVIEW))){
+    toast("Package and boundary nodes cannot be duplicated.");
+    return [];
+  }
 
   if(options.pushHistoryEntry) pushHistory();
 
@@ -13532,21 +13846,37 @@ window.addEventListener("copy", (e) => {
   const ids = getSelectedNodeIds();
   if(ids.length === 0) return;
 
-  copySelectedNodes();
-
-  // Stamp clipboard so paste can reliably distinguish internal node copies
-  // from unrelated OS clipboard content (images/text from other apps).
+  if(copySelectedNodes() === false){ e.preventDefault(); return; }
   try{
-    e.clipboardData?.setData("application/x-oniwire-nodes", NODE_CLIPBOARD_MARKER);
-    e.clipboardData?.setData("text/plain", NODE_CLIPBOARD_MARKER);
+    if(!e.clipboardData) throw new Error("Clipboard access is unavailable.");
+    const token = Array.from(window.crypto.getRandomValues(new Uint32Array(4)), n => n.toString(16).padStart(8, "0")).join("");
+    const marker = `${NODE_CLIPBOARD_MARKER}:${token}`;
+    e.clipboardData.setData("text/plain", marker);
+    nodeClipboard.marker = marker;
     e.preventDefault();
-  }catch(_){/* ignore */}
+    toast(`Copied ${nodeClipboard.buffer.nodes.length} node${nodeClipboard.buffer.nodes.length > 1 ? "s" : ""}.`);
+  }catch(error){
+    nodeClipboard.buffer = null;
+    nodeClipboard.marker = "";
+    e.preventDefault();
+    console.error("Could not copy nodes:", error);
+    toast("Could not copy nodes. Please try again.");
+  }
 });
 
 function pasteCopiedNodes(){
+  const copyBuffer = nodeClipboard.buffer;
   if(!copyBuffer || copyBuffer.nodes.length === 0){
     toast("Clipboard is empty.");
     return;
+  }
+
+  if(packageInsideMode){
+    const blocked = [...new Set(copyBuffer.nodes.map(n => n.type).filter(type => !canAddNodeType(type).ok))];
+    if(blocked.length){
+      toast(`Paste blocked inside Package: ${blocked.join(", ")} cannot be added.`);
+      return;
+    }
   }
 
   if(isLottieRestrictionEnabled()){
@@ -13561,9 +13891,13 @@ function pasteCopiedNodes(){
 
   pushHistory();
 
-  const base = state.mouse
-    ? editorToWorld(state.mouse.x, state.mouse.y)
-    : { x: 80, y: 80 };
+  const rect = editorEl.getBoundingClientRect();
+  const mouse = state.mouse;
+  const insideEditor = mouse && mouse.x >= 0 && mouse.x <= rect.width &&
+    mouse.y >= 0 && mouse.y <= rect.height;
+  const base = insideEditor
+    ? editorToWorld(mouse.x, mouse.y)
+    : editorToWorld(rect.width / 2, rect.height / 2);
 
   const offset = 20 * pasteOffsetCount;
   const idMap = new Map();
@@ -13614,6 +13948,23 @@ function deleteSelectedNode(){
     : (state.selected ? [state.selected] : []);
   
   if(nodesToDelete.length === 0) return;
+  if(packageInsideMode && nodesToDelete.some(id => state.nodes.get(String(id))?.type === "PackageOutput")){
+    toast("The Package Output node cannot be deleted.");
+    return;
+  }
+  if(packageInsideMode && state.wires.some(w => {
+    const from = state.nodes.get(String(w.from.nodeId));
+    const to = state.nodes.get(String(w.to.nodeId));
+    return (nodesToDelete.includes(String(w.to.nodeId)) && from?.type === "PackageInput" && packageConnectedInputs.has(from.params?.port)) ||
+      (nodesToDelete.includes(String(w.from.nodeId)) && to?.type === "PackageOutput" && packageConnectedOutputs.has(to.params?.port));
+  })){
+    toast("This node is connected in Main. Disconnect or reassign its Package ports first.");
+    return;
+  }
+  if(packageInsideMode && nodesToDelete.includes(window.oniwirePackageInside.PREVIEW)){
+    toast("The Inside preview node cannot be deleted.");
+    return;
+  }
 
   // Save state for undo
   pushHistory();
@@ -13776,6 +14127,14 @@ window.addEventListener("keydown", (e) => {
       : [getSelectedNode()].filter(Boolean);
     if(targets.length === 0) return;
     e.preventDefault();
+    if(targets.some(n => n.type === "Package")){
+      toast("Unpack Package before bypassing.");
+      return;
+    }
+    if(targets.some(n => n.type === "PackageOutput")){
+      toast("Package Output cannot be bypassed.");
+      return;
+    }
     // If any are not bypassed, bypass all; otherwise un-bypass all
     const anyOn = targets.some(n => !n.bypassed);
     targets.forEach(n => { n.bypassed = anyOn; });
@@ -13938,9 +14297,9 @@ window.addEventListener("keydown", (e) => {
 
 function loadGraph(data){
   if(!data || !Array.isArray(data.nodes)) {
-    toast("Load failed: invalid data.");
-    return;
+    throw new Error("Invalid project data.");
   }
+  if(!window.oniwireHasSafeProjectIds(data)) throw new Error("Invalid project identifiers; your current work was not changed.");
 
   state.nodes.clear();
   state.groups.clear();
@@ -14015,16 +14374,9 @@ function loadGraph(data){
   // -----------------------------
   // Commands
   // -----------------------------
-  const nodeButtonsEl = document.getElementById("nodeButtons");
-  const nodeDropdown = document.getElementById("nodeDropdown");
-  const nodeMenuApi = window.createOniwireNodeMenuApi({
-    nodeButtonsEl,
-    nodeDropdown,
-    addNode,
-    canAddNodeType,
-    onBlockedNodeType: (_type, reason) => toast(reason || "Node blocked by export mode")
+  document.getElementById("btnAddNode").addEventListener("click", () => {
+    openNodeSearch(editorEl.clientWidth / 2, editorEl.clientHeight / 2, { packSelected: false });
   });
-  nodeMenuApi.bind();
 
   snapGridBtn?.addEventListener("click", toggleSnapToGuide);
   tipsBtn?.addEventListener("click", toggleTips);
@@ -14205,7 +14557,7 @@ function loadGraph(data){
         const animData = (() => {
           const outNode = findActiveOutputNode();
           if(!outNode){ toast("No Output node found."); return null; }
-          const payload = serializeGraph();
+          const payload = serializeExportGraph();
           payload.name = projectName;
           return {
             version: "2.0",
@@ -14340,6 +14692,10 @@ function loadGraph(data){
   // Node creation
   // -----------------------------
   function addNode(type, pos){
+    if(packageInsideMode && !pos){
+      const center = editorToWorld(editorEl.clientWidth / 2, editorEl.clientHeight / 2);
+      pos = { x: center.x + 30, y: center.y + 30 };
+    }
     if(type === "Group"){
       const createdGroup = createGroupFromSelectionOrEmpty(pos);
       return createdGroup ? { id: createdGroup.id, type: "Group" } : null;
@@ -14362,6 +14718,10 @@ function loadGraph(data){
       pos: pos || { x: 60 + Math.random()*420, y: 60 + Math.random()*220 },
       params: { ...(def.defaults || {}) }
     };
+    if(type === "Package"){
+      node.params = { graph: { nodes: [], wires: [], groups: [] }, inputs: [], outputs: [], singleOutput: true,
+        origin: { ...node.pos }, cacheMode: "off" };
+    }
 
     if(type === "Text"){
       const cw = Math.max(1, Number(previewBase?.w) || 1280);
@@ -14632,8 +14992,86 @@ function loadGraph(data){
     updateUI();
   })();
 
+  packageApi = window.createOniwirePackageIntegration({
+    state, defs: NODE_DEFS, getInputs: getNodeInputPorts, getOutputs: getNodeOutputPorts,
+    serializeGraph, pushHistory, render, renderInspector, evaluateAndRender: () => evaluateAndRender(), markNodeOutput, toast,
+    outputParams: () => findActiveOutputNode()?.params || {},
+    canvasSize: () => ({ width: previewBase.w, height: previewBase.h }),
+    runWithCanvas: (size, callback) => {
+      const previous = packageEvaluationCanvas;
+      packageEvaluationCanvas = size;
+      try{ return callback(); }finally{ packageEvaluationCanvas = previous; }
+    }
+  });
+
   // Init
   resetGraph();
+
+  if(packageInsideMode){
+    document.body.classList.add("packageInsideMode");
+    window.addEventListener("keydown", event => {
+      if((event.ctrlKey || event.metaKey) && ["s", "o", "n"].includes(event.key.toLowerCase())){
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        toast("Return to Main to save these changes to the parent project.");
+      }
+    }, true);
+    window.oniwireInsideBridge = {
+      load: (graph, packageId, outerWires) => {
+        packageInsideMainOutputParams = { ...graph.nodes.find(node => node.id === window.oniwirePackageInside.PREVIEW)?.params };
+        packageConnectedInputs.clear();
+        packageConnectedOutputs.clear();
+        for(const wire of outerWires){
+          if(String(wire.to.nodeId) === String(packageId)) packageConnectedInputs.add(wire.to.port);
+          if(String(wire.from.nodeId) === String(packageId)) packageConnectedOutputs.add(wire.from.port);
+        }
+        loadGraph(graph);
+        state.history = [];
+        state.future = [];
+        requestAnimationFrame(() => {
+          const visible = [...state.nodes.values()].filter(node =>
+            node.type !== "PackageInput" &&
+            node.id !== window.oniwirePackageInside.PREVIEW);
+          if(!visible.length) return;
+          const minX = Math.min(...visible.map(node => node.pos.x));
+          const minY = Math.min(...visible.map(node => node.pos.y));
+          const maxX = Math.max(...visible.map(node => node.pos.x +
+            (nodesEl.querySelector(`.node[data-id="${node.id}"]`)?.offsetWidth || 228)));
+          const maxY = Math.max(...visible.map(node => node.pos.y +
+            (nodesEl.querySelector(`.node[data-id="${node.id}"]`)?.offsetHeight || 100)));
+          const width = Math.max(1, editorEl.clientWidth);
+          const height = Math.max(1, editorEl.clientHeight);
+          state.zoom = Math.max(0.3, Math.min(1, (width - 40) / (maxX - minX), (height - 40) / (maxY - minY)));
+          state.panX = (width - (maxX - minX) * state.zoom) / 2 - minX * state.zoom;
+          state.panY = (height - (maxY - minY) * state.zoom) / 2 - minY * state.zoom;
+          applyEditorTransform();
+        });
+      },
+      snapshot: () => {
+        if([...state.nodes.values()].some(node => node.bypassed) || [...state.groups.values()].some(group => group.bypassed)){
+          throw new Error("Enable bypassed nodes and groups before applying Inside.");
+        }
+        return serializeGraph();
+      },
+      ports: node => {
+        const def = NODE_DEFS[node.type];
+        if(!def || ["Output", "Package", "GenerateImage", "GenerateVideo", "PackageInput", "PackageOutput"].includes(node.type)) return null;
+        return { inputs: getNodeInputPorts(node, def), outputs: getNodeOutputPorts(node, def) };
+      },
+      addBoundary: kind => {
+        const type = kind === "input" ? "PackageInput" : "PackageOutput";
+        const prefix = kind === "input" ? "in" : "out";
+        const used = new Set([...state.nodes.values()].filter(n => n.type === type).map(n => n.params?.port));
+        let i = 1;
+        while(used.has(prefix + i)) i++;
+        const node = window.oniwirePackageInside.makeProxy(type, prefix + i, { x: 80, y: 80 + i * 120 });
+        pushHistory();
+        state.nodes.set(node.id, node);
+        selectNode(node.id);
+        evaluateAndRender();
+      }
+    };
+  }
 
 
 })();

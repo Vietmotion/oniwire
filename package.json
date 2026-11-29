@@ -8,6 +8,15 @@
     "regression:status": "node scripts/regression-status.js",
     "core:smoke": "node scripts/core-smoke-test.js",
     "kling:local": "node scripts/kling-server.js",
-    "test:kling": "node --test tests/kling.test.js"
+    "test:kling": "node --test tests/kling.test.js",
+    "build:cloud-vendor": "esbuild scripts/cloud-vendor-entry.js --bundle --platform=browser --format=iife --minify --legal-comments=linked --outfile=vendor/oniwire-cloud-vendor.js",
+    "test:cloud": "node --test tests/cloud.test.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.119.2",
+    "tus-js-client": "4.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
   }
 }

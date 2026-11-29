@@ -8,6 +8,7 @@ window.createOniwireNodeSearchApi = function createOniwireNodeSearchApi(deps){
     clamp,
     editorToWorld,
     addNode,
+    packSelection,
     canAddNodeType,
     onBlockedNodeType,
     toast,
@@ -19,6 +20,7 @@ window.createOniwireNodeSearchApi = function createOniwireNodeSearchApi(deps){
   let nodeSearchItems = [];
   let nodeSearchIndex = 0;
   let nodeSearchOpen = false;
+  let packSelected = true;
   let nodeSpawnEditorPos = { x: 0, y: 0 };
 
   const NODE_LABELS = {
@@ -30,7 +32,7 @@ window.createOniwireNodeSearchApi = function createOniwireNodeSearchApi(deps){
     MotionOut: "Motion - Out"
   };
 
-  const HIDDEN_NODE_TYPES = new Set(["Kalei"]);
+  const HIDDEN_NODE_TYPES = new Set(["Kalei", "PackageInput", "PackageOutput"]);
 
   function getNodeDisplayName(type){
     return NODE_LABELS[type] || type;
@@ -50,8 +52,9 @@ window.createOniwireNodeSearchApi = function createOniwireNodeSearchApi(deps){
     }).sort((a, b) => (a.category + a.type).localeCompare(b.category + b.type));
   }
 
-  function open(atEditorX, atEditorY){
+  function open(atEditorX, atEditorY, options = {}){
     nodeSpawnEditorPos = { x: atEditorX, y: atEditorY };
+    packSelected = options.packSelected !== false;
 
     const pad = 14;
     const boxW = 360;
@@ -59,8 +62,9 @@ window.createOniwireNodeSearchApi = function createOniwireNodeSearchApi(deps){
     const vw = window.innerWidth;
     const vh = window.innerHeight;
 
-    const left = clamp(atEditorX + 16, pad, vw - boxW - pad);
-    const top = clamp(atEditorY + 16, pad, vh - boxH - pad);
+    const rect = editorEl.getBoundingClientRect();
+    const left = clamp(rect.left + atEditorX + 16, pad, vw - boxW - pad);
+    const top = clamp(rect.top + atEditorY + 16, pad, vh - boxH - pad);
 
     nodeSearchEl.classList.remove("hidden");
     nodeSearchEl.style.placeItems = "start";
@@ -81,6 +85,7 @@ window.createOniwireNodeSearchApi = function createOniwireNodeSearchApi(deps){
     nodeSearchEl.classList.add("hidden");
     nodeSearchEl.setAttribute("aria-hidden", "true");
     nodeSearchOpen = false;
+    nodeSearchInput.blur();
   }
 
   function isOpen(){
@@ -174,6 +179,11 @@ window.createOniwireNodeSearchApi = function createOniwireNodeSearchApi(deps){
     }
 
     const world = editorToWorld(nodeSpawnEditorPos.x, nodeSpawnEditorPos.y);
+    if(packSelected && type === "Package" && (state.selectedNodes.size || state.selected) && typeof packSelection === "function"){
+      packSelection({ x: world.x, y: world.y });
+      close();
+      return;
+    }
     const created = addNode(type, { x: world.x, y: world.y });
     close();
     if(created){
@@ -231,8 +241,11 @@ window.createOniwireNodeSearchApi = function createOniwireNodeSearchApi(deps){
       e.preventDefault();
 
       const rect = editorEl.getBoundingClientRect();
-      const mx = state.mouse?.x ?? rect.width * 0.5;
-      const my = state.mouse?.y ?? rect.height * 0.5;
+      const mouse = state.mouse;
+      const insideEditor = mouse && mouse.x >= 0 && mouse.x <= rect.width &&
+        mouse.y >= 0 && mouse.y <= rect.height;
+      const mx = insideEditor ? mouse.x : rect.width * 0.5;
+      const my = insideEditor ? mouse.y : rect.height * 0.5;
 
       open(mx, my);
     });
