@@ -7,6 +7,7 @@ window.createOniwireCompositeNodeDef = function createOniwireCompositeNodeDef({
   buildGradientMaskUrl,
   buildShapeMaskUrl,
   startLiveMaskUpdate,
+  cloneLayerForComposite,
   getCanvasSize
 }){
   const compositeInvertStateByNode = new Map();
@@ -199,7 +200,7 @@ window.createOniwireCompositeNodeDef = function createOniwireCompositeNodeDef({
       const layerEntries = layerPorts
         .map((port) => {
           if(!inputs[port]?.el) return null;
-          const layer = inputs[port].el.cloneNode(true);
+          const layer = cloneLayerForComposite(inputs[port].el);
           // Re-bind any live mask drivers inside nested composite layers.
           rebindLiveMaskTargets(layer);
           return { port, layer };
@@ -241,6 +242,8 @@ window.createOniwireCompositeNodeDef = function createOniwireCompositeNodeDef({
           wrap.dataset.maskHeight = String(Number(shapeMeta.height || shapeMeta.size || 120));
           wrap.dataset.maskX = String(Number(shapeMeta.x || 100));
           wrap.dataset.maskY = String(Number(shapeMeta.y || 100));
+          wrap.dataset.maskStarPoints = String(Number(shapeMeta.starPoints) || 5);
+          wrap.dataset.maskStarInnerRadius = String(Number(shapeMeta.starInnerRadius) || 38);
         }
       }
       if(layerPorts.some(port => hasMotionFlag(inputs[port]?.el)) || hasMotionFlag(inputs.mask?.el)){

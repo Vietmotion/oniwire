@@ -15,6 +15,8 @@ window.createOniwireNodeDefsApi = function createOniwireNodeDefsApi(deps){
 		startLiveMaskUpdate,
 		getOutputDuration,
 		getCanvasSize,
+		renderColorNodeLayer,
+		cloneLayerForMotion,
 		getWires
 	} = deps;
 
@@ -35,9 +37,9 @@ window.createOniwireNodeDefsApi = function createOniwireNodeDefsApi(deps){
 	};
 
 	const motionGlowNodes = {
-		MotionIn: window.createOniwireMotionInNodeDef({ ensureMotionStyles, measureLayerBounds, clamp, getOutputDuration }),
-		Motion: window.createOniwireMotionNodeDef({ ensureMotionStyles, measureLayerBounds, clamp, getOutputDuration }),
-		MotionOut: window.createOniwireMotionOutNodeDef({ ensureMotionStyles, measureLayerBounds, clamp, getOutputDuration }),
+		MotionIn: window.createOniwireMotionInNodeDef({ cloneLayerForMotion, ensureMotionStyles, measureLayerBounds, clamp, getOutputDuration }),
+		Motion: window.createOniwireMotionNodeDef({ cloneLayerForMotion, ensureMotionStyles, measureLayerBounds, clamp, getOutputDuration }),
+		MotionOut: window.createOniwireMotionOutNodeDef({ cloneLayerForMotion, ensureMotionStyles, measureLayerBounds, clamp, getOutputDuration }),
 		Blur: window.createOniwireBlurNodeDef({
 			propagateMotionFlag,
 			clamp,
@@ -55,19 +57,10 @@ window.createOniwireNodeDefsApi = function createOniwireNodeDefsApi(deps){
 		Mirror: window.createOniwireKaleiNodeDef({ propagateMotionFlag, getCanvasSize }),
 		Kalei: window.createOniwireKaleiNodeDef({ propagateMotionFlag, getCanvasSize }),
 		Glow: window.createOniwireGlowNodeDef({ propagateMotionFlag, clamp, parseHexColor }),
-		ColorCorrect: window.createOniwireColorCorrectNodeDef({ propagateMotionFlag, clamp }),
-		Curves: window.createOniwireCurvesNodeDef({
-			propagateMotionFlag,
-			clamp,
-			normalizeRampStops,
-			resolveGradientMetaFromEl,
-			resolveMaskMetaFromEl,
-			buildRampMaskUrl,
-			buildGradientMaskUrl,
-			buildShapeMaskUrl,
-			hasMotionFlag,
-			startLiveMaskUpdate
-		}),
+		ColorCorrect: window.createOniwireColorCorrectNodeDef({ renderColorNodeLayer }),
+		Grade: window.createOniwireGradeNodeDef({ renderColorNodeLayer }),
+		Hue: window.createOniwireHueNodeDef({ renderColorNodeLayer }),
+		Curves: window.createOniwireCurvesNodeDef({ renderColorNodeLayer }),
 		Stylize: window.createOniwireStylizeNodeDef({
 			propagateMotionFlag,
 			clamp,

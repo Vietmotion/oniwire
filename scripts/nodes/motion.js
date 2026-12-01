@@ -1,4 +1,4 @@
-function createOniwireMotionHelpers({ ensureMotionStyles, measureLayerBounds, clamp, getOutputDuration }){
+function createOniwireMotionHelpers({ cloneLayerForMotion, ensureMotionStyles, measureLayerBounds, clamp, getOutputDuration }){
   function getTimelineMeta(el){
     return {
       intro: Math.max(0, Number(el?.dataset?.motionIntroSec) || 0),
@@ -27,7 +27,7 @@ function createOniwireMotionHelpers({ ensureMotionStyles, measureLayerBounds, cl
     wrap.style.inset = "0";
     wrap.dataset.hasMotion = "true";
 
-    const clone = srcEl.cloneNode(true);
+    const clone = cloneLayerForMotion(srcEl);
     clone.style.position = "absolute";
     clone.style.inset = "0";
 

@@ -9,6 +9,7 @@ window.createOniwireCloneCompositeNodeDefs = function createOniwireCloneComposit
     buildGradientMaskUrl,
     buildShapeMaskUrl,
     startLiveMaskUpdate,
+    cloneLayerForComposite,
     getCanvasSize
   } = deps;
 
@@ -23,6 +24,7 @@ window.createOniwireCloneCompositeNodeDefs = function createOniwireCloneComposit
       buildGradientMaskUrl,
       buildShapeMaskUrl,
       startLiveMaskUpdate,
+      cloneLayerForComposite,
       getCanvasSize
     })
   };

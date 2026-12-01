@@ -7,7 +7,7 @@ window.createOniwireShapeNodeDef = function createOniwireShapeNodeDef(){
     return Math.min(max, Math.max(min, n));
   }
 
-  function shapeClipPath(shapeType, x, y, width, height){
+  function shapeClipPath(shapeType, x, y, width, height, starParams){
     const left = x - width / 2;
     const right = x + width / 2;
     const top = y - height / 2;
@@ -26,7 +26,7 @@ window.createOniwireShapeNodeDef = function createOniwireShapeNodeDef(){
       case "diamond":
       case "hexagon":
       case "star": {
-        const localPts = getPolygonPoints(shapeType, width, height) || [];
+        const localPts = getPolygonPoints(shapeType, width, height, starParams) || [];
         if(!localPts.length){
           return `polygon(${left}px ${top}px, ${right}px ${top}px, ${right}px ${bottom}px, ${left}px ${bottom}px)`;
         }
@@ -38,7 +38,14 @@ window.createOniwireShapeNodeDef = function createOniwireShapeNodeDef(){
     }
   }
 
-  function applyBasicShapeStyle(shape, shapeType, borderRadiusPx){
+  function getStarClipPath(width, height, starParams){
+    const w = Math.max(1, Number(width) || 1);
+    const h = Math.max(1, Number(height) || 1);
+    const points = window.oniwireShapeGeometry.getStarPoints(w, h, w / 2, h / 2, starParams);
+    return `polygon(${points.map(([x, y]) => `${(x / w) * 100}% ${(y / h) * 100}%`).join(", ")})`;
+  }
+
+  function applyBasicShapeStyle(shape, shapeType, borderRadiusPx, width, height, starParams){
     const radius = Math.max(0, Number(borderRadiusPx) || 0);
     shape.style.borderLeft = "none";
     shape.style.borderRight = "none";
@@ -72,13 +79,13 @@ window.createOniwireShapeNodeDef = function createOniwireShapeNodeDef(){
         break;
       case "star":
         shape.style.borderRadius = "0";
-        shape.style.clipPath = "polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)";
-        shape.style.webkitClipPath = "polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)";
+        shape.style.clipPath = getStarClipPath(width, height, starParams);
+        shape.style.webkitClipPath = shape.style.clipPath;
         break;
     }
   }
 
-  function getLocalShapeClipPath(shapeType){
+  function getLocalShapeClipPath(shapeType, width, height, starParams){
     switch(shapeType){
       case "circle":
         return "circle(50% at 50% 50%)";
@@ -89,15 +96,19 @@ window.createOniwireShapeNodeDef = function createOniwireShapeNodeDef(){
       case "hexagon":
         return "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)";
       case "star":
-        return "polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)";
+        return getStarClipPath(width, height, starParams);
       default:
         return "";
     }
   }
 
-  function getPolygonPoints(shapeType, width, height){
+  function getPolygonPoints(shapeType, width, height, starParams){
     const w = Math.max(1, Number(width) || 1);
     const h = Math.max(1, Number(height) || 1);
+    if(shapeType === "star"){
+      return window.oniwireShapeGeometry.getStarPoints(w, h, w / 2, h / 2, starParams)
+        .map(([x, y]) => ({ x, y }));
+    }
     const presets = {
       triangle: [
         [0.5, 0],
@@ -117,18 +128,6 @@ window.createOniwireShapeNodeDef = function createOniwireShapeNodeDef(){
         [0.5, 1],
         [0, 0.75],
         [0, 0.25]
-      ],
-      star: [
-        [0.5, 0],
-        [0.61, 0.35],
-        [0.98, 0.35],
-        [0.68, 0.57],
-        [0.79, 0.91],
-        [0.5, 0.7],
-        [0.21, 0.91],
-        [0.32, 0.57],
-        [0.02, 0.35],
-        [0.39, 0.35]
       ]
     };
     const src = presets[shapeType];
@@ -150,7 +149,7 @@ window.createOniwireShapeNodeDef = function createOniwireShapeNodeDef(){
     });
   }
 
-  function buildStrokeSvg(shapeType, width, height, borderRadius, strokePaint, strokeWidth, strokeOpacity){
+  function buildStrokeSvg(shapeType, width, height, borderRadius, strokePaint, strokeWidth, strokeOpacity, starParams){
     const sw = Math.max(0, Number(strokeWidth) || 0);
     const so = clamp(strokeOpacity, 0, 1);
     if(sw <= 0 || so <= 0) return null;
@@ -271,7 +270,7 @@ window.createOniwireShapeNodeDef = function createOniwireShapeNodeDef(){
       case "diamond":
       case "hexagon":
       case "star": {
-        const base = getPolygonPoints(shapeType, width, height);
+        const base = getPolygonPoints(shapeType, width, height, starParams);
         const outwardOffset = shapeType === "star" ? 0 : half;
         const pts = offsetPolygonPointsOutward(base, width / 2, height / 2, outwardOffset) || base;
         d = `M ${pts.map((p) => `${p.x} ${p.y}`).join(" L ")} Z`;
@@ -469,6 +468,8 @@ window.createOniwireShapeNodeDef = function createOniwireShapeNodeDef(){
       strokeWidth: 0,
       strokeOpacity: 1,
       borderRadius: 0,
+      starPoints: 5,
+      starInnerRadius: 38,
       x: 100,
       y: 100,
       uniform: false
@@ -495,6 +496,7 @@ window.createOniwireShapeNodeDef = function createOniwireShapeNodeDef(){
       const safeBorderRadius = Math.min(borderRadius, Math.min(width, height) / 2);
       const fillOpacity = clamp(node.params.fillOpacity, 0, 1);
       const shapeType = node.params.shape || "circle";
+      const starParams = window.oniwireShapeGeometry.normalizeStarParams(node.params);
 
       let fillValue = fallbackColor;
       const fillLayer = inputs?.["fill color"]?.el || inputs?.fill?.el || null;
@@ -530,6 +532,8 @@ window.createOniwireShapeNodeDef = function createOniwireShapeNodeDef(){
       node._shapeStrokeInputConnected = Boolean(strokeLayer);
 
       wrap.dataset.maskShape = shapeType;
+      wrap.dataset.maskStarPoints = String(starParams.starPoints);
+      wrap.dataset.maskStarInnerRadius = String(starParams.starInnerRadius);
       wrap.dataset.maskWidth = String(width);
       wrap.dataset.maskHeight = String(height);
       wrap.dataset.maskX = String(x);
@@ -546,9 +550,9 @@ window.createOniwireShapeNodeDef = function createOniwireShapeNodeDef(){
       shape.style.background = fillValue;
       shape.style.backgroundColor = fallbackColor;
       shape.style.opacity = String(fillOpacity);
-      applyBasicShapeStyle(shape, shapeType, safeBorderRadius);
+      applyBasicShapeStyle(shape, shapeType, safeBorderRadius, width, height, starParams);
 
-      const strokeOverlay = buildStrokeSvg(shapeType, width, height, safeBorderRadius, strokePaint, strokeWidth, strokeOpacity);
+      const strokeOverlay = buildStrokeSvg(shapeType, width, height, safeBorderRadius, strokePaint, strokeWidth, strokeOpacity, starParams);
       if(strokeOverlay){
         strokeOverlay.style.left = (x - width / 2) + "px";
         strokeOverlay.style.top = (y - height / 2) + "px";
@@ -576,7 +580,7 @@ window.createOniwireShapeNodeDef = function createOniwireShapeNodeDef(){
         texturedFrame.style.pointerEvents = "none";
         texturedFrame.style.opacity = String(fillOpacity);
 
-        const localClip = getLocalShapeClipPath(shapeType);
+        const localClip = getLocalShapeClipPath(shapeType, width, height, starParams);
         if(localClip){
           texturedFrame.style.clipPath = localClip;
           texturedFrame.style.webkitClipPath = localClip;
@@ -626,6 +630,10 @@ window.createOniwireShapeNodeDef = function createOniwireShapeNodeDef(){
     inspector: (node) => ([
       { k: "shape", type: "select", label: "Shape", options: ["circle", "rectangle", "triangle", "diamond", "hexagon", "star"] },
       { type: "figma2d", label: "Size", kx: "width", ky: "height", lx: "W", ly: "H", minX: 10, maxX: Math.max(1500, Number(node.params.width) || 0), minY: 10, maxY: Math.max(1500, Number(node.params.height) || 0), step: 1, resetX: 120, resetY: 120 },
+      ...(node.params.shape === "star" ? [
+        { k: "starPoints", type: "range", label: "Points", min: 3, max: 256, step: 1 },
+        { k: "starInnerRadius", type: "range", label: "Inner Radius (%)", min: 10, max: 99, step: 1 }
+      ] : []),
       { k: "uniform", type: "checkbox", label: "Uniform" },
       {
         k: "color",

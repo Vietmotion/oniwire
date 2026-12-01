@@ -66,6 +66,7 @@ window.initOniwireCloud = function initOniwireCloud({ utilsApi, serializeGraph, 
   function renderSession(){
     signedOut.hidden = Boolean(session);
     signedIn.hidden = !session;
+    panel.classList.toggle("isSignedOut", !session);
     openButton.classList.toggle("signedIn", Boolean(session));
     openButton.title = session ? "Cloud workspace (signed in)" : "Account and cloud projects";
     byId("cloudAccountBar").hidden = !session;
@@ -334,7 +335,7 @@ window.initOniwireCloud = function initOniwireCloud({ utilsApi, serializeGraph, 
     await refresh(result.project.id);
     show(result.warning || "Copied online. The local project was not changed.");
   }));
-  byId("cloudLoad").addEventListener("click", run(async () => {
+  const loadSelectedProject = run(async () => {
     const project = selectedProject();
     if(!window.confirm(`Load "${project.name}"? This replaces the current canvas. Save your current work first.`)) return;
     const owner = session.user.id;
@@ -360,7 +361,11 @@ window.initOniwireCloud = function initOniwireCloud({ utilsApi, serializeGraph, 
     rememberSaveTarget(project, owner, canvasGeneration);
     projectName.value = project.name;
     show("Loaded online project. Local saved projects were not changed.");
-  }));
+    closeMove();
+    panel.close();
+  });
+  byId("cloudLoad").addEventListener("click", loadSelectedProject);
+  projectList.addEventListener("dblclick", loadSelectedProject);
   byId("cloudUpdate").addEventListener("click", run(async () => {
     const project = selectedProject();
     if(!window.confirm(`Replace online project "${project.name}" with a snapshot of the current canvas?`)) return;

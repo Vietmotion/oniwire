@@ -616,7 +616,11 @@ test("automatic Save preserves revision checks and never rebinds a replaced canv
   click("cloudOpen");
   element("cloudProjectList").value = project.id;
   await click("cloudLoad");
-  click("cloudClose");
+  assert.equal(element("cloudPanel").open, false, "successful loads close the workspace");
+  click("cloudOpen");
+  element("cloudProjectList").value = project.id;
+  await element("cloudProjectList").handlers.dblclick();
+  assert.equal(element("cloudPanel").open, false, "double-click loads the selected project and closes the workspace");
   await click("cloudQuickSave");
   assert.doesNotMatch(workspace.notifications.at(-1), /changed elsewhere/);
 

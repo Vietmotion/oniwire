@@ -114,18 +114,7 @@ window.createOniwireBlurNodeDef = function createOniwireBlurNodeDef({
         ctx.closePath();
         break;
       case "star": {
-        const pts = [
-          [x, y - halfH],
-          [x + (width * 0.11), y - (height * 0.15)],
-          [x + halfW, y - (height * 0.15)],
-          [x + (width * 0.18), y + (height * 0.07)],
-          [x + (width * 0.29), y + halfH],
-          [x, y + (height * 0.20)],
-          [x - (width * 0.29), y + halfH],
-          [x - (width * 0.18), y + (height * 0.07)],
-          [x - halfW, y - (height * 0.15)],
-          [x - (width * 0.11), y - (height * 0.15)]
-        ];
+        const pts = window.oniwireShapeGeometry.getStarPoints(width, height, x, y, shapeMeta);
         ctx.moveTo(pts[0][0], pts[0][1]);
         for(let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
         ctx.closePath();

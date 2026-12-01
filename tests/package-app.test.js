@@ -258,6 +258,7 @@ test("a custom Package used as a Composite mask retains its canvas coordinates",
     buildRampMaskUrl: () => null,
     buildGradientMaskUrl: () => null,
     buildShapeMaskUrl: () => null,
+    cloneLayerForComposite: source => source.cloneNode(true),
     getCanvasSize: () => ({ width: 1280, height: 720 }),
     startLiveMaskUpdate: (_target, source) => { driver = source; }
   });

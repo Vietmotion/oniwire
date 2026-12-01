@@ -114,7 +114,7 @@ window.createOniwireExportApi = function createOniwireExportApi(deps){
 		return { width, height };
 	}
 
-	function polygonPoints(shapeType, width, height, cx, cy){
+	function polygonPoints(shapeType, width, height, cx, cy, shapeParams = {}){
 		const rx = width / 2;
 		const ry = height / 2;
 		if(shapeType === "triangle"){
@@ -132,16 +132,7 @@ window.createOniwireExportApi = function createOniwireExportApi(deps){
 			return pts;
 		}
 		if(shapeType === "star"){
-			const pts = [];
-			const irx = rx * 0.5;
-			const iry = ry * 0.5;
-			for(let i = 0; i < 10; i++){
-				const a = (Math.PI / 5) * i - Math.PI / 2;
-				const rrX = i % 2 === 0 ? rx : irx;
-				const rrY = i % 2 === 0 ? ry : iry;
-				pts.push([cx + rrX * Math.cos(a), cy + rrY * Math.sin(a)]);
-			}
-			return pts;
+			return window.oniwireShapeGeometry.getStarPoints(width, height, cx, cy, shapeParams);
 		}
 		return [];
 	}
@@ -266,7 +257,7 @@ window.createOniwireExportApi = function createOniwireExportApi(deps){
 		return true;
 	}
 
-	function traceShapePath(ctx, shapeType, width, height, cx, cy, borderRadius){
+	function traceShapePath(ctx, shapeType, width, height, cx, cy, borderRadius, shapeParams = {}){
 		const rx = width / 2;
 		const ry = height / 2;
 		ctx.beginPath();
@@ -296,7 +287,7 @@ window.createOniwireExportApi = function createOniwireExportApi(deps){
 			ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
 			return;
 		}
-		const points = polygonPoints(shapeType, width, height, cx, cy);
+		const points = polygonPoints(shapeType, width, height, cx, cy, shapeParams);
 		if(points.length < 3){
 			ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
 			return;
@@ -426,7 +417,7 @@ window.createOniwireExportApi = function createOniwireExportApi(deps){
 			};
 		}
 
-		const points = polygonPoints(shapeType, width, height, 0, 0);
+		const points = polygonPoints(shapeType, width, height, 0, 0, p);
 		if(points.length < 3){
 			return { ok: false, reason: `Unsupported shape type '${shapeType}'.` };
 		}
@@ -789,7 +780,7 @@ window.createOniwireExportApi = function createOniwireExportApi(deps){
 
 		ctx.clearRect(0, 0, canvas.width, canvas.height);
 		applyCanvasFillStyle(ctx, fillSpec, fallbackColor, canvas.width, canvas.height);
-		traceShapePath(ctx, shapeType, width, height, canvas.width / 2, canvas.height / 2, borderRadius);
+		traceShapePath(ctx, shapeType, width, height, canvas.width / 2, canvas.height / 2, borderRadius, p);
 		ctx.fill();
 		if(strokeWidth > 0 && strokeOpacity > 0){
 			ctx.save();
@@ -798,7 +789,7 @@ window.createOniwireExportApi = function createOniwireExportApi(deps){
 			ctx.lineWidth = strokeWidth;
 			ctx.lineJoin = "round";
 			ctx.lineCap = "round";
-			traceShapePath(ctx, shapeType, width, height, canvas.width / 2, canvas.height / 2, borderRadius);
+			traceShapePath(ctx, shapeType, width, height, canvas.width / 2, canvas.height / 2, borderRadius, p);
 			ctx.stroke();
 			ctx.restore();
 		}
@@ -1877,6 +1868,7 @@ window.createOniwireExportApi = function createOniwireExportApi(deps){
 	function buildEmbedScript(animData){
 		const runtime = `(function(){
 	var payload = __ONIWIRE_PAYLOAD__;
+	var oniwireColorEngine = __ONIWIRE_COLOR_ENGINE__;
 	function toNumber(v, fallback){ var n = Number(v); return Number.isFinite(n) ? n : (fallback || 0); }
 	function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
 	function hexToRgba(hex, alpha){
@@ -1970,7 +1962,7 @@ window.createOniwireExportApi = function createOniwireExportApi(deps){
 		return null;
 	};
 
-	CompactGraphPlayer.prototype.drawShape = function(ctx, shapeType, x, y, width, height){
+	CompactGraphPlayer.prototype.drawShape = function(ctx, shapeType, x, y, width, height, shapeParams = {}){
 		var w = Math.max(1, toNumber(width, 100));
 		var h = Math.max(1, toNumber(height, w));
 		var rx = w / 2;
@@ -1993,22 +1985,10 @@ window.createOniwireExportApi = function createOniwireExportApi(deps){
 			return;
 		}
 		if(shapeType === 'star'){
-			var starPts = [
-				[0.5, 0],
-				[0.61, 0.35],
-				[0.98, 0.35],
-				[0.68, 0.57],
-				[0.79, 0.91],
-				[0.5, 0.7],
-				[0.21, 0.91],
-				[0.32, 0.57],
-				[0.02, 0.35],
-				[0.39, 0.35]
-			];
+			var starPts = window.oniwireShapeGeometry.getStarPoints(w, h, x, y, shapeParams);
 			for(var j=0;j<starPts.length;j++){
-				var sx = x - rx + (starPts[j][0] * w);
-				var sy = y - ry + (starPts[j][1] * h);
-				if(j===0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+				if(j===0) ctx.moveTo(starPts[j][0], starPts[j][1]);
+				else ctx.lineTo(starPts[j][0], starPts[j][1]);
 			}
 			ctx.closePath();
 			return;
@@ -2223,7 +2203,7 @@ window.createOniwireExportApi = function createOniwireExportApi(deps){
 			if(fillInShape && fillInShape.canvas){
 				var shapeMaskLayer = this.createLayer();
 				shapeMaskLayer.ctx.fillStyle = '#ffffff';
-				this.drawShape(shapeMaskLayer.ctx, params.shape || 'circle', x, y, shapeWidth, shapeHeight);
+				this.drawShape(shapeMaskLayer.ctx, params.shape || 'circle', x, y, shapeWidth, shapeHeight, params);
 				shapeMaskLayer.ctx.fill();
 				c2.ctx.drawImage(fillInShape.canvas, 0, 0);
 				c2.ctx.globalCompositeOperation = 'destination-in';
@@ -2231,7 +2211,7 @@ window.createOniwireExportApi = function createOniwireExportApi(deps){
 				c2.ctx.globalCompositeOperation = 'source-over';
 			}else{
 				c2.ctx.fillStyle = params.color || '#3b82f6';
-				this.drawShape(c2.ctx, params.shape || 'circle', x, y, shapeWidth, shapeHeight);
+				this.drawShape(c2.ctx, params.shape || 'circle', x, y, shapeWidth, shapeHeight, params);
 				c2.ctx.fill();
 			}
 			if(strokeWidth > 0 && strokeOpacity > 0){
@@ -2241,7 +2221,7 @@ window.createOniwireExportApi = function createOniwireExportApi(deps){
 				c2.ctx.lineWidth = strokeWidth;
 				c2.ctx.lineCap = 'round';
 				c2.ctx.lineJoin = 'round';
-				this.drawShape(c2.ctx, params.shape || 'circle', x, y, shapeWidth, shapeHeight);
+				this.drawShape(c2.ctx, params.shape || 'circle', x, y, shapeWidth, shapeHeight, params);
 				c2.ctx.stroke();
 				c2.ctx.restore();
 			}
@@ -2585,6 +2565,29 @@ window.createOniwireExportApi = function createOniwireExportApi(deps){
 				result = this.attachTimelineMeta({ canvas: cOut.canvas }, srcMOMeta.intro, nextOutMeta);
 			}
 		}
+		else if(node.type === 'ColorCorrect' || node.type === 'Grade' || node.type === 'Hue' || node.type === 'Curves'){
+			var srcColor = this.getInput(nodeId, ['in','source'], timeSec, cache);
+			if(srcColor && srcColor.canvas){
+				if(!oniwireColorEngine || typeof oniwireColorEngine.applyToCanvas !== 'function'){
+					throw new Error('Shared color engine is unavailable in this export runtime.');
+				}
+				var colorMeta = this.getTimelineMeta(srcColor);
+				var maskColor = this.getInput(nodeId, ['mask'], timeSec, cache);
+				var maskWire = this.wires.find(function(wire){
+					return wire.to && String(wire.to.nodeId) === String(nodeId) && String(wire.to.port) === 'mask';
+				});
+				var maskNode = maskWire?.from ? this.nodes.get(String(maskWire.from.nodeId)) : null;
+				var maskMode = maskNode && maskNode.type === 'Shape' ? 'alpha' : 'luminance';
+				var corrected = oniwireColorEngine.applyToCanvas(
+					srcColor.canvas,
+					{ type: node.type, params: params },
+					{ maskCanvas: maskColor && maskColor.canvas ? maskColor.canvas : null, maskMode: maskMode }
+				);
+				var cColor = this.createLayer();
+				cColor.ctx.drawImage(corrected, 0, 0);
+				result = this.attachTimelineMeta({ canvas: cColor.canvas }, colorMeta.intro, colorMeta.outro);
+			}
+		}
 		else if(node.type === 'Glow'){
 			var srcG = this.getInput(nodeId, ['in','source'], timeSec, cache);
 			if(srcG && srcG.canvas){
@@ -2718,7 +2721,12 @@ window.createOniwireExportApi = function createOniwireExportApi(deps){
 	player.play();
 })();`;
 
-		return runtime.replace("__ONIWIRE_PAYLOAD__", JSON.stringify(animData));
+		const colorEngineSource = typeof window.oniwireColorEngineSource === "string"
+			? window.oniwireColorEngineSource
+			: "null";
+		return runtime
+			.replace("__ONIWIRE_COLOR_ENGINE__", colorEngineSource)
+			.replace("__ONIWIRE_PAYLOAD__", JSON.stringify(animData));
 	}
 
 	async function exportAnimationJSON(name = "animation"){
@@ -3164,7 +3172,7 @@ window.createOniwireExportApi = function createOniwireExportApi(deps){
 				}else if(shapeType === "rectangle"){
 					shapeMarkup = `<rect x="${toNum(bounds.x)}" y="${toNum(bounds.y)}" width="${toNum(width)}" height="${toNum(height)}" rx="${toNum(radius)}" ry="${toNum(radius)}" fill="${fillPaint}" fill-opacity="${toNum(fillOpacity)}"${strokeWidth > 0 ? ` stroke=\"${strokePaint}\" stroke-width=\"${toNum(strokeWidth)}\" stroke-opacity=\"${toNum(strokeOpacity)}\"` : ""}/>`;
 				}else{
-					const pts = polygonPoints(shapeType, width, height, x, y);
+					const pts = polygonPoints(shapeType, width, height, x, y, p);
 					if(!pts.length) return "";
 					const ptsStr = pts.map(pt => `${toNum(pt[0])},${toNum(pt[1])}`).join(" ");
 					shapeMarkup = `<polygon points="${ptsStr}" fill="${fillPaint}" fill-opacity="${toNum(fillOpacity)}"${strokeWidth > 0 ? ` stroke=\"${strokePaint}\" stroke-width=\"${toNum(strokeWidth)}\" stroke-opacity=\"${toNum(strokeOpacity)}\"` : ""}/>`;

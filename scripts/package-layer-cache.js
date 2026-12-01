@@ -2,8 +2,8 @@
   if(typeof module === "object" && module.exports) module.exports = factory();
   else root.oniwirePackageLayerCache = factory();
 })(typeof globalThis !== "undefined" ? globalThis : this, function(){
-  const allowedTypes = new Set(["Color", "Gradient", "Ramp", "Reroute", "Shape", "Image", "Clone", "Composite", "Blur", "Glow", "ColorCorrect"]);
-  const layerTypes = new Set(["Color", "Gradient", "Shape", "Image", "Clone", "Composite", "Blur", "Glow", "ColorCorrect"]);
+  const allowedTypes = new Set(["Color", "Gradient", "Ramp", "Reroute", "Shape", "Image", "Clone", "Composite", "Blur", "Glow"]);
+  const layerTypes = new Set(["Color", "Gradient", "Shape", "Image", "Clone", "Composite", "Blur", "Glow"]);
   const maxImageChars = 64 * 1024 * 1024;
   const unsafeStyle = /(?:\\|url\s*\(|image-set\s*\(|expression\s*\(|@|https?:|file:|blob:|data:|animation|transition|mask)/i;
   const safeAttribute = name => name === "style" || /^data-[a-z0-9-]+$/.test(name);

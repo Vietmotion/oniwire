@@ -95,7 +95,7 @@ window.createOniwireParticleNodeDef = function createOniwireParticleNodeDef({ ge
     return fg || null;
   };
 
-  const localClipFromShapeType = (shapeType) => {
+  const localClipFromShapeType = (shapeType, shapeMeta) => {
     switch(String(shapeType || "").toLowerCase()){
       case "triangle":
         return "polygon(50% 0%, 100% 100%, 0% 100%)";
@@ -103,8 +103,10 @@ window.createOniwireParticleNodeDef = function createOniwireParticleNodeDef({ ge
         return "polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)";
       case "hexagon":
         return "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)";
-      case "star":
-        return "polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)";
+      case "star": {
+        const points = window.oniwireShapeGeometry.getStarPoints(100, 100, 50, 50, shapeMeta);
+        return `polygon(${points.map(([x, y]) => `${x}% ${y}%`).join(", ")})`;
+      }
       default:
         return "";
     }
@@ -221,7 +223,10 @@ window.createOniwireParticleNodeDef = function createOniwireParticleNodeDef({ ge
         p.style.height = `${size}px`;
         p.style.transform = "translate(-50%, -50%)";
         p.style.borderRadius = shape === "circle" ? "999px" : "0";
-        const shapeClip = localClipFromShapeType(shape);
+        const shapeClip = localClipFromShapeType(shape, {
+          starPoints: shapeInputEl?.dataset?.maskStarPoints,
+          starInnerRadius: shapeInputEl?.dataset?.maskStarInnerRadius
+        });
         if(shapeClip){
           p.style.clipPath = shapeClip;
           p.style.webkitClipPath = shapeClip;

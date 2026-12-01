@@ -37,6 +37,7 @@
   overflow: auto;
   color-scheme: dark;
 }
+.cloudPanel.isSignedOut{ width:min(440px, calc(100vw - 32px)); }
 .cloudPanel:not([open]){ display:none; }
 .cloudPanel::backdrop{ background: rgba(3,6,10,.72); }
 .cloudHeader, .cloudAccountBar, .cloudSectionTitle{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
@@ -234,6 +235,50 @@ select#nodeType optgroup{
 
 .nodeDropdown.hidden{ display:none; }
 
+.addNodeMenu{
+  position:fixed;
+  z-index:10020;
+  display:grid;
+  grid-template-columns:108px minmax(0, 1fr);
+  width:min(360px, calc(100vw - 16px));
+  max-height:min(70vh, 520px);
+  overflow:hidden;
+  padding:0;
+}
+
+.nodeMenuCategories, .nodeMenuNodes{
+  min-height:0;
+  overflow-y:auto;
+  display:grid;
+  align-content:start;
+  gap:4px;
+  padding:8px;
+}
+
+.nodeMenuCategories{
+  border-right:1px solid var(--line);
+  background:rgba(0,0,0,.12);
+}
+
+.nodeMenuCategory{
+  width:100%;
+  padding:8px 7px;
+  border:1px solid transparent;
+  border-radius:5px;
+  background:transparent;
+  color:var(--muted);
+  font-size:11px;
+  text-align:left;
+}
+
+.nodeMenuCategory:hover, .nodeMenuCategory.active{
+  border-color:rgba(122,167,255,.28);
+  background:rgba(83,126,228,.18);
+  color:var(--text);
+}
+
+.nodeMenuNodes .nodeDropdownItem{ margin:0; }
+
 .nodeDropdownItem{
   display:block;
   width: 100%;
@@ -245,6 +290,8 @@ select#nodeType optgroup{
   color: var(--text);
   text-align: left;
 }
+
+.nodeDropdownItem:disabled{ opacity:.5; cursor:not-allowed; }
 
 .nodeDropdownItem:hover{
   background: rgba(255,255,255,.08);
@@ -1020,6 +1067,14 @@ select option{
 #previewViewport.pannable{ cursor: default; }
 #previewViewport.panning { cursor: grabbing; }
 
+.imageGradePreviewStatus{
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 20;
+  pointer-events: none;
+}
+
 #previewInner{
   position: absolute;
   left: 0;
@@ -1172,6 +1227,51 @@ select option{
 .kv .row.rowFull{
   grid-template-columns: 1fr;
 }
+
+.hueRangeEditor{ display:grid; gap:8px; }
+.hueRangeHeader, .hueRangeFooter{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  font-size:11px;
+  color:var(--muted);
+}
+.hueRangeFooter button{ padding:4px 10px; }
+.hueRangeTrack{
+  position:relative;
+  height:56px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:6px;
+  background:linear-gradient(to right, #00ffff, #0000ff, #ff00ff, #ff0000, #ffff00, #00ff00, #00ffff) top / 100% 15px no-repeat, rgba(0,0,0,.35);
+  touch-action:none;
+}
+.hueRangeBand{
+  position:absolute;
+  top:0;
+  bottom:7px;
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.7);
+  cursor:grab;
+}
+.hueRangeBand:active{ cursor:grabbing; }
+.hueRangeTrack .hueRangeCenter,
+.hueRangeTrack .hueRangeMarker{
+  position:absolute;
+  transform:translateX(-50%);
+  min-width:0;
+  padding:0;
+  border:1px solid #101820;
+  border-radius:2px;
+  background:#f4f7ff;
+  cursor:ew-resize;
+}
+.hueRangeTrack .hueRangeCenter{ top:26px; width:12px; height:15px; border-radius:4px; cursor:grab; }
+.hueRangeTrack .hueRangeOuter{ top:32px; width:8px; height:17px; }
+.hueRangeTrack .hueRangeInner{ top:19px; width:6px; height:17px; background:#9db4d7; }
+.hueRangeTrack button:focus-visible{ outline:2px solid #fff; outline-offset:2px; z-index:2; }
+
 label{ font-size:12px; color: var(--muted); }
 
 input[type="text"], input[type="number"], input[type="color"]{
@@ -2841,26 +2941,30 @@ input.scrubValueEditor{
   width: 100%;
   padding: 8px 10px;
   text-align: left;
-  border-color: rgba(170, 196, 236, .28);
-  background: linear-gradient(180deg, rgba(15, 22, 34, .94), rgba(10, 16, 26, .96));
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .035);
+  border-color: rgba(255, 255, 255, .10);
+  background: rgba(255, 255, 255, .04);
+  color: rgba(255, 255, 255, .88);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .025);
 }
 
-.figmaBox:focus-within{
-  border-color: rgba(124, 176, 255, .72);
-  box-shadow: inset 0 0 0 1px rgba(160, 206, 255, .24), 0 0 0 2px rgba(99, 164, 255, .16);
+.figmaBox:focus-within,
+.figmaBox.isEditing{
+  border-color: rgba(255, 255, 255, .20);
+  background: rgba(255, 255, 255, .07);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .04);
 }
 
-.figmaBoxTag{
+.figmaBox .smScrubTag{
   font-size: 10px;
   letter-spacing: .06em;
-  color: rgba(162, 191, 236, .92);
+  color: rgba(255, 255, 255, .58);
   font-weight: 650;
 }
 
 .figmaBox .smScrubValue{
   min-width: 0;
   text-align: right;
+  color: rgba(255, 255, 255, .86);
 }
 /* ─────────────────────────────────────────────────── */
 

@@ -62,7 +62,6 @@ window.createOniwireImageNodeDef = function createOniwireImageNodeDef(){
       },
       { k: "width", type: "range", label: "Width", min: 10, max: Math.max(2000, Number(node.params.width) || 0), step: 1 },
       { k: "height", type: "range", label: "Height", min: 10, max: Math.max(2000, Number(node.params.height) || 0), step: 1 },
-      { k: "opacity", type: "range", label: "Opacity", min: 0, max: 100, step: 1 },
       { k: "x", type: "range", label: "X", min: 0, max: 1200, step: 1 },
       { k: "y", type: "range", label: "Y", min: 0, max: 1200, step: 1 }
     ])

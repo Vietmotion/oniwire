@@ -1,4 +1,4 @@
-window.createOniwireTransformNodeDef = function createOniwireTransformNodeDef({ propagateMotionFlag, state, measureLayerBounds, getCanvasSize }){
+window.createOniwireTransformNodeDef = function createOniwireTransformNodeDef({ propagateMotionFlag, state, measureLayerBounds, getCanvasSize, cloneLayerForTransform }){
   function getTransformedBounds(bounds, { x, y, scaleX, scaleY, rotateDeg, pivotX, pivotY }){
     if(!bounds) return null;
 
@@ -51,7 +51,7 @@ window.createOniwireTransformNodeDef = function createOniwireTransformNodeDef({ 
       wrap.style.isolation = "isolate";
       propagateMotionFlag(wrap, src.el);
 
-      const clone = src.el.cloneNode(true);
+      const clone = cloneLayerForTransform(src.el);
       wrap.appendChild(clone);
 
       const x = Number(node.params.x) || 0;

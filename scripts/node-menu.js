@@ -1,19 +1,14 @@
 window.createOniwireNodeMenuApi = function createOniwireNodeMenuApi(deps){
   const {
-    nodeButtonsEl,
-    nodeDropdown,
+    menuEl,
+    triggerEl,
+    NODE_DEFS,
+    NODE_CATEGORIES,
+    getNodeDisplayName,
     addNode,
     canAddNodeType,
     onBlockedNodeType
   } = deps;
-
-  const NODE_GROUPS = {
-    generator: ["Color", "Gradient", "Particle", "Ramp", "Shape", "Text", "Image", "GenerateImage", "GenerateVideo", "Pen"],
-    operation: ["Transform", "Clone", "Composite", "Group", "Package", "ColorCorrect"],
-    motion: ["MotionIn", "Motion", "MotionOut"],
-    effect: ["Blur", "Erode", "Mirror", "Glow", "Curves", "Stylize"],
-    output: ["Output"]
-  };
 
   const NODE_LABELS = {
     GenerateImage: "Generate Image",
@@ -24,103 +19,184 @@ window.createOniwireNodeMenuApi = function createOniwireNodeMenuApi(deps){
     MotionOut: "Motion - Out"
   };
 
-  let activeGroup = "generator";
+  const HIDDEN_NODE_TYPES = new Set(["Kalei", "PackageInput", "PackageOutput"]);
+  const EFFECT_NODE_TYPES = new Set(["Blur", "Erode", "Mirror", "Glow", "Curves", "Grade", "Hue", "Stylize", "ColorCorrect"]);
+  const SECTION_ORDER = ["Generator", "Operation", "Motion", "Effect", "Editor", "Output", "Other"];
+  let activeCategory = "Generator";
 
-  function setActiveGroup(group){
-    activeGroup = group;
-    document.querySelectorAll(".nodeCategoryBtn").forEach(btn => {
-      const active = btn.getAttribute("data-group") === group;
-      btn.classList.toggle("active", active);
+  function setOpen(open){
+    if(!menuEl) return;
+    menuEl.classList.toggle("hidden", !open);
+    menuEl.setAttribute("aria-hidden", open ? "false" : "true");
+    triggerEl?.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function close(){
+    setOpen(false);
+  }
+
+  function getSection(type){
+    const category = NODE_CATEGORIES[type] || "Other";
+    if(category === "Generators") return "Generator";
+    if(category === "Operations") return EFFECT_NODE_TYPES.has(type) ? "Effect" : "Operation";
+    return category;
+  }
+
+  function getSections(){
+    const groups = new Map();
+    for(const type of Object.keys(NODE_DEFS || {})){
+      if(HIDDEN_NODE_TYPES.has(type)) continue;
+      const category = getSection(type);
+      if(!groups.has(category)) groups.set(category, []);
+      groups.get(category).push(type);
+    }
+    return Array.from(groups.entries()).sort(([a], [b]) => {
+      const indexA = SECTION_ORDER.indexOf(a);
+      const indexB = SECTION_ORDER.indexOf(b);
+      return (indexA < 0 ? SECTION_ORDER.length : indexA) - (indexB < 0 ? SECTION_ORDER.length : indexB) || a.localeCompare(b);
     });
   }
 
-  function closeNodeDropdown(){
-    if(!nodeDropdown) return;
-    nodeDropdown.classList.add("hidden");
-    nodeDropdown.setAttribute("aria-hidden", "true");
-    nodeDropdown.innerHTML = "";
-  }
+  function renderMenu(){
+    const sections = getSections();
+    if(!sections.some(([category]) => category === activeCategory)){
+      activeCategory = sections[0]?.[0] || "";
+    }
 
-  function openNodeDropdown(group, anchorEl){
-    if(!nodeDropdown || !nodeButtonsEl) return;
-    const list = NODE_GROUPS[group] || [];
-    nodeDropdown.innerHTML = "";
+    const categoriesEl = document.createElement("div");
+    categoriesEl.className = "nodeMenuCategories";
+    categoriesEl.setAttribute("role", "group");
+    categoriesEl.setAttribute("aria-label", "Node sections");
+    for(const [category] of sections){
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "nodeMenuCategory" + (category === activeCategory ? " active" : "");
+      button.setAttribute("role", "menuitemradio");
+      button.setAttribute("aria-checked", category === activeCategory ? "true" : "false");
+      button.dataset.category = category;
+      button.textContent = category;
+      button.addEventListener("mouseenter", () => {
+        if(activeCategory === category) return;
+        activeCategory = category;
+        renderMenu();
+      });
+      categoriesEl.appendChild(button);
+    }
 
-    for(const type of list){
+    const nodesEl = document.createElement("div");
+    nodesEl.className = "nodeMenuNodes";
+    nodesEl.setAttribute("role", "group");
+    nodesEl.setAttribute("aria-label", `${activeCategory} nodes`);
+    const activeTypes = sections.find(([category]) => category === activeCategory)?.[1] || [];
+    activeTypes.sort((a, b) => getDisplayName(a).localeCompare(getDisplayName(b)));
+    for(const type of activeTypes){
       const gate = typeof canAddNodeType === "function" ? canAddNodeType(type) : { ok: true };
       const item = document.createElement("button");
       item.type = "button";
       item.className = "nodeDropdownItem";
-      item.textContent = NODE_LABELS[type] || type;
+      item.setAttribute("role", "menuitem");
       item.dataset.node = type;
+      item.textContent = getDisplayName(type);
       if(gate && gate.ok === false){
         item.disabled = true;
         item.title = gate.reason || "Blocked by current export mode";
-        item.style.opacity = "0.5";
-        item.style.cursor = "not-allowed";
       }
-      nodeDropdown.appendChild(item);
+      nodesEl.appendChild(item);
     }
 
-    const parentRect = nodeButtonsEl.getBoundingClientRect();
-    const btnRect = anchorEl.getBoundingClientRect();
-    const left = btnRect.left - parentRect.left;
-    const top = btnRect.bottom - parentRect.top + 6;
+    menuEl.replaceChildren(categoriesEl, nodesEl);
+  }
 
-    nodeDropdown.style.left = `${Math.max(0, left)}px`;
-    nodeDropdown.style.top = `${top}px`;
+  function positionMenu(){
+    menuEl.style.maxHeight = "";
+    const buttonRect = triggerEl.getBoundingClientRect();
+    const menuRect = menuEl.getBoundingClientRect();
+    const viewportWidth = document.documentElement?.clientWidth || window.innerWidth;
+    const viewportHeight = document.documentElement?.clientHeight || window.innerHeight;
+    const width = Math.min(menuRect.width || 360, viewportWidth);
+    const height = Math.min(menuRect.height || 360, viewportHeight);
+    const belowSpace = Math.max(0, viewportHeight - buttonRect.bottom - 16);
+    const aboveSpace = Math.max(0, buttonRect.top - 16);
+    const placeBelow = belowSpace >= height || belowSpace >= aboveSpace;
+    const availableHeight = placeBelow ? belowSpace : aboveSpace;
+    const top = placeBelow
+      ? Math.min(buttonRect.bottom + 8, viewportHeight - 8)
+      : Math.max(8, buttonRect.top - Math.min(height, availableHeight) - 8);
+    const left = Math.max(8, Math.min(buttonRect.right + 8, viewportWidth - width - 8));
+    menuEl.style.maxHeight = `${Math.min(height, availableHeight)}px`;
+    menuEl.style.left = `${left}px`;
+    menuEl.style.top = `${top}px`;
+  }
 
-    nodeDropdown.classList.remove("hidden");
-    nodeDropdown.setAttribute("aria-hidden", "false");
+  function open(){
+    if(!menuEl || !triggerEl) return;
+    renderMenu();
+    setOpen(true);
+    positionMenu();
   }
 
   function bind(){
-    nodeButtonsEl?.addEventListener("click", (e) => {
-      const btn = e.target.closest?.(".nodeCategoryBtn");
-      if(btn){
-        const group = btn.getAttribute("data-group");
-        if(!group) return;
-        const wasOpen = nodeDropdown && !nodeDropdown.classList.contains("hidden");
-        const sameGroup = group === activeGroup;
+    triggerEl?.addEventListener("click", () => {
+      if(menuEl && !menuEl.classList.contains("hidden")) close();
+      else open();
+    });
 
-        setActiveGroup(group);
-
-        if(wasOpen && sameGroup){
-          closeNodeDropdown();
-        }else{
-          openNodeDropdown(group, btn);
+    menuEl?.addEventListener("click", (event) => {
+      const categoryButton = event.target.closest?.(".nodeMenuCategory");
+      if(categoryButton){
+        const category = categoryButton.dataset.category;
+        if(category){
+          activeCategory = category;
+          renderMenu();
         }
         return;
       }
 
-      const item = e.target.closest?.(".nodeDropdownItem");
-      if(item){
-        const t = item.getAttribute("data-node");
-        if(t){
-          const gate = typeof canAddNodeType === "function" ? canAddNodeType(t) : { ok: true };
-          if(gate && gate.ok === false){
-            if(typeof onBlockedNodeType === "function") onBlockedNodeType(t, gate.reason || "Blocked by current export mode");
-            return;
-          }
-          addNode(t);
-        }
-        closeNodeDropdown();
+      const item = event.target.closest?.(".nodeDropdownItem");
+      const type = item?.dataset.node;
+      if(!type || item.disabled) return;
+
+      const gate = typeof canAddNodeType === "function" ? canAddNodeType(type) : { ok: true };
+      if(gate && gate.ok === false){
+        if(typeof onBlockedNodeType === "function") onBlockedNodeType(type, gate.reason || "Blocked by current export mode");
+        close();
+        return;
+      }
+      addNode(type);
+      close();
+    });
+
+    window.addEventListener("resize", () => {
+      if(menuEl && !menuEl.classList.contains("hidden")) positionMenu();
+    });
+
+    menuEl?.addEventListener("keydown", (event) => {
+      if(event.key === "Escape"){
+        close();
+        triggerEl?.focus();
       }
     });
 
-    window.addEventListener("mousedown", (e) => {
-      if(!nodeDropdown || nodeDropdown.classList.contains("hidden")) return;
-      const within = nodeButtonsEl?.contains(e.target) || nodeDropdown.contains(e.target);
-      if(!within) closeNodeDropdown();
+    window.addEventListener("mousedown", (event) => {
+      if(!menuEl || menuEl.classList.contains("hidden")) return;
+      if(!triggerEl?.contains(event.target) && !menuEl.contains(event.target)) close();
     });
 
-    setActiveGroup("generator");
+    window.addEventListener("keydown", (event) => {
+      if(event.key === "Escape" && menuEl && !menuEl.classList.contains("hidden")){
+        close();
+        triggerEl?.focus();
+      }
+    });
+  }
+
+  function getDisplayName(type){
+    return NODE_LABELS[type] || (typeof getNodeDisplayName === "function" ? getNodeDisplayName(type) : type);
   }
 
   return {
     bind,
-    close: closeNodeDropdown,
-    open: openNodeDropdown,
-    setActiveGroup
+    close,
+    open
   };
 };

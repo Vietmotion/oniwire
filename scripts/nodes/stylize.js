@@ -373,7 +373,8 @@ window.createOniwireStylizeNodeDef = function createOniwireStylizeNodeDef({
     }
 
     if(shapeType === "star"){
-      return `polygon(${x}px ${top}px, ${x + (width * 0.11)}px ${top + (height * 0.35)}px, ${right}px ${top + (height * 0.35)}px, ${x + (width * 0.18)}px ${top + (height * 0.57)}px, ${x + (width * 0.29)}px ${bottom - (height * 0.09)}px, ${x}px ${top + (height * 0.70)}px, ${x - (width * 0.29)}px ${bottom - (height * 0.09)}px, ${x - (width * 0.18)}px ${top + (height * 0.57)}px, ${left}px ${top + (height * 0.35)}px, ${x - (width * 0.11)}px ${top + (height * 0.35)}px)`;
+      const points = window.oniwireShapeGeometry.getStarPoints(width, height, x, y, shapeMeta);
+      return `polygon(${points.map(([px, py]) => `${px}px ${py}px`).join(", ")})`;
     }
 
     return `polygon(${left}px ${top}px, ${right}px ${top}px, ${right}px ${bottom}px, ${left}px ${bottom}px)`;

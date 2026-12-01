@@ -20,6 +20,11 @@ test("static layers allow safe downstream consumers but not masks, inputs or mul
   const motion = structuredClone(pkg);
   motion.params.graph.nodes.push({ id: "6", type: "Motion" });
   assert.equal(cache.eligible(motion, [output], nodes), null);
+  for(const type of ["ColorCorrect", "Grade", "Hue", "Curves"]){
+    const colorEffect = structuredClone(pkg);
+    colorEffect.params.graph.nodes.push({ id: "6", type });
+    assert.equal(cache.eligible(colorEffect, [output], nodes), null);
+  }
 });
 
 function element(tag = "DIV", attrs = {}, children = []){

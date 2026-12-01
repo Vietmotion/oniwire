@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Oniwire (v0.2.8 | 2026-07-03 00:00)</title>
+  <title>Oniwire (v0.2.8 | 2026-12-01 19:52)</title>
   <meta name="description" content="A node-based tool for image editing and vector design. Motion features are in development.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://oniwire.app/">
@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="A node-based tool for image editing and vector design. Motion features are in development.">
   <meta name="twitter:image" content="https://oniwire.app/og-image.png?v=20261128-logo">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20260704">
-  <link rel="stylesheet" href="styles.css?v=20261129-project-title">
+  <link rel="stylesheet" href="styles.css?v=20261201-1952">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Poppins:wght@100;200;300;400;500;600;700;800;900&family=Montserrat:wght@100;200;300;400;500;600;700;800;900&family=Roboto:wght@100;300;400;500;700;900&family=Open+Sans:wght@300;400;500;600;700;800&family=Lato:wght@100;300;400;700;900&family=Nunito:wght@200;300;400;500;600;700;800;900&family=Raleway:wght@100;200;300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&family=Merriweather:wght@300;400;700;900&family=Source+Sans+3:wght@200;300;400;500;600;700;800;900&family=Ubuntu:wght@300;400;500;700&family=Work+Sans:wght@100;200;300;400;500;600;700;800;900&family=DM+Sans:wght@100;200;300;400;500;600;700;800;900&family=Manrope:wght@200;300;400;500;600;700;800&family=Mulish:wght@200;300;400;500;600;700;800;900&family=Oswald:wght@200;300;400;500;600;700&family=Bebas+Neue&family=Fira+Sans:wght@100;200;300;400;500;600;700;800;900&family=PT+Sans:wght@400;700&family=Noto+Sans:wght@100;200;300;400;500;600;700;800;900&family=Quicksand:wght@300;400;500;600;700&family=Rubik:wght@300;400;500;600;700;800;900&family=Karla:wght@200;300;400;500;600;700;800&family=Inconsolata:wght@200;300;400;500;600;700;800;900&display=swap">
@@ -95,47 +95,52 @@
     }
   </style>
   <script src="vendor/html2canvas.min.js"></script>
-  <script src="scripts/export.js?v=20261129-cloud-package"></script>
-  <script src="scripts/node-menu.js?v=20261129-cloud-package"></script>
+  <script src="scripts/shape-geometry.js?v=20261130-star-geometry1"></script>
+  <script src="scripts/export.js?v=20261201-color-pipeline"></script>
+  <script src="scripts/color-engine.js?v=20261201-hue-range"></script>
+  <script src="scripts/node-menu.js?v=20261201-color-nodes"></script>
   <script src="scripts/node-search.js?v=20261128-package2"></script>
   <script src="scripts/nodes/color.js"></script>
   <script src="scripts/nodes/gradient.js"></script>
-  <script src="scripts/nodes/particle.js?v=20260704"></script>
+  <script src="scripts/nodes/particle.js?v=20261201-1952"></script>
   <script src="scripts/nodes/ramp.js"></script>
-  <script src="scripts/nodes/shape.js?v=20261127"></script>
+  <script src="scripts/nodes/shape.js?v=20261201-1952"></script>
   <script src="scripts/nodes/text.js"></script>
-  <script src="scripts/nodes/image.js?v=20261127"></script>
+  <script src="scripts/nodes/image.js?v=20261201-image-opacity"></script>
   <script src="scripts/nodes/generate-image.js?v=20261127"></script>
   <script src="scripts/kling-connection.js?v=20261127"></script>
   <script src="scripts/kling-video-models.js?v=20261127"></script>
   <script src="scripts/nodes/generate-video.js?v=20261127c"></script>
   <script src="scripts/nodes/pen.js"></script>
-  <script src="scripts/nodes/transform.js"></script>
-  <script src="scripts/nodes/motion.js?v=20260327a"></script>
-  <script src="scripts/nodes/blur.js"></script>
+  <script src="scripts/nodes/transform.js?v=20261201-color-canvas"></script>
+  <script src="scripts/nodes/motion.js?v=20261201-1952"></script>
+  <script src="scripts/nodes/blur.js?v=20261201-1952"></script>
   <script src="scripts/nodes/erode.js?v=20260617a"></script>
   <script src="scripts/nodes/kalei.js?v=20260617a"></script>
   <script src="scripts/nodes/glow.js"></script>
-  <script src="scripts/nodes/color_correct.js"></script>
-  <script src="scripts/nodes/curves.js"></script>
-  <script src="scripts/nodes/stylize.js"></script>
+  <script src="scripts/nodes/color_correct.js?v=20261201-color-engine"></script>
+  <script src="scripts/nodes/grade.js?v=20261201-grade-lift-fine"></script>
+  <script src="scripts/nodes/hue.js?v=20261201-hue-range"></script>
+  <script src="scripts/nodes/curves.js?v=20261201-color-engine"></script>
+  <script src="scripts/nodes/stylize.js?v=20261201-1952"></script>
   <script src="scripts/nodes/clone.js"></script>
-  <script src="scripts/nodes/composite.js?v=20261128-package"></script>
+  <script src="scripts/nodes/composite.js?v=20261201-color-canvas"></script>
   <script src="scripts/nodes/output.js"></script>
   <script src="scripts/nodes/reroute.js"></script>
-  <script src="scripts/nodes-clone-composite.js?v=20261128-package"></script>
-  <script src="scripts/nodes.js?v=20261127"></script>
+  <script src="scripts/nodes-clone-composite.js?v=20261201-color-canvas"></script>
+  <script src="scripts/nodes.js?v=20261201-color-engine"></script>
   <script src="scripts/utils.js?v=20261129-project-title"></script>
   <script src="scripts/package-graph.js?v=20261128"></script>
   <script src="scripts/package-evaluate.js"></script>
   <script src="scripts/package-cache.js"></script>
-  <script src="scripts/package-layer-cache.js"></script>
+  <script src="scripts/package-layer-cache.js?v=20261201-1952"></script>
+  <script src="scripts/color-preview-cache.js?v=20261201-hue-cache2"></script>
   <script src="scripts/package-inside.js?v=20261128"></script>
   <script src="scripts/package-inside-editor.js?v=20261128-package2"></script>
   <script src="scripts/package-ui.js?v=20261128-package3"></script>
   <script src="scripts/cloud-config.js"></script>
   <script src="scripts/cloud-service.js?v=20261129-cloud-browser"></script>
-  <script src="scripts/cloud-ui.js?v=20261129-save-shortcut"></script>
+  <script src="scripts/cloud-ui.js?v=20261130-cloud-signin-width"></script>
 </head>
 <body>
   <div class="app inspectorExpanded">
@@ -188,7 +193,8 @@
           <button id="cloudQuickSave" type="button" title="Save a new cloud project" aria-keyshortcuts="Control+s Meta+s">Save</button>
           <button id="cloudQuickSaveAs" type="button" aria-haspopup="dialog" title="Save a new copy as a cloud project">Save as</button>
         </div>
-        <button id="btnAddNode" class="leftQuickBtn addNodeBtn" type="button" aria-label="Add node" title="Add node (Tab)"><span aria-hidden="true">+</span><span class="addNodeLabel">Add node</span><kbd>Tab</kbd></button>
+        <button id="btnAddNode" class="leftQuickBtn addNodeBtn" type="button" aria-label="Add node" aria-haspopup="menu" aria-expanded="false" aria-controls="addNodeMenu" title="Add node (Tab opens search)"><span aria-hidden="true">+</span><span class="addNodeLabel">Add node</span><kbd>Tab</kbd></button>
+        <div id="addNodeMenu" class="nodeDropdown addNodeMenu hidden" role="menu" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -314,6 +320,7 @@
               </div>
               <div id="renderRoot" style="position:absolute; inset:0;"></div>
             </div>
+            <div id="imageGradePreviewStatus" class="pill imageGradePreviewStatus" role="status" hidden>Color effect paused while editing</div>
             <!-- Guide lines clip naturally at canvas bounds -->
             <div id="rulerGuideLayer" class="isHidden" aria-hidden="true"></div>
           </div>
@@ -962,6 +969,7 @@
   const previewZoomSel = document.getElementById("previewZoom");
   const previewViewport = document.getElementById("previewViewport");
   const previewInner = document.getElementById("previewInner"); // or previewScale if you kept that id
+  const imageGradePreviewStatus = document.getElementById("imageGradePreviewStatus");
   const previewFitBtn = document.getElementById("btnPreviewFit");
   const snapGridBtn = document.getElementById("btnSnapGrid");
   const safeZoneOverlay = document.getElementById("safeZoneOverlay");
@@ -3727,7 +3735,8 @@
       inspectorBody.querySelectorAll('[data-k="x"]').forEach(inp => inp.value = node.params.x);
       inspectorBody.querySelectorAll('[data-k="y"]').forEach(inp => inp.value = node.params.y);
 
-      evaluateAndRender();
+      if(hasActiveImageColorEffect(node)) requestImageGeometryPreview(node.id);
+      else evaluateAndRender();
       return;
     }
 
@@ -3741,6 +3750,7 @@
 
 
   previewViewport.addEventListener("pointerup", (e) => {
+    if(isPreviewDragging && dragNodeId) finishImageGeometryPreview();
     if(penCanvasState.active){
       if(penCanvasState.kind === "marquee"){
         const node = penCanvasState.nodeId ? state.nodes.get(penCanvasState.nodeId) : null;
@@ -3773,6 +3783,7 @@
   });
 
   previewViewport.addEventListener("pointercancel", () => {
+    if(isPreviewDragging && dragNodeId) finishImageGeometryPreview();
     if(penCanvasState.active){
       resetPenCanvasState();
       renderInspector();
@@ -3786,6 +3797,11 @@
     isPreviewPanning = false;
     previewViewport.classList.remove("panning");
     drawPenCanvasOverlay();
+  });
+
+  window.addEventListener("blur", () => {
+    finishImageGeometryPreview();
+    finishColorPreviewInteraction();
   });
 
   previewViewport.addEventListener("pointerleave", () => {
@@ -4103,7 +4119,9 @@ utilsApi.initProjectUtils();
       x: Number(target.dataset.maskX || 100),
       y: Number(target.dataset.maskY || 100),
       strokeWidth: Number(target.dataset.maskStrokeWidth || 0),
-      strokeOpacity: Number(target.dataset.maskStrokeOpacity || 0)
+      strokeOpacity: Number(target.dataset.maskStrokeOpacity || 0),
+      starPoints: Number(target.dataset.maskStarPoints || 5),
+      starInnerRadius: Number(target.dataset.maskStarInnerRadius || 38)
     };
   }
 
@@ -4184,18 +4202,7 @@ utilsApi.initProjectUtils();
         break;
       }
       case "star": {
-        const pts = [
-          [x - rx + (0.5 * width), y - ry + (0 * height)],
-          [x - rx + (0.61 * width), y - ry + (0.35 * height)],
-          [x - rx + (0.98 * width), y - ry + (0.35 * height)],
-          [x - rx + (0.68 * width), y - ry + (0.57 * height)],
-          [x - rx + (0.79 * width), y - ry + (0.91 * height)],
-          [x - rx + (0.5 * width), y - ry + (0.7 * height)],
-          [x - rx + (0.21 * width), y - ry + (0.91 * height)],
-          [x - rx + (0.32 * width), y - ry + (0.57 * height)],
-          [x - rx + (0.02 * width), y - ry + (0.35 * height)],
-          [x - rx + (0.39 * width), y - ry + (0.35 * height)]
-        ];
+        const pts = window.oniwireShapeGeometry.getStarPoints(width, height, x, y, meta);
         shapeSvg = `<polygon points="${pts.map(p => p.join(",")).join(" ")}" fill="${shapeFill}" />`;
         break;
       }
@@ -5274,18 +5281,7 @@ utilsApi.initProjectUtils();
         break;
       }
       case "star": {
-        const pts = [
-          [x - rx + (0.5 * width), y - ry + (0 * height)],
-          [x - rx + (0.61 * width), y - ry + (0.35 * height)],
-          [x - rx + (0.98 * width), y - ry + (0.35 * height)],
-          [x - rx + (0.68 * width), y - ry + (0.57 * height)],
-          [x - rx + (0.79 * width), y - ry + (0.91 * height)],
-          [x - rx + (0.5 * width), y - ry + (0.7 * height)],
-          [x - rx + (0.21 * width), y - ry + (0.91 * height)],
-          [x - rx + (0.32 * width), y - ry + (0.57 * height)],
-          [x - rx + (0.02 * width), y - ry + (0.35 * height)],
-          [x - rx + (0.39 * width), y - ry + (0.35 * height)]
-        ];
+        const pts = window.oniwireShapeGeometry.getStarPoints(width, height, x, y, meta);
         ctx.moveTo(pts[0][0], pts[0][1]);
         for(let i = 1; i < pts.length; i++){
           ctx.lineTo(pts[i][0], pts[i][1]);
@@ -5743,7 +5739,7 @@ utilsApi.initProjectUtils();
     tempDiv.style.visibility = "hidden";
     tempDiv.style.opacity = "0";
 
-    const clone = layerEl.cloneNode(true);
+    const clone = cloneLayerForColorCapture(layerEl);
     clone.style.position = "absolute";
     clone.style.inset = "0";
     tempDiv.appendChild(clone);
@@ -5759,7 +5755,7 @@ utilsApi.initProjectUtils();
     let dataUrl = null;
     let simpleRenderSuccess = false;
     const shapes = tempDiv.querySelectorAll("[data-shape]");
-    if(useSimpleShapeRender && shapes.length > 0) {
+    if(useSimpleShapeRender && shapes.length > 0 && !tempDiv.querySelector("canvas")) {
       ctx.fillStyle = "#fff";
       for(const shape of shapes) {
         const rect = shape.getBoundingClientRect();
@@ -5781,6 +5777,12 @@ utilsApi.initProjectUtils();
     }
 
     if(!simpleRenderSuccess) {
+      tempDiv.querySelectorAll("canvas").forEach(canvasEl => {
+        const image = document.createElement("img");
+        for(const attribute of canvasEl.attributes) image.setAttribute(attribute.name, attribute.value);
+        image.src = canvasEl.toDataURL("image/png");
+        canvasEl.replaceWith(image);
+      });
       const referencedFilterDefs = [];
       try{
         const seen = new Set();
@@ -5883,6 +5885,412 @@ utilsApi.initProjectUtils();
     }
   }
 
+  function cloneLayerForColorCapture(sourceEl, preserveVideo = false){
+    let clone = sourceEl.cloneNode(true);
+    const originalCanvases = [
+      ...(sourceEl instanceof HTMLCanvasElement ? [sourceEl] : []),
+      ...Array.from(sourceEl.querySelectorAll("canvas"))
+    ];
+    const clonedCanvases = [
+      ...(clone instanceof HTMLCanvasElement ? [clone] : []),
+      ...Array.from(clone.querySelectorAll("canvas"))
+    ];
+    originalCanvases.forEach((canvas, index) => {
+      const target = clonedCanvases[index];
+      if(!target) return;
+      target.width = canvas.width;
+      target.height = canvas.height;
+      const context = target.getContext("2d");
+      if(!context) throw new Error("Unable to copy an existing canvas into the color renderer.");
+      context.drawImage(canvas, 0, 0);
+    });
+
+    const originalVideos = [
+      ...(sourceEl instanceof HTMLVideoElement ? [sourceEl] : []),
+      ...Array.from(sourceEl.querySelectorAll("video"))
+    ];
+    const clonedVideos = [
+      ...(clone instanceof HTMLVideoElement ? [clone] : []),
+      ...Array.from(clone.querySelectorAll("video"))
+    ];
+    originalVideos.forEach((video, index) => {
+      const target = clonedVideos[index];
+      if(!target) return;
+      if(preserveVideo){
+        target.muted = true;
+        target.playsInline = true;
+        try{ target.currentTime = video.currentTime; }catch(_){}
+        if(!video.paused){
+          target.dataset.oniwireColorShouldPlay = "true";
+          const playResult = target.play();
+          if(playResult && typeof playResult.catch === "function"){
+            playResult.catch(error => console.warn("[Oniwire] Color preview video driver could not start.", error));
+          }
+        }
+        return;
+      }
+      if(video.readyState < 2 || !video.videoWidth || !video.videoHeight) return;
+      const frame = document.createElement("canvas");
+      frame.width = video.videoWidth;
+      frame.height = video.videoHeight;
+      const context = frame.getContext("2d");
+      if(!context) throw new Error("Unable to capture a video frame for color processing.");
+      context.drawImage(video, 0, 0, frame.width, frame.height);
+      target.replaceWith(frame);
+      if(target === clone) clone = frame;
+    });
+    if(preserveVideo && originalCanvases.some(canvas => canvas.__oniwireLiveColor)){
+      const originals = [sourceEl, ...sourceEl.querySelectorAll("*")];
+      const clones = [clone, ...clone.querySelectorAll("*")];
+      const clonedElements = new Map(originals.map((element, index) => [element, clones[index]]));
+      originalCanvases.forEach((canvas, index) => {
+        const live = canvas.__oniwireLiveColor;
+        const target = clonedCanvases[index];
+        if(!live || !target) return;
+        const clonedLive = {
+          ...live,
+          sourceEl: clonedElements.get(live.sourceEl) || live.sourceEl,
+          masks: live.masks.map(mask => clonedElements.get(mask) || mask)
+        };
+        target.__oniwireLiveColor = clonedLive;
+        startLiveColorUpdate(target, clonedLive.sourceEl, clonedLive.effects, clonedLive.masks,
+          clonedLive.width, clonedLive.height, clonedLive.layoutWidth, clonedLive.layoutHeight);
+      });
+    }
+    return clone;
+  }
+
+  async function captureColorLayerCanvas(sourceEl, width, height, layoutWidth = width, layoutHeight = height){
+    if(!(sourceEl instanceof HTMLElement)) throw new TypeError("Color processing input must be an HTML element.");
+    const targetW = Math.max(1, Math.round(Number(width) || 1));
+    const targetH = Math.max(1, Math.round(Number(height) || 1));
+    const sceneW = Math.max(targetW, Math.round(Number(layoutWidth) || targetW));
+    const sceneH = Math.max(targetH, Math.round(Number(layoutHeight) || targetH));
+    const renderScale = Math.min(targetW / sceneW, targetH / sceneH);
+    const html2canvasFn = window.html2canvas;
+    if(typeof html2canvasFn !== "function") throw new Error("Color processing requires html2canvas.");
+
+    const host = document.createElement("div");
+    host.style.position = "fixed";
+    host.style.left = "-9999px";
+    host.style.top = "-9999px";
+    host.style.width = `${sceneW}px`;
+    host.style.height = `${sceneH}px`;
+    host.style.overflow = "hidden";
+    host.style.pointerEvents = "none";
+    host.style.zIndex = "-10000";
+    host.style.background = "transparent";
+    const clone = cloneLayerForColorCapture(sourceEl);
+    clone.style.position = "absolute";
+    clone.style.inset = "0";
+    clone.style.width = "100%";
+    clone.style.height = "100%";
+    host.appendChild(clone);
+    document.body.appendChild(host);
+
+    try{
+      bakeComputedStylesToClone(sourceEl, clone);
+      await waitForRenderableImages(host, 1200);
+      await bakeCloneImagesForCapture(host);
+      await bakeGradientTextElementsForCapture(host, html2canvasFn);
+      await bakeFilteredElementsForCapture(host, html2canvasFn);
+      await bakeMaskedElementsForHtml2canvas(host, html2canvasFn);
+      await waitForRenderFlush();
+      return await html2canvasFn(host, {
+        backgroundColor: null,
+        width: sceneW,
+        height: sceneH,
+        scale: renderScale,
+        useCORS: true,
+        logging: false
+      });
+    }finally{
+      host.remove();
+    }
+  }
+
+  function cloneColorDriver(sourceEl, width, height){
+    const host = document.createElement("div");
+    host.style.position = "fixed";
+    host.style.left = "-10000px";
+    host.style.top = "0";
+    host.style.width = `${width}px`;
+    host.style.height = `${height}px`;
+    host.style.overflow = "hidden";
+    host.style.pointerEvents = "none";
+    host.style.zIndex = "-1";
+    host.setAttribute("aria-hidden", "true");
+    const clone = cloneLayerForColorCapture(sourceEl, true);
+    clone.style.position = "absolute";
+    clone.style.inset = "0";
+    clone.style.width = "100%";
+    clone.style.height = "100%";
+    clone.setAttribute("aria-hidden", "true");
+    host.appendChild(clone);
+    clone.__oniwireColorDriverHost = host;
+    return { host, element: clone };
+  }
+
+  function colorLayerNeedsLiveUpdate(el){
+    return Boolean(
+      hasMotionFlag(el)
+      || el?.matches?.("video")
+      || el?.querySelector?.("video")
+      || el?.dataset?.oniwireColorOutput === "true"
+    );
+  }
+
+  const INTERACTIVE_COLOR_PREVIEW_SCALE = 0.5;
+  const FAST_COLOR_PREVIEW_SCALE = 0.25;
+  const COLOR_PREVIEW_IDLE_DELAY_MS = 150;
+  const COLOR_PREVIEW_NODE_TYPES = new Set(["ColorCorrect", "Grade", "Hue", "Curves"]);
+  const FAST_COLOR_PREVIEW_NODE_TYPES = new Set(["Grade", "Hue", "Curves"]);
+  const staticColorPreviewCache = window.createOniwireColorPreviewCache(window.oniwirePackageLayerCache.staticImage);
+  let colorPreviewInteractionActive = false;
+  let colorPreviewInteractionType = null;
+  let colorPreviewPointerActive = false;
+  let colorPreviewInteractionTimer = null;
+  let colorPreviewRenderRaf = null;
+  let colorPreviewRenderRunning = false;
+  let colorPreviewRenderPending = false;
+
+  function isColorPreviewControl(node, input){
+    return COLOR_PREVIEW_NODE_TYPES.has(node?.type)
+      && (input?.type === "range" || input?.type === "number");
+  }
+
+  function getColorPreviewScale(){
+    if(!colorPreviewInteractionActive) return 1;
+    return FAST_COLOR_PREVIEW_NODE_TYPES.has(colorPreviewInteractionType)
+      ? FAST_COLOR_PREVIEW_SCALE : INTERACTIVE_COLOR_PREVIEW_SCALE;
+  }
+
+  function requestColorPreviewRender(){
+    colorPreviewRenderPending = true;
+    if(colorPreviewRenderRunning || colorPreviewRenderRaf !== null) return;
+    colorPreviewRenderRaf = requestAnimationFrame(async () => {
+      colorPreviewRenderRaf = null;
+      if(!colorPreviewRenderPending) return;
+      colorPreviewRenderPending = false;
+      colorPreviewRenderRunning = true;
+      try{
+        await evaluateAndRender();
+      }catch(error){
+        console.error("[Oniwire] Color preview render failed.", error);
+        toast("Color preview render failed. See the browser console for details.");
+      }finally{
+        colorPreviewRenderRunning = false;
+        if(colorPreviewRenderPending) requestColorPreviewRender();
+      }
+    });
+  }
+
+  function finishColorPreviewInteraction(){
+    colorPreviewPointerActive = false;
+    if(colorPreviewInteractionTimer !== null) clearTimeout(colorPreviewInteractionTimer);
+    colorPreviewInteractionTimer = null;
+    if(!colorPreviewInteractionActive) return;
+    colorPreviewInteractionActive = false;
+    colorPreviewInteractionType = null;
+    requestColorPreviewRender();
+  }
+
+  function scheduleColorPreviewInteraction(nodeType){
+    colorPreviewInteractionActive = true;
+    colorPreviewInteractionType = nodeType;
+    if(colorPreviewInteractionTimer !== null) clearTimeout(colorPreviewInteractionTimer);
+    colorPreviewInteractionTimer = colorPreviewPointerActive
+      ? null
+      : setTimeout(finishColorPreviewInteraction, COLOR_PREVIEW_IDLE_DELAY_MS);
+  }
+
+  async function prepareFullQualityColorPreview(){
+    const needsRender = colorPreviewInteractionActive || colorPreviewRenderRunning ||
+      colorPreviewRenderPending || colorPreviewRenderRaf !== null;
+    colorPreviewPointerActive = false;
+    colorPreviewInteractionActive = false;
+    colorPreviewInteractionType = null;
+    if(colorPreviewInteractionTimer !== null) clearTimeout(colorPreviewInteractionTimer);
+    colorPreviewInteractionTimer = null;
+    if(colorPreviewRenderRaf !== null) cancelAnimationFrame(colorPreviewRenderRaf);
+    colorPreviewRenderRaf = null;
+    colorPreviewRenderPending = false;
+    if(needsRender) await evaluateAndRender();
+  }
+
+  function resolveColorMaskSource(maskInput){
+    if(maskInput instanceof HTMLElement) return maskInput;
+    if(maskInput?.el instanceof HTMLElement) return maskInput.el;
+
+    let maskUrl = String(maskInput?.dataUrl || "").trim();
+    if(!maskUrl && Array.isArray(maskInput?.stops)){
+      maskUrl = buildRampMaskUrl(normalizeRampStops(maskInput.stops));
+    }
+    if(!maskUrl && maskInput?.gradient){
+      maskUrl = buildGradientMaskUrl(maskInput.gradient, false) || "";
+    }
+    if(!maskUrl && maskInput?.shape){
+      maskUrl = buildShapeMaskUrl(maskInput.shape, false) || "";
+    }
+    const urlMatch = /^url\(\s*(["']?)(.*?)\1\s*\)$/i.exec(maskUrl);
+    if(urlMatch) maskUrl = urlMatch[2];
+    if(!maskUrl) return null;
+
+    const layer = document.createElement("div");
+    layer.style.position = "absolute";
+    layer.style.inset = "0";
+    layer.style.overflow = "hidden";
+    const requestedMaskMode = String(maskInput?.maskMode || "").toLowerCase();
+    if(requestedMaskMode === "alpha" || requestedMaskMode === "luminance"){
+      layer.dataset.oniwireColorMaskMode = requestedMaskMode;
+    }else if(maskInput?.shape){
+      layer.dataset.oniwireColorMaskMode = "alpha";
+    }
+    const image = document.createElement("img");
+    image.alt = "";
+    image.draggable = false;
+    image.src = maskUrl;
+    image.style.display = "block";
+    image.style.width = "100%";
+    image.style.height = "100%";
+    image.style.objectFit = "fill";
+    layer.appendChild(image);
+    return layer;
+  }
+
+  async function renderColorPipeline(sourceEl, effects, masks, width, height, layoutWidth = width, layoutHeight = height){
+    const colorEngine = window.oniwireColorEngine;
+    if(!colorEngine || typeof colorEngine.applyToCanvas !== "function"){
+      throw new Error("Shared color engine is unavailable.");
+    }
+    let canvas = await captureColorLayerCanvas(sourceEl, width, height, layoutWidth, layoutHeight);
+    for(let i = 0; i < effects.length; i++){
+      const maskEl = masks[i] || null;
+      const maskCanvas = maskEl ? await captureColorLayerCanvas(maskEl, width, height, layoutWidth, layoutHeight) : null;
+      const maskMode = maskEl?.dataset?.oniwireColorMaskMode
+        || (maskEl && resolveMaskMetaFromEl(maskEl) ? "alpha" : "luminance");
+      canvas = colorEngine.applyToCanvas(canvas, effects[i], { maskCanvas, maskMode });
+    }
+    return canvas;
+  }
+
+  function startLiveColorUpdate(targetCanvas, sourceEl, effects, masks, width, height, layoutWidth, layoutHeight){
+    const interval = 1000 / 15;
+    let lastTime = 0;
+    let busy = false;
+    let failed = false;
+    let disconnectedSince = 0;
+
+    const tick = async now => {
+      if(failed) return;
+      if(!targetCanvas.isConnected){
+        if(!disconnectedSince) disconnectedSince = now;
+        if(now - disconnectedSince > 1500) return;
+        requestAnimationFrame(tick);
+        return;
+      }
+      disconnectedSince = 0;
+      const sourceVideos = [
+        ...(sourceEl instanceof HTMLVideoElement ? [sourceEl] : []),
+        ...Array.from(sourceEl.querySelectorAll("video"))
+      ];
+      for(const video of sourceVideos){
+        if(video.dataset.oniwireColorShouldPlay === "true" && video.paused){
+          const playResult = video.play();
+          if(playResult && typeof playResult.catch === "function"){
+            playResult.catch(error => console.warn("[Oniwire] Color preview video driver could not start.", error));
+          }
+        }
+      }
+      if(now - lastTime >= interval && !busy){
+        lastTime = now;
+        busy = true;
+        try{
+          const rendered = await renderColorPipeline(sourceEl, effects, masks, width, height, layoutWidth, layoutHeight);
+          const context = targetCanvas.getContext("2d");
+          if(!context) throw new Error("Unable to update the color preview canvas.");
+          context.clearRect(0, 0, targetCanvas.width, targetCanvas.height);
+          context.drawImage(rendered, 0, 0, targetCanvas.width, targetCanvas.height);
+        }catch(error){
+          console.error("[Oniwire] Live color update failed.", error);
+          targetCanvas.dataset.colorError = "true";
+          failed = true;
+          toast("Color preview update failed. See the browser console for details.");
+        }finally{
+          busy = false;
+        }
+      }
+      requestAnimationFrame(tick);
+    };
+
+    requestAnimationFrame(tick);
+  }
+
+  async function renderColorNodeLayer(sourceEl, effect, maskInput = null){
+    const canvasSize = packageEvaluationCanvas || { width: previewBase?.w || 1280, height: previewBase?.h || 720 };
+    const layoutWidth = Math.max(1, Math.round(Number(canvasSize.width) || 1280));
+    const layoutHeight = Math.max(1, Math.round(Number(canvasSize.height) || 720));
+    const previewScale = getColorPreviewScale();
+    const width = Math.max(1, Math.round(layoutWidth * previewScale));
+    const height = Math.max(1, Math.round(layoutHeight * previewScale));
+    const previousEffects = Array.isArray(sourceEl.__oniwireColorEffects) ? sourceEl.__oniwireColorEffects : [];
+    const previousMasks = Array.isArray(sourceEl.__oniwireColorMasks) ? sourceEl.__oniwireColorMasks : [];
+    const previousBase = sourceEl.__oniwireColorBase || sourceEl;
+    const effects = [...previousEffects, effect];
+    const maskEl = resolveColorMaskSource(maskInput);
+    const masks = [...previousMasks, maskEl];
+    const isLive = colorLayerNeedsLiveUpdate(previousBase) || masks.some(colorLayerNeedsLiveUpdate);
+    let base = previousBase;
+    let driverHost = base.__oniwireColorDriverHost || sourceEl.__oniwireColorDriverHost || null;
+
+    const wrap = document.createElement("div");
+    wrap.style.position = "absolute";
+    wrap.style.inset = "0";
+    wrap.style.isolation = "isolate";
+    propagateMotionFlag(wrap, sourceEl);
+
+    if(isLive && !driverHost){
+      const driver = cloneColorDriver(previousBase, layoutWidth, layoutHeight);
+      base = driver.element;
+      driverHost = driver.host;
+    }
+    const maskDrivers = masks.map(maskSource => {
+      if(!maskSource) return null;
+      if(maskSource.__oniwireColorDriverHost) return maskSource;
+      if(!colorLayerNeedsLiveUpdate(maskSource)) return maskSource;
+      const driver = cloneColorDriver(maskSource, layoutWidth, layoutHeight);
+      return driver.element;
+    });
+    const driverHosts = new Set([driverHost, ...maskDrivers.map(mask => mask?.__oniwireColorDriverHost || null)].filter(Boolean));
+    for(const host of driverHosts) wrap.appendChild(host);
+
+    const output = await renderColorPipeline(base, effects, maskDrivers, width, height, layoutWidth, layoutHeight);
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    canvas.dataset.oniwireColorOutput = "true";
+    canvas.dataset.oniwireColorPreviewScale = String(previewScale);
+    canvas.style.position = "absolute";
+    canvas.style.inset = "0";
+    canvas.style.width = "100%";
+    canvas.style.height = "100%";
+    canvas.style.pointerEvents = "none";
+    const outputContext = canvas.getContext("2d");
+    if(!outputContext) throw new Error("Unable to create the color preview canvas.");
+    outputContext.drawImage(output, 0, 0);
+    wrap.appendChild(canvas);
+    wrap.__oniwireColorBase = base;
+    wrap.__oniwireColorEffects = effects;
+    wrap.__oniwireColorMasks = maskDrivers;
+    wrap.__oniwireColorDriverHost = driverHost;
+
+    if(isLive){
+      canvas.__oniwireLiveColor = { sourceEl: base, effects, masks: maskDrivers, width, height, layoutWidth, layoutHeight };
+      startLiveColorUpdate(canvas, base, effects, maskDrivers, width, height, layoutWidth, layoutHeight);
+    }
+    return { el: wrap };
+  }
+
   const nodeDefsApi = window.createOniwireNodeDefsApi({
     normalizeRampStops,
     ensureMotionStyles,
@@ -5897,6 +6305,8 @@ utilsApi.initProjectUtils();
     buildShapeMaskUrl,
     hasMotionFlag,
     startLiveMaskUpdate,
+    renderColorNodeLayer,
+    cloneLayerForMotion: sourceEl => cloneLayerForColorCapture(sourceEl, true),
     getWires: () => state.wires,
     getCanvasSize: () => packageEvaluationCanvas || ({ width: previewBase?.w || 1280, height: previewBase?.h || 720 }),
     getOutputDuration: () => {
@@ -5917,6 +6327,7 @@ utilsApi.initProjectUtils();
     buildGradientMaskUrl,
     buildShapeMaskUrl,
     startLiveMaskUpdate,
+    cloneLayerForComposite: sourceEl => cloneLayerForColorCapture(sourceEl, true),
     getCanvasSize: () => packageEvaluationCanvas || ({ width: previewBase?.w || 1280, height: previewBase?.h || 720 })
   });
   const CLONE_COMPOSITE_NODE_DEFS = cloneCompositeDefsApi.cloneCompositeNodes;
@@ -5985,6 +6396,7 @@ utilsApi.initProjectUtils();
       propagateMotionFlag,
       state,
       measureLayerBounds,
+      cloneLayerForTransform: sourceEl => cloneLayerForColorCapture(sourceEl, true),
       getCanvasSize: () => packageEvaluationCanvas || ({ width: previewBase?.w || 1280, height: previewBase?.h || 720 })
     }),
     ...MOTION_GLOW_NODE_DEFS,
@@ -6093,7 +6505,8 @@ const NODE_TIPS = {
   ],
   Image: [
     "<strong>Image</strong> - Loads an image as a layer.",
-    "Paste a URL or upload a file. Supports PNG, JPG, SVG, GIF. No inputs needed."
+    "Paste a URL or upload a file. Supports PNG, JPG, SVG, GIF. No inputs needed.",
+    "Adjust layer opacity in Composite. Existing Image opacity values are preserved when opening older projects."
   ],
   GenerateImage: [
     "<strong>Generate Image</strong> - Generates an image with Kling Image 4.0 when you click Generate.",
@@ -6146,14 +6559,32 @@ const NODE_TIPS = {
     "<em>in</em> -> the layer to mirror."
   ],
   ColorCorrect: [
-    "<strong>Color Correct</strong> - Adjusts color grading on any layer.",
-    "Controls: Brightness | Contrast | Saturation | Hue Rotate | Temperature (warm/cool).",
+    "<strong>Color Correct</strong> - Corrects brightness, contrast, saturation, hue, temperature, and tint.",
+    "Temperature and tint are applied as white-balance controls. Optional mask input limits the adjustment.",
     "<em>in</em> -> the layer to correct."
   ],
   Curves: [
-    "<strong>Curves</strong> - Fine-tunes tonal response using channel curves.",
-    "Modes: RGB (master), R, G, B. Use Shadows, Midtones, Highlights sliders per mode.",
+    "<strong>Curves</strong> - Smoothly remaps tonal response using master or per-channel curves.",
+    "Drag the shadow, midtone, and highlight points. RGB adjusts all channels; R, G, and B are independent. Reset affects only the selected curve.",
+    "Preview resolution is reduced while dragging and restored when you release.",
+    "Older Curves settings with moved points or combined RGB and color adjustments may look different because the curves are now independent and composed rather than added.",
     "<em>in</em> -> the layer to remap with curve adjustments."
+  ],
+  Grade: [
+    "<strong>Grade</strong> - Adjusts black and white points, lift, gamma, gain, multiply, and offset.",
+    "Grade works in linear light. Standard Lift preserves white when Gain is 1; Gamma adjusts midtones. Master is applied before the independent color channels.",
+    "Preview resolution is reduced while dragging and restored when you release.",
+    "Lift is sensitive in the shadows: its slider uses a fine range around zero. Enter a value directly for a wider adjustment.",
+    "Reset selected channel leaves the other channels unchanged. Optional mask input limits the adjustment.",
+    "Older Grade nodes keep the Legacy model; switch to Standard to use the updated math, which may change the look.",
+    "<em>in</em> -> the layer to grade."
+  ],
+  Hue: [
+    "<strong>Hue</strong> - Targets a hue range to adjust hue, saturation, and lightness.",
+    "Choose a color range, then drag the selected band to move it. The outer and inner markers resize and feather the range symmetrically.",
+    "Smooth range blending fades adjustments at the edges. Existing nodes retain Legacy blending until you change it.",
+    "Preview resolution is reduced while dragging and restored when you release.",
+    "<em>in</em> -> the layer to adjust."
   ],
   Stylize: [
     "<strong>Stylize</strong> - Adds cinematic and graphic treatment presets to a layer.",
@@ -6202,7 +6633,7 @@ const HELP_GENERAL_PAGES = {
           <ul class="helpChecklist">
             <li>Press Tab to open node search.</li>
             <li>Add a few source nodes like Text, Shape, Gradient, or Image.</li>
-            <li>Blend and adjust them with Composite, Transform, Glow, Curves, or Color Correct.</li>
+            <li>Blend and adjust them with Composite, Transform, Glow, Grade, Hue, Curves, or Color Correct.</li>
             <li>Connect the last layer to Output to preview the result.</li>
           </ul>
         </div>
@@ -6307,45 +6738,45 @@ const HELP_GENERAL_PAGES = {
   },
   updates: {
     eyebrow: "Oniwire Help - Latest Update",
-    title: "What changed in v0.2.5 | 2026-06-07 17:52",
-    subtitle: "v0.2.4 focuses on faster Pen workflow: multi-point selection, group transforms, clearer shortcuts, and dedicated shortcut help.",
+    title: "What changed in v0.2.8 | 2026-12-01 19:52",
+    subtitle: "This update improves image color tools and interactive preview performance.",
     body: `
       <div class="helpSection">
-        <h3 class="helpSectionTitle">Latest in v0.2.5 &mdash; 2026-06-07 17:52</h3>
+        <h3 class="helpSectionTitle">Latest in v0.2.8 &mdash; 2026-12-01 19:52</h3>
         <div class="helpUpdateGrid">
           <div class="helpUpdateCard">
-            <span class="helpUpdateKicker">Pen Editing</span>
+            <span class="helpUpdateKicker">Curves</span>
             <div>
-              <h4>Multi-point Selection + Group Transform</h4>
-              <p>Select multiple Pen points and transform them together using move, rotate, and scale controls without affecting non-selected points.</p>
+              <h4>Independent Color Channels</h4>
+              <p>Edit RGB and individual color channels separately in a larger curve editor.</p>
             </div>
           </div>
           <div class="helpUpdateCard">
-            <span class="helpUpdateKicker">Pen Workflow</span>
+            <span class="helpUpdateKicker">Grade</span>
             <div>
-              <h4>Selection Controls Refined</h4>
-              <p>Shift adds points and box-selection, Ctrl/Cmd deselects selected points, Esc clears group selection, and full-shape movement is now Alt-drag only.</p>
+              <h4>Finer Color Adjustments</h4>
+              <p>Use the Standard grade model and finer Lift controls; older nodes retain their Legacy model.</p>
             </div>
           </div>
           <div class="helpUpdateCard">
-            <span class="helpUpdateKicker">Handles</span>
+            <span class="helpUpdateKicker">Hue</span>
             <div>
-              <h4>Persistent Handle Mode</h4>
-              <p>Alt-click on a handle now toggles straight/custom mode as a persistent state, so custom handles stay custom until toggled back.</p>
+              <h4>Adjustable Color Ranges</h4>
+              <p>Drag the hue band and adjust its width and feather to target a color range.</p>
             </div>
           </div>
           <div class="helpUpdateCard">
-            <span class="helpUpdateKicker">Help</span>
+            <span class="helpUpdateKicker">Performance</span>
             <div>
-              <h4>New Shortcuts Page</h4>
-              <p>Help now includes a dedicated Shortcuts page with global, graph, preview, and Pen editing controls for faster onboarding.</p>
+              <h4>Faster Interactive Preview</h4>
+              <p>Color previews use less work while editing and return to full quality when the interaction ends.</p>
             </div>
           </div>
           <div class="helpUpdateCard">
-            <span class="helpUpdateKicker">Tips</span>
+            <span class="helpUpdateKicker">Image</span>
             <div>
-              <h4>Pen Tips Rewritten</h4>
-              <p>Pen tips are now a concise intro plus line-broken shortcut list for readability during editing sessions.</p>
+              <h4>Improved Color Compositing</h4>
+              <p>Color-adjusted images retain their pixels through Composite and Transform nodes.</p>
             </div>
           </div>
         </div>
@@ -6407,6 +6838,8 @@ const NODE_CATEGORIES = {
   Glow: "Operations",
   Composite: "Operations",
   ColorCorrect: "Operations",
+  Grade: "Operations",
+  Hue: "Operations",
   Curves: "Operations",
   Stylize: "Operations",
   Group: "Editor",
@@ -6591,7 +7024,86 @@ nodeSearchApi.bind();
   return { order: out, hasCycle };
 }
 
-async function evaluate(){
+  let imageGeometryPreviewPending = null;
+  let imageGeometryPreviewRaf = null;
+  let imageGeometryPreviewRunning = false;
+  let imageGeometryPreviewTimer = null;
+  let imageGeometryPreviewDirty = false;
+  let imageGeometryPreviewGeneration = 0;
+  let imageGeometryFinalRender = null;
+  let imageGeometryFinalGeneration = -1;
+
+  function hasActiveImageColorEffect(node){
+    return node?.type === "Image" && !node.bypassed && !isNodeBypassedByGroup(node.id) &&
+      state.wires.some(wire => {
+        const target = state.nodes.get(String(wire.to.nodeId));
+        return String(wire.from.nodeId) === String(node.id) && wire.from.port === "layer" &&
+          wire.to.port === "in" && ["Grade", "Hue"].includes(target?.type) &&
+          !target.bypassed && !isNodeBypassedByGroup(target.id);
+      });
+  }
+
+  function queueImageGeometryPreview(){
+    if(imageGeometryPreviewRunning || imageGeometryPreviewRaf !== null) return;
+    imageGeometryPreviewRaf = requestAnimationFrame(async () => {
+      imageGeometryPreviewRaf = null;
+      const pending = imageGeometryPreviewPending;
+      imageGeometryPreviewPending = null;
+      if(!pending) return;
+      imageGeometryPreviewRunning = true;
+      try{
+        await evaluateAndRender(pending);
+      }catch(error){
+        console.error("[Oniwire] Image geometry preview failed.", error);
+        toast("Image preview failed. See the browser console for details.");
+      }finally{
+        imageGeometryPreviewRunning = false;
+        if(imageGeometryPreviewPending) queueImageGeometryPreview();
+      }
+    });
+  }
+
+  function requestImageGeometryPreview(nodeId, finishAfterIdle = false){
+    imageGeometryPreviewDirty = true;
+    imageGradePreviewStatus.hidden = false;
+    imageGeometryPreviewGeneration++;
+    imageGeometryPreviewPending = String(nodeId);
+    if(imageGeometryPreviewTimer !== null) clearTimeout(imageGeometryPreviewTimer);
+    imageGeometryPreviewTimer = finishAfterIdle
+      ? setTimeout(() => finishImageGeometryPreview(), COLOR_PREVIEW_IDLE_DELAY_MS)
+      : null;
+    queueImageGeometryPreview();
+  }
+
+  function finishImageGeometryPreview(force = false){
+    if(imageGeometryPreviewTimer !== null) clearTimeout(imageGeometryPreviewTimer);
+    imageGeometryPreviewTimer = null;
+    imageGeometryPreviewPending = null;
+    if(imageGeometryPreviewRaf !== null) cancelAnimationFrame(imageGeometryPreviewRaf);
+    imageGeometryPreviewRaf = null;
+    if(!imageGeometryPreviewDirty) return Promise.resolve();
+    if(imageGeometryFinalRender && imageGeometryFinalGeneration === imageGeometryPreviewGeneration && !force){
+      return imageGeometryFinalRender;
+    }
+    const generation = imageGeometryPreviewGeneration;
+    const render = evaluateAndRender();
+    imageGeometryFinalRender = render;
+    imageGeometryFinalGeneration = generation;
+    render.then(() => {
+      if(imageGeometryPreviewGeneration === generation){
+        imageGeometryPreviewDirty = false;
+        imageGradePreviewStatus.hidden = true;
+      }
+      if(imageGeometryFinalRender === render) imageGeometryFinalRender = null;
+    }, error => {
+      if(imageGeometryFinalRender === render) imageGeometryFinalRender = null;
+      console.error("[Oniwire] Final image preview failed.", error);
+      toast("Final image preview failed. See the browser console for details.");
+    });
+    return render;
+  }
+
+async function evaluate(previewImageId = null){
   const cache = new Map(); // nodeId -> outputMap
 
   const { order, hasCycle } = topoSortNodeIds();
@@ -6638,7 +7150,33 @@ async function evaluate(){
       outVal = inputValues[Object.keys(inputValues)[0]] ?? null;
     } else {
       try { 
-        outVal = def.run(node, inputValues);
+        const sourceWire = ["Grade", "Hue"].includes(node.type) ? findWireToInput(nodeId, "in") : null;
+        const image = sourceWire?.from.port === "layer" ? state.nodes.get(String(sourceWire.from.nodeId)) : null;
+        const safeConsumers = image?.type === "Image" && state.wires
+          .filter(wire => String(wire.from.nodeId) === String(nodeId))
+          .every(wire => {
+            const type = state.nodes.get(String(wire.to.nodeId))?.type;
+            return (type === "Composite" && wire.to.port !== "mask") ||
+              (["Output", "Transform"].includes(type) && wire.to.port === "in");
+          });
+        if(image?.type === "Image" && String(image.id) === previewImageId && inputValues.in?.el){
+          outVal = { ...inputValues.in, el: inputValues.in.el.cloneNode(true) };
+        }else if(image?.type === "Image" && !image.bypassed && !isNodeBypassedByGroup(image.id) &&
+           !findWireToInput(nodeId, "mask") && inputValues.in?.el && safeConsumers){
+          const size = packageEvaluationCanvas || { width: previewBase?.w || 1280, height: previewBase?.h || 720 };
+          const width = Math.max(1, Math.round(Number(size.width) || 1280));
+          const height = Math.max(1, Math.round(Number(size.height) || 720));
+          const scale = getColorPreviewScale();
+          const sourceImage = inputValues.in.el.querySelector("img");
+          const result = await staticColorPreviewCache.run(node, image, width, height, scale,
+            snapshotNode => def.run(snapshotNode, inputValues),
+            () => Boolean(sourceImage?.complete && sourceImage.naturalWidth > 0));
+          outVal = result.cached && result.value?.el
+            ? { ...result.value, el: cloneLayerForColorCapture(result.value.el, true) }
+            : result.value;
+        }else{
+          outVal = def.run(node, inputValues);
+        }
         // If the result is a promise, await it
         if(outVal instanceof Promise) {
           outVal = await outVal;
@@ -6660,9 +7198,8 @@ async function evaluate(){
 
 
   let evaluationRevision = 0;
-  async function evaluateAndRender(){
+  async function evaluateAndRender(previewImageId = null){
     const revision = ++evaluationRevision;
-    renderRoot.innerHTML = "";
 
     const outNode = findActiveOutputNode();
     if(packageInsideMode && outNode?.id === window.oniwirePackageInside.PREVIEW && packageInsideMainOutputParams){
@@ -6686,7 +7223,7 @@ async function evaluate(){
       msg.style.fontFamily="var(--mono)";
       msg.style.fontSize="12px";
       msg.textContent="Add an Output node and connect something into it.";
-      renderRoot.appendChild(msg);
+      renderRoot.replaceChildren(msg);
       drawPenCanvasOverlay();
       return;
     }
@@ -6698,14 +7235,14 @@ async function evaluate(){
     syncPreviewOutputBadge(outNode);
 
 
-    const cache = await evaluate();
+    const cache = await evaluate(previewImageId);
     if(revision !== evaluationRevision) return;
     const wire = findWireToInput(outNode.id, "in");
     const inVal = wire ? cache.get(wire.from.nodeId)?.[wire.from.port] : null;
     const finalLayer = NODE_DEFS.Output.run(outNode, { in: inVal });
 
     if(finalLayer?.el){
-      renderRoot.appendChild(finalLayer.el);
+      renderRoot.replaceChildren(finalLayer.el);
       updatePreviewSelectionBox();
       drawPenCanvasOverlay();
     }else{
@@ -6718,7 +7255,7 @@ async function evaluate(){
       msg.style.fontFamily="var(--mono)";
       msg.style.fontSize="12px";
       msg.textContent="Output is not connected (or upstream is empty).";
-      renderRoot.appendChild(msg);
+      renderRoot.replaceChildren(msg);
       updatePreviewSelectionBox();
       drawPenCanvasOverlay();
     }
@@ -6830,6 +7367,11 @@ async function evaluate(){
       top = (tRect.top - pRect.top) / previewScale;
       width = tRect.width / previewScale;
       height = tRect.height / previewScale;
+    }else if(node.type === "Image"){
+      left = Number(node.params?.x) || 0;
+      top = Number(node.params?.y) || 0;
+      width = Math.max(1, Number(node.params?.width) || 320);
+      height = Math.max(1, Number(node.params?.height) || 180);
     }else if(node.type === "Shape"){
       const fallbackSize = Math.max(1, Number(node.params?.size) || 1);
       const widthParam = Math.max(1, Number(node.params?.width) || fallbackSize);
@@ -6935,8 +7477,10 @@ async function evaluate(){
         const startH = height;
         const textAlign = String(node.params?.align || "left").toLowerCase();
         const textWrapMode = String(node.params?.wrapMode || "manual").toLowerCase();
+        let imageHistoryPushed = false;
 
         const onMove = (eMove) => {
+          if(eMove.pointerId !== ev.pointerId) return;
           const pt = getPreviewPoint(eMove);
           const dist = Math.hypot(pt.x - center.x, pt.y - center.y);
           let factor = clamp(dist / startDist, 0.1, 10);
@@ -6947,6 +7491,10 @@ async function evaluate(){
             factor = clamp(projected, 0.1, 10);
           }
           const hasWidthHeight = typeof node.params?.width !== "undefined" && typeof node.params?.height !== "undefined";
+          if(node.type === "Image" && !imageHistoryPushed && factor !== 1){
+            pushHistory();
+            imageHistoryPushed = true;
+          }
 
           if(hasSize){
             if(node.type === "Shape"){
@@ -7010,19 +7558,24 @@ async function evaluate(){
             syncInspectorValue("scale", Number(nextScale.toFixed(3)));
           }
 
-          evaluateAndRender();
+          if(hasActiveImageColorEffect(node)) requestImageGeometryPreview(node.id);
+          else evaluateAndRender();
         };
 
         const onUp = (eUp) => {
-          dot.releasePointerCapture(eUp.pointerId);
+          if(eUp.pointerId !== ev.pointerId) return;
+          if(previewViewport.hasPointerCapture(eUp.pointerId)) previewViewport.releasePointerCapture(eUp.pointerId);
           window.removeEventListener("pointermove", onMove);
           window.removeEventListener("pointerup", onUp);
-          pushHistory();
+          window.removeEventListener("pointercancel", onUp);
+          if(node.type === "Image") finishImageGeometryPreview();
+          else pushHistory();
         };
 
-        dot.setPointerCapture(ev.pointerId);
+        previewViewport.setPointerCapture(ev.pointerId);
         window.addEventListener("pointermove", onMove);
         window.addEventListener("pointerup", onUp);
+        window.addEventListener("pointercancel", onUp);
       });
     }
   }
@@ -8971,6 +9524,30 @@ async function evaluate(){
     return String(node?.params?.blend || "normal") || "normal";
   }
 
+  function buildSmoothCurvePath(points){
+    if(!Array.isArray(points) || points.length < 2) return "";
+    const slopes = points.map((point, index) => {
+      if(index === 0) return (points[1].y - point.y) / (points[1].x - point.x);
+      if(index === points.length - 1) return (point.y - points[index - 1].y) / (point.x - points[index - 1].x);
+      const left = (point.y - points[index - 1].y) / (point.x - points[index - 1].x);
+      const right = (points[index + 1].y - point.y) / (points[index + 1].x - point.x);
+      if(left * right <= 0) return 0;
+      return (left + right) / 2;
+    });
+    let path = `M${points[0].x} ${points[0].y}`;
+    for(let i = 0; i < points.length - 1; i++){
+      const a = points[i];
+      const b = points[i + 1];
+      const dx = b.x - a.x;
+      const minY = Math.min(a.y, b.y);
+      const maxY = Math.max(a.y, b.y);
+      const c1y = clamp(a.y + (slopes[i] * dx / 3), minY, maxY);
+      const c2y = clamp(b.y - (slopes[i + 1] * dx / 3), minY, maxY);
+      path += ` C${a.x + (dx / 3)} ${c1y} ${b.x - (dx / 3)} ${c2y} ${b.x} ${b.y}`;
+    }
+    return path;
+  }
+
   function renderInspectorField(node, f){
     if(f.showIf){
       const ok = typeof f.showIf === "function"
@@ -9199,11 +9776,13 @@ async function evaluate(){
       }
 
       const step = (typeof f.step !== 'undefined') ? f.step : 1;
+      const sliderMin = (typeof f.sliderMin !== 'undefined') ? f.sliderMin : min;
+      const sliderMax = (typeof f.sliderMax !== 'undefined') ? f.sliderMax : max;
       const val = escapeAttr(node.params[f.k] ?? '');
       controlHtml = `
         <div style="display:flex; gap:8px; align-items:center;">
           <input data-k="${f.k}" type="number" min="${min}" max="${max}" step="${step}" value="${val}" style="width:84px;" />
-          <input data-k="${f.k}" type="range" min="${min}" max="${max}" step="${step}" value="${val}" style="flex:1;" />
+          <input data-k="${f.k}" type="range" min="${sliderMin}" max="${sliderMax}" step="${step}" value="${val}" style="flex:1;" />
         </div>
       `;
     } else if(f.type === "knob"){
@@ -9269,6 +9848,21 @@ async function evaluate(){
           </div>
         </div>
       `;
+    } else if(f.type === "hueRangeEditor"){
+      controlHtml = `
+        <div class="hueRangeEditor">
+          <div class="hueRangeHeader"><label>Selected hue range</label><span class="hueRangeValue"></span></div>
+          <div class="hueRangeTrack" aria-label="Hue range">
+            ${[-1, 0, 1].map(offset => `<div class="hueRangeBand" data-hue-part="move" data-copy="${offset}"></div>`).join("")}
+            <button type="button" class="hueRangeCenter" data-hue-part="move" aria-label="Move hue range" title="Drag to move the color range"></button>
+            <button type="button" class="hueRangeMarker hueRangeOuter" data-hue-part="outerLeft" aria-label="Adjust left range boundary" title="Drag to resize the range"></button>
+            <button type="button" class="hueRangeMarker hueRangeInner" data-hue-part="innerLeft" aria-label="Adjust left feather" title="Drag to adjust feather"></button>
+            <button type="button" class="hueRangeMarker hueRangeInner" data-hue-part="innerRight" aria-label="Adjust right feather" title="Drag to adjust feather"></button>
+            <button type="button" class="hueRangeMarker hueRangeOuter" data-hue-part="outerRight" aria-label="Adjust right range boundary" title="Drag to resize the range"></button>
+          </div>
+          <div class="hueRangeFooter"><span>Drag band; markers adjust both sides</span><button type="button" data-hue-reset>Reset range</button></div>
+        </div>
+      `;
     } else if(f.type === "curvesGraph"){
       const mode = String(node.params.mode || "RGB");
       const modeMeta = mode === "R"
@@ -9282,20 +9876,33 @@ async function evaluate(){
       const vS = clamp(Number(node.params[modeMeta.kS] || 0), -100, 100);
       const vM = clamp(Number(node.params[modeMeta.kM] || 0), -100, 100);
       const vH = clamp(Number(node.params[modeMeta.kH] || 0), -100, 100);
-      const xS = clamp(Number.isFinite(Number(node.params.curveShadowsX)) ? Number(node.params.curveShadowsX) : 25, 0, 100);
-      const xM = clamp(Number.isFinite(Number(node.params.curveMidtonesX)) ? Number(node.params.curveMidtonesX) : 50, 0, 100);
-      const xH = clamp(Number.isFinite(Number(node.params.curveHighlightsX)) ? Number(node.params.curveHighlightsX) : 75, 0, 100);
+      const xPrefix = mode === "RGB" ? "curve" : `${mode.toLowerCase()}Curve`;
+      const xKeys = {
+        shadows: `${xPrefix}ShadowsX`,
+        midtones: `${xPrefix}MidtonesX`,
+        highlights: `${xPrefix}HighlightsX`
+      };
+      const xS = clamp(Number.isFinite(Number(node.params[xKeys.shadows])) ? Number(node.params[xKeys.shadows]) : 25, 0, 100);
+      const xM = clamp(Number.isFinite(Number(node.params[xKeys.midtones])) ? Number(node.params[xKeys.midtones]) : 50, 0, 100);
+      const xH = clamp(Number.isFinite(Number(node.params[xKeys.highlights])) ? Number(node.params[xKeys.highlights]) : 75, 0, 100);
 
       const yS = Math.round((1 - clamp(0.25 + (vS / 100), 0, 1)) * 100);
       const yM = Math.round((1 - clamp(0.5 + (vM / 100), 0, 1)) * 100);
       const yH = Math.round((1 - clamp(0.75 + (vH / 100), 0, 1)) * 100);
+      const curvePath = buildSmoothCurvePath([
+        { x: 0, y: 100 },
+        { x: xS, y: yS },
+        { x: xM, y: yM },
+        { x: xH, y: yH },
+        { x: 100, y: 0 }
+      ]);
 
       controlHtml = `
-        <div class="curvesEditor" data-k-shadows="${modeMeta.kS}" data-k-midtones="${modeMeta.kM}" data-k-highlights="${modeMeta.kH}" data-k-shadows-x="curveShadowsX" data-k-midtones-x="curveMidtonesX" data-k-highlights-x="curveHighlightsX">
-          <svg viewBox="0 0 100 100" style="width:100%; height:160px; border:1px solid rgba(255,255,255,.14); border-radius: 5px; background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); touch-action:none;">
+        <div class="curvesEditor" data-k-shadows="${modeMeta.kS}" data-k-midtones="${modeMeta.kM}" data-k-highlights="${modeMeta.kH}" data-k-shadows-x="${xKeys.shadows}" data-k-midtones-x="${xKeys.midtones}" data-k-highlights-x="${xKeys.highlights}">
+          <svg viewBox="0 0 100 100" style="display:block; width:100%; height:auto; aspect-ratio:1; border:1px solid rgba(255,255,255,.14); border-radius: 5px; background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); touch-action:none;">
             <path class="curvesGuideDiagonal" d="M0 100 L100 0" stroke="rgba(255,255,255,.22)" stroke-width="1" stroke-dasharray="3 3" fill="none"></path>
             <path class="curvesGuideGrid" d="M25 0 L25 100 M50 0 L50 100 M75 0 L75 100 M0 25 L100 25 M0 50 L100 50 M0 75 L100 75" stroke="rgba(255,255,255,.09)" stroke-width="1" fill="none"></path>
-            <path class="curvesPath" d="M0 100 L${xS} ${yS} L${xM} ${yM} L${xH} ${yH} L100 0" stroke="${modeMeta.stroke}" stroke-width="2.5" fill="none"></path>
+            <path class="curvesPath" d="${curvePath}" stroke="${modeMeta.stroke}" stroke-width="2.5" fill="none"></path>
             <circle class="curvesHandle" data-target="shadows" cx="${xS}" cy="${yS}" r="3.2" fill="#fff" stroke="${modeMeta.stroke}" stroke-width="2"></circle>
             <circle class="curvesHandle" data-target="midtones" cx="${xM}" cy="${yM}" r="3.2" fill="#fff" stroke="${modeMeta.stroke}" stroke-width="2"></circle>
             <circle class="curvesHandle" data-target="highlights" cx="${xH}" cy="${yH}" r="3.2" fill="#fff" stroke="${modeMeta.stroke}" stroke-width="2"></circle>
@@ -9448,7 +10055,7 @@ async function evaluate(){
       `;
     }
 
-    if(f.type === "shapeManager"){
+    if(f.type === "shapeManager" || f.type === "hueRangeEditor"){
       return `
         <div class="row rowFull" style="${rowMutedStyle}"${disabledTitleAttr}>
           ${controlHtml}
@@ -10003,7 +10610,12 @@ async function evaluate(){
         ev.preventDefault();
         ev.stopPropagation();
         const actionType = btn.getAttribute('data-action-btn');
-        if(actionType === "generateVideo" && node.type === "GenerateVideo"){
+        if(actionType === "gradeResetChannel" && node.type === "Grade"){
+          pushHistory();
+          NODE_DEFS.Grade.resetChannel(node.params);
+          evaluateAndRender();
+          renderInspector();
+        } else if(actionType === "generateVideo" && node.type === "GenerateVideo"){
           videoGeneration.generate(node);
         } else if(actionType === "downloadGeneratedVideo" && node.type === "GenerateVideo"){
           try { NODE_DEFS.GenerateVideo.download(node); }
@@ -10375,6 +10987,9 @@ async function evaluate(){
     });
 
     inspectorBody.querySelectorAll('input[data-k], textarea[data-k], select[data-k]').forEach(inp => {
+      const imageGeometryControl = node.type === "Image" &&
+        ["x", "y", "width", "height"].includes(inp.getAttribute("data-k"));
+      let imageGeometryPointerActive = false;
       const beginHistorySession = () => {
         if(inp.dataset.historyPushed === "1") return;
         pushHistory();
@@ -10383,6 +10998,7 @@ async function evaluate(){
 
       const endHistorySession = () => {
         inp.dataset.historyPushed = "0";
+        if(imageGeometryControl) finishImageGeometryPreview();
       };
 
       const handler = (opts = {}) => {
@@ -10410,6 +11026,15 @@ async function evaluate(){
         }
 
         node.params[k] = v;
+        if(node.type === "Grade" && /^(lift|[rgb]Lift)$/.test(k)){
+          const slider = inspectorBody.querySelector(`input[type="range"][data-k="${k}"]`);
+          const value = Number(v);
+          if(slider && Number.isFinite(value) && (value < Number(slider.min) || value > Number(slider.max))){
+            const limit = Math.min(1, Math.max(0.1, Math.ceil(Math.abs(value) * 1000) / 1000));
+            slider.min = String(-limit);
+            slider.max = String(limit);
+          }
+        }
         if(node.type === "GenerateVideo" && k === "model"){
           const adjusted = window.oniwireKlingVideoModels.adjustForModel(node.params);
           if(adjusted.length) toast(`Model changed: adjusted ${adjusted.join(", ")} to supported settings.`);
@@ -10457,7 +11082,14 @@ async function evaluate(){
           });
         }
 
-        evaluateAndRender();
+        if(imageGeometryControl && hasActiveImageColorEffect(node)){
+          requestImageGeometryPreview(node.id, !imageGeometryPointerActive);
+        }else if(isColorPreviewControl(node, inp)){
+          scheduleColorPreviewInteraction(node.type);
+          requestColorPreviewRender();
+        }else{
+          evaluateAndRender();
+        }
 
         if(node.type === "PackageOutput" && k === "sizeMode" && opts.commit){
           renderInspector();
@@ -10501,6 +11133,14 @@ async function evaluate(){
           renderInspector();
         }
 
+        if(node.type === "Hue" && k === "range"){
+          renderInspector();
+        }
+
+        if(node.type === "Shape" && k === "shape"){
+          renderInspector();
+        }
+
         if(node.type === "Glow" && k === "mode"){
           renderInspector();
         }
@@ -10540,7 +11180,21 @@ async function evaluate(){
         inp.addEventListener("input", () => handler({ commit: false }));
         inp.addEventListener("change", endHistorySession);
         inp.addEventListener("blur", endHistorySession);
+        if(imageGeometryControl){
+          inp.addEventListener("pointerdown", () => { imageGeometryPointerActive = true; });
+          const endImagePointer = () => {
+            imageGeometryPointerActive = false;
+            Promise.resolve().then(() => finishImageGeometryPreview());
+          };
+          inp.addEventListener("pointerup", endImagePointer);
+          inp.addEventListener("pointercancel", endImagePointer);
+        }
         if(inp.type === "range"){
+          if(isColorPreviewControl(node, inp)){
+            inp.addEventListener("pointerdown", () => { colorPreviewPointerActive = true; });
+            inp.addEventListener("pointerup", finishColorPreviewInteraction);
+            inp.addEventListener("pointercancel", finishColorPreviewInteraction);
+          }
           inp.addEventListener("pointerup", endHistorySession);
           inp.addEventListener("pointercancel", endHistorySession);
         }
@@ -10626,9 +11280,13 @@ async function evaluate(){
           const units = Math.trunc(carry);
           if(units === 0) return;
           carry -= units;
-          moved = true;
 
-          currentValue = currentValue + (units * step);
+          const nextValue = currentValue + (units * step);
+          if(!moved && formatVal(nextValue) !== formatVal(currentValue)){
+            pushHistory();
+            moved = true;
+          }
+          currentValue = nextValue;
           if(valueEl) valueEl.textContent = toDisplayInt(formatVal(currentValue));
           if(rafId === null) rafId = requestAnimationFrame(commitRender);
         };
@@ -10646,7 +11304,6 @@ async function evaluate(){
           if(valueEl) valueEl.textContent = toDisplayInt(node.params[prop]);
           evaluateAndRender();
           updatePreviewSelectionBox();
-          if(moved) pushHistory();
         };
 
         stopScrubStream = beginHorizontalScrubStream(btn, ev, handleDelta);
@@ -10953,6 +11610,133 @@ async function evaluate(){
       paint();
     });
 
+    inspectorBody.querySelectorAll('.hueRangeEditor').forEach(editor => {
+      const channel = String(node.params.range || "");
+      const range = window.oniwireColorEngine.HUE_RANGES.find(item => item.key === channel);
+      const track = editor.querySelector(".hueRangeTrack");
+      if(!range || !track) return;
+      const centerKey = `range${channel}Center`;
+      const widthKey = `range${channel}Width`;
+      const featherKey = `range${channel}Falloff`;
+      const wrapHue = value => ((value % 360) + 360) % 360;
+      const numeric = (key, fallback) => Number.isFinite(Number(node.params[key])) ? Number(node.params[key]) : fallback;
+      const values = () => {
+        const width = clamp(numeric(widthKey, 60), 20, 120);
+        return {
+          center: wrapHue(numeric(centerKey, range.center)),
+          width,
+          feather: clamp(numeric(featherKey, 12), 0, width / 2)
+        };
+      };
+      const position = hue => wrapHue(hue - 180) / 360 * 100;
+      const syncInputs = key => {
+        inspectorBody.querySelectorAll(`[data-k="${key}"]`).forEach(input => { input.value = node.params[key]; });
+      };
+      const draw = () => {
+        const { center, width, feather } = values();
+        const middle = position(center);
+        const bandWidth = width / 360 * 100;
+        editor.querySelectorAll(".hueRangeBand").forEach(band => {
+          band.style.left = `${middle - bandWidth / 2 + Number(band.dataset.copy) * 100}%`;
+          band.style.width = `${bandWidth}%`;
+        });
+        const markers = {
+          move: center,
+          outerLeft: center - width / 2,
+          innerLeft: center - width / 2 + feather,
+          innerRight: center + width / 2 - feather,
+          outerRight: center + width / 2
+        };
+        editor.querySelectorAll("button[data-hue-part]").forEach(button => {
+          button.style.left = `${position(markers[button.dataset.huePart])}%`;
+          button.setAttribute("aria-description", `${channel}, center ${Math.round(center)} degrees, width ${Math.round(width)} degrees, feather ${Math.round(feather)} degrees. Use left and right arrow keys to adjust.`);
+        });
+        editor.querySelector(".hueRangeValue").textContent = `${channel} · ${Math.round(center)}°`;
+      };
+      const applyDelta = (part, start, delta, beforeChange) => {
+        const next = { ...start };
+        if(part === "move") next.center = wrapHue(Math.round(start.center + delta));
+        else if(part === "outerLeft" || part === "outerRight"){
+          next.width = clamp(Math.round(start.width + delta * (part === "outerLeft" ? -2 : 2)), 20, 120);
+          next.feather = Math.min(start.feather, next.width / 2);
+        }else{
+          next.feather = clamp(Math.round(start.feather + delta * (part === "innerLeft" ? 1 : -1)), 0, Math.min(60, start.width / 2));
+        }
+        const current = values();
+        if(next.center === current.center && next.width === current.width && next.feather === current.feather) return false;
+        beforeChange();
+        if(part === "move") node.params[centerKey] = next.center;
+        else {
+          node.params[widthKey] = next.width;
+          node.params[featherKey] = next.feather;
+          syncInputs(widthKey);
+          syncInputs(featherKey);
+        }
+        draw();
+        scheduleColorPreviewInteraction(node.type);
+        requestColorPreviewRender();
+        return true;
+      };
+      track.querySelectorAll("[data-hue-part]").forEach(handle => {
+        handle.addEventListener("pointerdown", ev => {
+          if(ev.button !== 0) return;
+          ev.preventDefault();
+          const part = handle.dataset.huePart;
+          const start = values();
+          const startX = ev.clientX;
+          const trackWidth = track.getBoundingClientRect().width;
+          if(!trackWidth) return;
+          let historyPushed = false;
+          colorPreviewPointerActive = true;
+          handle.setPointerCapture(ev.pointerId);
+          const onMove = move => {
+            if(move.pointerId !== ev.pointerId) return;
+            const delta = (move.clientX - startX) * 360 / trackWidth;
+            applyDelta(part, start, delta, () => {
+              if(!historyPushed){
+                pushHistory();
+                historyPushed = true;
+              }
+            });
+          };
+          const onUp = up => {
+            if(up.type !== "blur" && up.pointerId !== ev.pointerId) return;
+            if(handle.hasPointerCapture(ev.pointerId)) handle.releasePointerCapture(ev.pointerId);
+            window.removeEventListener("pointermove", onMove);
+            window.removeEventListener("pointerup", onUp);
+            window.removeEventListener("pointercancel", onUp);
+            window.removeEventListener("blur", onUp);
+            finishColorPreviewInteraction();
+          };
+          window.addEventListener("pointermove", onMove);
+          window.addEventListener("pointerup", onUp);
+          window.addEventListener("pointercancel", onUp);
+          window.addEventListener("blur", onUp);
+        });
+        handle.addEventListener("keydown", ev => {
+          if(ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
+          ev.preventDefault();
+          const start = values();
+          const delta = (ev.key === "ArrowLeft" ? -1 : 1) * (ev.shiftKey ? 10 : 1);
+          applyDelta(handle.dataset.huePart, start, delta, pushHistory);
+        });
+      });
+      [widthKey, featherKey].forEach(key => {
+        inspectorBody.querySelectorAll(`[data-k="${key}"]`).forEach(input => input.addEventListener("input", draw));
+      });
+      editor.querySelector("[data-hue-reset]").addEventListener("click", () => {
+        pushHistory();
+        node.params[centerKey] = range.center;
+        node.params[widthKey] = 60;
+        node.params[featherKey] = 12;
+        syncInputs(widthKey);
+        syncInputs(featherKey);
+        draw();
+        evaluateAndRender();
+      });
+      draw();
+    });
+
     inspectorBody.querySelectorAll('.curvesEditor').forEach(editor => {
       const svg = editor.querySelector('svg');
       const path = editor.querySelector('.curvesPath');
@@ -10979,7 +11763,7 @@ async function evaluate(){
         const fallback = basePosByTarget[target] ?? 50;
         return clamp(Number.isFinite(Number(node.params[key])) ? Number(node.params[key]) : fallback, 0, 100);
       };
-      const setValue = (target, value, commit = false) => {
+      const setValue = (target, value, commit = false, renderNow = true) => {
         const key = keyByTarget[target];
         if(!key) return;
         const v = clamp(Math.round(value), -100, 100);
@@ -10988,8 +11772,10 @@ async function evaluate(){
           if(el.type === 'checkbox') el.checked = Boolean(v);
           else el.value = v;
         });
-        draw();
-        evaluateAndRender();
+        if(renderNow){
+          draw();
+          evaluateAndRender();
+        }
         if(commit) pushHistory();
       };
 
@@ -11000,13 +11786,13 @@ async function evaluate(){
       });
 
       const normalizePosMap = (map) => {
-        const s = clamp(Number(map.shadows), 0, 100 - (2 * minGapPercent));
+        const s = clamp(Number(map.shadows), minGapPercent, 100 - (2 * minGapPercent));
         const m = clamp(Number(map.midtones), s + minGapPercent, 100 - minGapPercent);
-        const h = clamp(Number(map.highlights), m + minGapPercent, 100);
+        const h = clamp(Number(map.highlights), m + minGapPercent, 100 - minGapPercent);
         return { shadows: s, midtones: m, highlights: h };
       };
 
-      const setPosPercent = (target, value, commit = false) => {
+      const setPosPercent = (target, value, commit = false, renderNow = true) => {
         const next = getPosMap();
         next[target] = clamp(Number(value), 0, 100);
         const fixed = normalizePosMap(next);
@@ -11017,8 +11803,10 @@ async function evaluate(){
           node.params[key] = Number(pos.toFixed(2));
         });
 
-        draw();
-        evaluateAndRender();
+        if(renderNow){
+          draw();
+          evaluateAndRender();
+        }
         if(commit) pushHistory();
       };
 
@@ -11044,7 +11832,13 @@ async function evaluate(){
         const xS = (pos.shadows / 100) * w;
         const xM = (pos.midtones / 100) * w;
         const xH = (pos.highlights / 100) * w;
-        path.setAttribute('d', `M0 ${h} L${xS} ${yS} L${xM} ${yM} L${xH} ${yH} L${w} 0`);
+        path.setAttribute('d', buildSmoothCurvePath([
+          { x: 0, y: h },
+          { x: xS, y: yS },
+          { x: xM, y: yM },
+          { x: xH, y: yH },
+          { x: w, y: 0 }
+        ]));
         handles.forEach(h => {
           const target = h.getAttribute('data-target') || '';
           if(!target) return;
@@ -11072,21 +11866,28 @@ async function evaluate(){
           const target = handle.getAttribute('data-target') || '';
           if(!target) return;
           handle.setPointerCapture(ev.pointerId);
+          colorPreviewPointerActive = true;
 
           const onMove = (eMove) => {
-            setValue(target, pointerToValue(eMove, target), false);
-            setPosPercent(target, pointerToPosPercent(eMove), false);
+            setValue(target, pointerToValue(eMove, target), false, false);
+            setPosPercent(target, pointerToPosPercent(eMove), false, false);
+            draw();
+            scheduleColorPreviewInteraction(node.type);
+            requestColorPreviewRender();
           };
           const onUp = (eUp) => {
-            handle.releasePointerCapture(eUp.pointerId);
+            if(handle.hasPointerCapture(eUp.pointerId)) handle.releasePointerCapture(eUp.pointerId);
             window.removeEventListener('pointermove', onMove);
             window.removeEventListener('pointerup', onUp);
+            window.removeEventListener('pointercancel', onUp);
+            finishColorPreviewInteraction();
             pushHistory();
           };
 
           onMove(ev);
           window.addEventListener('pointermove', onMove);
           window.addEventListener('pointerup', onUp);
+          window.addEventListener('pointercancel', onUp);
         });
       });
 
@@ -11707,6 +12508,8 @@ async function evaluate(){
         if(ev.detail >= 2) return;
         if(inp.classList.contains('isNumEditing')) return;
         ev.preventDefault();
+        const colorScrub = isColorPreviewControl(node, inp);
+        if(colorScrub) colorPreviewPointerActive = true;
 
         const startValue = Number(inp.value);
         const safeStartValue = Number.isFinite(startValue) ? startValue : 0;
@@ -11755,6 +12558,7 @@ async function evaluate(){
             inp.dispatchEvent(new Event('input', { bubbles: true }));
             inp.dispatchEvent(new Event('change', { bubbles: true }));
           }
+          if(colorScrub) finishColorPreviewInteraction();
         };
 
         stopScrubStream = beginHorizontalScrubStream(inp, ev, handleDelta);
@@ -12016,6 +12820,8 @@ async function evaluate(){
     const quality = format === "exportPNG" ? undefined : 0.95;
 
     try{
+      await prepareFullQualityColorPreview();
+      if(imageGeometryPreviewDirty) await finishImageGeometryPreview(true);
       if(!renderRoot || !renderRoot.firstElementChild){
         toast("Nothing to export.");
         return;
@@ -12346,6 +13152,31 @@ async function evaluate(){
     }
   }
 
+  function resumeAnimationsFromTime(el, t){
+    if(!el || typeof t !== "number") return;
+    const all = [el, ...el.querySelectorAll("*")];
+    for(const e of all){
+      if(!(e instanceof HTMLElement)) continue;
+      if(e.style.animation){
+        const count = (e.style.animation.match(/,/g) || []).length + 1;
+        e.style.animationDelay = Array(count).fill(`-${t.toFixed(6)}s`).join(", ");
+        e.style.animationPlayState = Array(count).fill("running").join(", ");
+      }
+      if(typeof e.getAnimations === "function"){
+        for(const anim of e.getAnimations()){
+          const isCssAnim = typeof CSSAnimation !== "undefined" && anim instanceof CSSAnimation;
+          if(isCssAnim) continue;
+          try{
+            const timing = anim.effect?.getComputedTiming?.();
+            const dur = typeof timing?.duration === "number" ? timing.duration : 0;
+            anim.currentTime = dur > 0 ? (t * 1000) % dur : t * 1000;
+            anim.play();
+          }catch(_){}
+        }
+      }
+    }
+  }
+
   function buildMp4ProgressOverlay(){
     const div = document.createElement("div");
     div.id = "mp4ExportOverlay";
@@ -12534,7 +13365,7 @@ async function evaluate(){
     tmpWrap.style.pointerEvents = "none";
     tmpWrap.style.zIndex = "-1";
 
-    const clone = renderRoot.cloneNode(true);
+    const clone = cloneLayerForColorCapture(renderRoot);
     clone.style.position = "absolute";
     clone.style.left = "0";
     clone.style.top = "0";
@@ -12708,6 +13539,7 @@ async function evaluate(){
         }
       };
 
+      await prepareFullQualityColorPreview();
       await evaluateAndRender();
       await waitForRenderFlush();
       await waitVideoPreview();
@@ -12920,6 +13752,7 @@ async function evaluate(){
         ensureMp4MuxerLoaded(),
       ]);
 
+      await prepareFullQualityColorPreview();
       await evaluateAndRender();
       await waitForRenderFlush();
       await waitVideoPreview();
@@ -14436,9 +15269,21 @@ function loadGraph(data){
   // -----------------------------
   // Commands
   // -----------------------------
-  document.getElementById("btnAddNode").addEventListener("click", () => {
-    openNodeSearch(editorEl.clientWidth / 2, editorEl.clientHeight / 2, { packSelected: false });
+  const addNodeMenuApi = window.createOniwireNodeMenuApi({
+    menuEl: document.getElementById("addNodeMenu"),
+    triggerEl: document.getElementById("btnAddNode"),
+    NODE_DEFS,
+    NODE_CATEGORIES,
+    getNodeDisplayName,
+    canAddNodeType,
+    onBlockedNodeType: (_type, reason) => toast(reason || "Node blocked by export mode"),
+    addNode: type => {
+      const center = editorToWorld(editorEl.clientWidth / 2, editorEl.clientHeight / 2);
+      const created = addNode(type, { x: center.x, y: center.y });
+      if(created) toast(`Added: ${getNodeDisplayName(type)}`);
+    }
   });
+  addNodeMenuApi.bind();
 
   snapGridBtn?.addEventListener("click", toggleSnapToGuide);
   tipsBtn?.addEventListener("click", toggleTips);
@@ -14950,9 +15795,10 @@ function loadGraph(data){
       // Loop: wrap to 0 when reaching the end
       if(pb.currentMs >= totalMs){
         pb.currentMs = pb.currentMs % totalMs;
+        resumeAnimationsFromTime(renderRoot, pb.currentMs / 1000);
       }
       
-      syncToTime(pb.currentMs);
+      scheduleVideoPreview(pb.currentMs / 1000);
       updateUI();
 
       pb.rafId = requestAnimationFrame(rafLoop);
@@ -14964,6 +15810,8 @@ function loadGraph(data){
       if(pb.currentMs >= getTotalMs()) pb.currentMs = 0;
       pb.playing = true;
       pb.lastTs  = null;
+      resumeAnimationsFromTime(renderRoot, pb.currentMs / 1000);
+      scheduleVideoPreview(pb.currentMs / 1000);
       pb.rafId   = requestAnimationFrame(rafLoop);
       updateUI();
     }
@@ -14971,6 +15819,7 @@ function loadGraph(data){
     function pause(){
       pb.playing = false;
       if(pb.rafId){ cancelAnimationFrame(pb.rafId); pb.rafId = null; }
+      syncToTime(pb.currentMs);
       updateUI();
     }
 
@@ -15037,7 +15886,12 @@ function loadGraph(data){
       // new elements to the correct playhead position.
       requestAnimationFrame(() => {
         if(pb.managed){
-          syncToTime(pb.currentMs);
+          if(pb.playing){
+            resumeAnimationsFromTime(renderRoot, pb.currentMs / 1000);
+            scheduleVideoPreview(pb.currentMs / 1000);
+          }else{
+            syncToTime(pb.currentMs);
+          }
         }
         updateUI();
       });
