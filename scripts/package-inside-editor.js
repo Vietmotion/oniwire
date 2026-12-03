@@ -42,11 +42,11 @@ window.createOniwireInsideEditor = function createOniwireInsideEditor(deps){
     panel.appendChild(frame);
     let bridge = null;
     let initialDraft = null;
-    let syncLayout = null;
+    let childDocument = null;
     let syncingLayout = false;
     frame.addEventListener("load", () => {
       try{
-        const childDocument = frame.contentDocument;
+        childDocument = frame.contentDocument;
         const parentApp = document.querySelector(".app");
         const childApp = childDocument.querySelector(".app");
         const childEditor = childDocument.querySelector(".editorWrap");
@@ -57,34 +57,14 @@ window.createOniwireInsideEditor = function createOniwireInsideEditor(deps){
           childDocument.documentElement.style.setProperty(variable, rootStyle.getPropertyValue(variable));
         }
         childEditor.insertBefore(toolbar, childEditor.firstChild);
-        const parentInspector = document.querySelector(".inspector");
-        const childInspector = childDocument.querySelector(".inspector");
-        const parentPreview = document.querySelector(".preview");
-        const childPreview = childDocument.querySelector(".preview");
-        const parentLeft = document.querySelector(".left");
-        const childLeft = childDocument.querySelector(".left");
-        if(!parentInspector || !childInspector || !parentPreview || !childPreview || !parentLeft || !childLeft){
-          throw new Error("Package editor layout is unavailable.");
-        }
-        syncLayout = () => {
-          for(const [source, target] of [[editor, childEditor], [parentInspector, childInspector],
-            [parentPreview, childPreview], [parentLeft, childLeft]]){
-            const rect = source.getBoundingClientRect();
-            for(const [property, value] of Object.entries({
-              position: "fixed", left: `${rect.left}px`, top: `${rect.top}px`,
-              width: `${rect.width}px`, height: `${rect.height}px`, margin: "0"
-            })) target.style.setProperty(property, value, "important");
-          }
-        };
-        syncLayout();
-        window.addEventListener("resize", syncLayout);
         const parentToggle = document.getElementById("btnClearSel");
         const childToggle = childDocument.getElementById("btnClearSel");
         if(parentToggle && childToggle) childToggle.addEventListener("click", () => {
           syncingLayout = true;
-          try{ parentToggle.click(); syncLayout(); }
+          try{ parentToggle.click(); }
           finally{ syncingLayout = false; }
         });
+        frame.contentWindow.dispatchEvent(new Event("resize"));
         bridge = frame.contentWindow.oniwireInsideBridge;
         if(!bridge) throw new Error("Package editor failed to start.");
         bridge.load(childGraph, original.id, state.wires);
@@ -115,7 +95,13 @@ window.createOniwireInsideEditor = function createOniwireInsideEditor(deps){
       document.removeEventListener("mousedown", blockOutsideControls, true);
       window.removeEventListener("keydown", blockOutsideShortcuts, true);
       window.removeEventListener("beforeunload", warnBeforeUnload);
-      if(syncLayout) window.removeEventListener("resize", syncLayout);
+      if(childDocument){
+        const childStyle = getComputedStyle(childDocument.documentElement);
+        for(const variable of ["--rightW", "--topH"]){
+          document.documentElement.style.setProperty(variable, childStyle.getPropertyValue(variable));
+        }
+        window.dispatchEvent(new Event("resize"));
+      }
       document.body.classList.remove("packageEditing");
       panel.remove();
     }

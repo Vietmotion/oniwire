@@ -26,12 +26,16 @@
     }
   }
 
-  async function run(node, image, width, height, scale, compute, canRetain = () => true){
+  async function run(node, image, width, height, scale, compute, canRetain = () => true, dependencies = []){
     const imageParams = snapshot(image.params);
     const effectParams = snapshot(node.params);
+    const dependencySnapshots = dependencies.map(dependency => ({
+      id: String(dependency.id), type: dependency.type, params: snapshot(dependency.params)
+    }));
     const src = String(image.params?.imageUrl || "").trim() || String(image.params?.src || "").trim();
     const pixelCount = Math.max(1, Math.round(width * scale)) * Math.max(1, Math.round(height * scale));
-    if(!imageParams || !effectParams || !isStaticImage(src) || pixelCount > maxPixels){
+    if(!imageParams || !effectParams || dependencySnapshots.some(item => !item.params) ||
+       !isStaticImage(src) || pixelCount > maxPixels){
       remove(String(node.id));
       return { value: await compute(node), cached: false };
     }
@@ -40,7 +44,12 @@
     let entry = entries.get(id);
     if(entry && entry.nodeType === node.type && entry.imageId === String(image.id) && entry.width === width &&
        entry.height === height && entry.scale === scale &&
-       sameValues(entry.imageParams, imageParams) && sameValues(entry.effectParams, effectParams)){
+       sameValues(entry.imageParams, imageParams) && sameValues(entry.effectParams, effectParams) &&
+       entry.dependencies.length === dependencySnapshots.length &&
+       entry.dependencies.every((item, index) => {
+         const other = dependencySnapshots[index];
+         return item.id === other.id && item.type === other.type && sameValues(item.params, other.params);
+       })){
       entries.delete(id);
       entries.set(id, entry);
     }else{
@@ -49,7 +58,8 @@
         remove(entries.keys().next().value);
       }
       const effectNode = { ...node, params: Object.fromEntries(effectParams) };
-      entry = { nodeType: node.type, imageId: String(image.id), width, height, scale, imageParams, effectParams, pixels: pixelCount };
+      entry = { nodeType: node.type, imageId: String(image.id), width, height, scale, imageParams, effectParams,
+        dependencies: dependencySnapshots, pixels: pixelCount };
       entry.promise = Promise.resolve().then(async () => {
         const value = await compute(effectNode);
         return { value, retain: Boolean(value?.el && canRetain()) };

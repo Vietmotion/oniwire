@@ -190,51 +190,63 @@
     return edgeWeight * smoothstep(0.015, 0.12, saturation);
   }
 
-  function applyHueRanges(rgb, params = {}){
-    const sourceHsl = rgbToHsl(...rgb);
+  function createHueProcessor(params = {}){
     const masterHue = clamp(numberOr(params.hueMaster, 0), -180, 180);
     const masterSaturation = clamp(numberOr(params.saturationMaster, 100), 0, 200) / 100;
     const masterLightness = clamp(numberOr(params.lightnessMaster, 0), -100, 100) / 100;
     const hasMasterAdjustment = masterHue !== 0 || masterSaturation !== 1 || masterLightness !== 0;
-    const masterHsl = hasMasterAdjustment
-      ? hslToRgb(sourceHsl.h + masterHue, sourceHsl.s * masterSaturation, sourceHsl.l + masterLightness)
-      : rgb;
-    const hsl = rgbToHsl(...masterHsl);
-    let totalWeight = 0;
-    let hueShift = 0;
-    let saturationDelta = 0;
-    let lightnessDelta = 0;
     const smoothRanges = params.rangeBlendMode === "smooth";
-
-    for(const range of HUE_RANGES){
+    const ranges = HUE_RANGES.map(range => {
       const suffix = range.key;
-      const shift = clamp(numberOr(params[`hue${suffix}`], 0), -180, 180);
-      const saturation = (clamp(numberOr(params[`saturation${suffix}`], 100), 0, 200) / 100) - 1;
-      const lightness = clamp(numberOr(params[`lightness${suffix}`], 0), -100, 100) / 100;
-      if(smoothRanges && shift === 0 && saturation === 0 && lightness === 0) continue;
-      const center = ((numberOr(params[`range${suffix}Center`], range.center) % 360) + 360) % 360;
-      const weight = getHueRangeWeight(
-        hsl.h,
-        center,
-        numberOr(params[`range${suffix}Width`], 60),
-        numberOr(params[`range${suffix}Falloff`], 12),
-        hsl.s
+      return {
+        shift: clamp(numberOr(params[`hue${suffix}`], 0), -180, 180),
+        saturation: (clamp(numberOr(params[`saturation${suffix}`], 100), 0, 200) / 100) - 1,
+        lightness: clamp(numberOr(params[`lightness${suffix}`], 0), -100, 100) / 100,
+        center: ((numberOr(params[`range${suffix}Center`], range.center) % 360) + 360) % 360,
+        width: numberOr(params[`range${suffix}Width`], 60),
+        falloff: numberOr(params[`range${suffix}Falloff`], 12)
+      };
+    }).filter(range => !smoothRanges || range.shift !== 0 || range.saturation !== 0 || range.lightness !== 0);
+
+    return rgb => {
+      const sourceHsl = rgbToHsl(...rgb);
+      const masterHsl = hasMasterAdjustment
+        ? hslToRgb(sourceHsl.h + masterHue, sourceHsl.s * masterSaturation, sourceHsl.l + masterLightness)
+        : rgb;
+      const hsl = rgbToHsl(...masterHsl);
+      let totalWeight = 0;
+      let hueShift = 0;
+      let saturationDelta = 0;
+      let lightnessDelta = 0;
+
+      for(const range of ranges){
+        const weight = getHueRangeWeight(
+          hsl.h,
+          range.center,
+          range.width,
+          range.falloff,
+          hsl.s
+        );
+        if(weight <= 0) continue;
+
+        totalWeight += weight;
+        hueShift += weight * range.shift;
+        saturationDelta += weight * range.saturation;
+        lightnessDelta += weight * range.lightness;
+      }
+
+      if(totalWeight <= 0) return masterHsl;
+      const divisor = smoothRanges ? Math.max(1, totalWeight) : totalWeight;
+      return hslToRgb(
+        hsl.h + (hueShift / divisor),
+        hsl.s * (1 + (saturationDelta / divisor)),
+        hsl.l + (lightnessDelta / divisor)
       );
-      if(weight <= 0) continue;
+    };
+  }
 
-      totalWeight += weight;
-      hueShift += weight * shift;
-      saturationDelta += weight * saturation;
-      lightnessDelta += weight * lightness;
-    }
-
-    if(totalWeight <= 0) return masterHsl;
-    const divisor = smoothRanges ? Math.max(1, totalWeight) : totalWeight;
-    return hslToRgb(
-      hsl.h + (hueShift / divisor),
-      hsl.s * (1 + (saturationDelta / divisor)),
-      hsl.l + (lightnessDelta / divisor)
-    );
+  function applyHueRanges(rgb, params = {}){
+    return createHueProcessor(params)(rgb);
   }
 
   function normalizeCurvePoints(points){
@@ -346,6 +358,7 @@
     const mask = options.maskData?.data || null;
     if(mask && mask.length !== data.length) throw new RangeError("Color mask dimensions must match the source image.");
     const gradeLuts = effect?.type === "Grade" ? buildGradeLuts(effect.params || {}) : null;
+    const hueProcessor = effect?.type === "Hue" ? createHueProcessor(effect.params || {}) : null;
     let curveBytes = null;
     if(effect?.type === "Curves"){
       const params = effect.params || {};
@@ -377,7 +390,7 @@
         continue;
       }
       const original = [data[i] / 255, data[i + 1] / 255, data[i + 2] / 255];
-      let result = applyEffect(original, effect);
+      let result = hueProcessor ? hueProcessor(original) : applyEffect(original, effect);
       if(mask){
         const weight = clamp(maskValue(mask, pixel, options.maskMode), 0, 1);
         result = original.map((value, channel) => value + ((result[channel] - value) * weight));

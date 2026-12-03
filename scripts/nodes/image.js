@@ -1,4 +1,33 @@
 window.createOniwireImageNodeDef = function createOniwireImageNodeDef(){
+  // Reuse the loaded <img> per node: cloning shares the decoded resource,
+  // while assigning a multi-megabyte data URL to a fresh element re-parses
+  // the whole string on every evaluation.
+  const imageElementCache = new Map();
+  const imageElementCacheLimit = 8;
+
+  function getImageElement(nodeId, src){
+    const key = String(nodeId);
+    const cached = imageElementCache.get(key);
+    if(cached && cached.src === src){
+      imageElementCache.delete(key);
+      imageElementCache.set(key, cached);
+      return cached.img.cloneNode(false);
+    }
+    const img = document.createElement("img");
+    if(/^https?:\/\//i.test(src)){
+      img.crossOrigin = "anonymous";
+    }
+    img.src = src;
+    // Environments without element cloning get the fresh element uncached.
+    if(typeof img.cloneNode !== "function") return img;
+    imageElementCache.delete(key);
+    while(imageElementCache.size >= imageElementCacheLimit){
+      imageElementCache.delete(imageElementCache.keys().next().value);
+    }
+    imageElementCache.set(key, { src, img });
+    return img.cloneNode(false);
+  }
+
   return {
     inputs: [],
     outputs: ["layer"],
@@ -25,11 +54,7 @@ window.createOniwireImageNodeDef = function createOniwireImageNodeDef(){
       wrap.style.position = "absolute";
       wrap.style.inset = "0";
 
-      const img = document.createElement("img");
-      if(/^https?:\/\//i.test(src)){
-        img.crossOrigin = "anonymous";
-      }
-      img.src = src;
+      const img = getImageElement(node.id, src);
       img.alt = String(node.params?.fileName || node.name || "Image");
       img.draggable = false;
       img.dataset.boundId = node.id;

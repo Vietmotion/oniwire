@@ -291,6 +291,16 @@ window.createOniwireCompositeNodeDef = function createOniwireCompositeNodeDef({
         : {};
       const hasLayerBlend = Object.keys(layerBlendMap).length > 0;
 
+      // With a connected mask and two or more layers, the mask limits only the
+      // layers stacked above the bottom-most layer (standard merge behavior):
+      // the bottom layer stays visible outside the mask. Each upper layer is
+      // wrapped in a full-canvas holder that carries the mask and blend mode,
+      // so masking cannot silently hide the backdrop.
+      const maskConnected = Boolean(inputs.mask) &&
+        (rampStops.length > 0 || Boolean(liveMaskEl) || Boolean(frozenUrl) ||
+         Boolean(maskMeta?.gradient) || Boolean(maskMeta?.shape) || Boolean(M));
+      const maskHolders = [];
+
       for(let i = 0; i < layerEntries.length; i++){
         const entry = layerEntries[i];
         const layer = entry.layer;
@@ -300,15 +310,34 @@ window.createOniwireCompositeNodeDef = function createOniwireCompositeNodeDef({
         const perLayerBlend = hasLayerBlend
           ? (explicitBlend || "normal")
           : blendMode;
+        const isBottom = i === layerEntries.length - 1;
         layer.style.opacity = String(opacity * perLayerOpacity);
-        // Keep blend mode behavior for stacked layers above the bottom-most layer.
-        layer.style.mixBlendMode = (i < layerEntries.length - 1) ? perLayerBlend : "normal";
+        entry.host = layer;
+        if(maskConnected && layerEntries.length >= 2 && !isBottom){
+          const holder = document.createElement("div");
+          holder.style.position = "absolute";
+          holder.style.inset = "0";
+          holder.appendChild(layer);
+          // The mask makes the holder a stacking context, so the blend mode
+          // must live on the holder to keep blending with the layers below.
+          holder.style.mixBlendMode = perLayerBlend;
+          layer.style.mixBlendMode = "normal";
+          entry.host = holder;
+          maskHolders.push({ el: holder, key: `${node.id}:${port}` });
+        }else{
+          // Keep blend mode behavior for stacked layers above the bottom-most layer.
+          layer.style.mixBlendMode = isBottom ? "normal" : perLayerBlend;
+        }
       }
 
       // Append bottom -> top. Port order is top -> bottom (a over b over c...).
       for(let i = layerEntries.length - 1; i >= 0; i--){
-        wrap.appendChild(layerEntries[i].layer);
+        wrap.appendChild(layerEntries[i].host);
       }
+
+      const maskTargets = maskHolders.length
+        ? maskHolders
+        : [{ el: wrap, key: node.id }];
 
         const liveCacheUrl = typeof window.oniwireGetLiveMaskCacheUrl === "function"
           ? (window.oniwireGetLiveMaskCacheUrl(liveMaskSourceEl) || window.oniwireGetLiveMaskCacheUrl(liveMaskEl) || "")
@@ -331,24 +360,28 @@ window.createOniwireCompositeNodeDef = function createOniwireCompositeNodeDef({
       const hasShapeMask = Boolean(maskMeta?.shape);
       const resolvedMaskMode = (isLiveMask || hasShapeMask || hasGeneratedMask) ? "alpha" : "luminance";
       if(maskUrl || isLiveMask){
-        if(maskUrl){
-          if(maskNeedsPostInvert){
-            applyCompositeMaskWithInvert(wrap, node.id, maskUrl, resolvedMaskMode, true);
-          }else{
-            applyCompositeMaskStyle(wrap, maskUrl, resolvedMaskMode);
+        for(const target of maskTargets){
+          if(maskUrl){
+            if(maskNeedsPostInvert){
+              applyCompositeMaskWithInvert(target.el, target.key, maskUrl, resolvedMaskMode, true);
+            }else{
+              applyCompositeMaskStyle(target.el, maskUrl, resolvedMaskMode);
+            }
           }
-        }
-        if(isLiveMask){
-          const liveMaskFps = hasAnimatedMask ? 15 : (forceRasterMask ? 10 : 5);
-          wrap.dataset.liveMaskEnabled = "true";
-          wrap.dataset.liveMaskFps = String(liveMaskFps);
-          wrap.dataset.liveMaskInvert = invertMask ? "true" : "false";
-          startLiveMaskUpdate(wrap, liveMaskSourceEl, liveMaskFps, { invertMask });
+          if(isLiveMask){
+            const liveMaskFps = hasAnimatedMask ? 15 : (forceRasterMask ? 10 : 5);
+            target.el.dataset.liveMaskEnabled = "true";
+            target.el.dataset.liveMaskFps = String(liveMaskFps);
+            target.el.dataset.liveMaskInvert = invertMask ? "true" : "false";
+            startLiveMaskUpdate(target.el, liveMaskSourceEl, liveMaskFps, { invertMask });
+          }
         }
       } else if(M){
         const applyRasterMask = async (dataUrl) => {
           if(!dataUrl) return;
-          applyCompositeMaskWithInvert(wrap, node.id, `url(${dataUrl})`, "alpha", invertMask);
+          for(const target of maskTargets){
+            applyCompositeMaskWithInvert(target.el, target.key, `url(${dataUrl})`, "alpha", invertMask);
+          }
         };
 
         const cachedMaskUrl = String(inputs.mask?.el?.dataset?.frozenUrl || "").trim()

@@ -68,6 +68,23 @@ test("refuses a full folder without deleting or overwriting existing files", asy
   await assert.rejects(cache.put(first, new Blob(["123456"])), /storage limit/);
 });
 
+test("clear removes only Oniwire cache files and reports the count", async () => {
+  const dir = fakeDirectory();
+  const cache = createStore(dir, 100);
+  const first = await hash("first", webcrypto);
+  const second = await hash("second", webcrypto);
+  await cache.put(first, new Blob(["123"]));
+  await cache.put(second, new Blob(["456"]));
+  dir.files.set("important.txt", { blob: new Blob(["keep"]), modified: 0 });
+  dir.files.set(`oniwire-package-v1-${"z".repeat(64)}.bin`, { blob: new Blob(["not a cache key"]), modified: 0 });
+  assert.equal(await cache.clear(), 2);
+  assert.equal(await cache.get(first), null);
+  assert.equal(await cache.get(second), null);
+  assert.equal(dir.files.has("important.txt"), true);
+  assert.equal(dir.files.has(`oniwire-package-v1-${"z".repeat(64)}.bin`), true);
+  assert.equal(await cache.clear(), 0);
+});
+
 test("storage errors are surfaced and do not poison subsequent operations", async () => {
   const dir = fakeDirectory();
   const original = dir.getFileHandle;

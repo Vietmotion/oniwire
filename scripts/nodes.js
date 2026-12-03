@@ -17,6 +17,7 @@ window.createOniwireNodeDefsApi = function createOniwireNodeDefsApi(deps){
 		getCanvasSize,
 		renderColorNodeLayer,
 		cloneLayerForMotion,
+		cloneLayerForStylize,
 		getWires
 	} = deps;
 
@@ -72,7 +73,8 @@ window.createOniwireNodeDefsApi = function createOniwireNodeDefsApi(deps){
 			buildGradientMaskUrl,
 			buildShapeMaskUrl,
 			hasMotionFlag,
-			startLiveMaskUpdate
+			startLiveMaskUpdate,
+			cloneLayerForStylize
 		})
 	};
 

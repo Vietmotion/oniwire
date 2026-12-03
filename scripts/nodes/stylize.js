@@ -9,7 +9,8 @@ window.createOniwireStylizeNodeDef = function createOniwireStylizeNodeDef({
   buildGradientMaskUrl,
   buildShapeMaskUrl,
   hasMotionFlag,
-  startLiveMaskUpdate
+  startLiveMaskUpdate,
+  cloneLayerForStylize
 }){
   const LOOKUP_PRESETS = ["comic", "dreamy", "noir", "retro", "neon", "sunset", "acid"];
   const LOOKUP_PRESET_SET = new Set(LOOKUP_PRESETS);
@@ -412,7 +413,7 @@ window.createOniwireStylizeNodeDef = function createOniwireStylizeNodeDef({
       liveMaskHost.style.zIndex = "-1";
       liveMaskHost.setAttribute("aria-hidden", "true");
 
-      const liveMaskDriver = liveMaskEl.cloneNode(true);
+      const liveMaskDriver = cloneLayerForStylize(liveMaskEl);
       liveMaskDriver.style.position = "absolute";
       liveMaskDriver.style.inset = "0";
       liveMaskDriver.style.pointerEvents = "none";
@@ -566,7 +567,7 @@ window.createOniwireStylizeNodeDef = function createOniwireStylizeNodeDef({
       base.style.inset = "0";
       base.style.opacity = "1";
 
-      const stylized = src.el.cloneNode(true);
+      const stylized = cloneLayerForStylize(src.el);
       stylized.style.position = "absolute";
       stylized.style.left = `${-bx}px`;
       stylized.style.top = `${-by}px`;
@@ -603,7 +604,7 @@ window.createOniwireStylizeNodeDef = function createOniwireStylizeNodeDef({
       if(mode === "glitch"){
         const shift = clamp(Number(node.params.glitchShift) || 0, 0, 30);
 
-        const red = src.el.cloneNode(true);
+        const red = cloneLayerForStylize(src.el);
         red.style.position = "absolute";
         red.style.left = `${-bx}px`;
         red.style.top = `${-by}px`;
@@ -614,7 +615,7 @@ window.createOniwireStylizeNodeDef = function createOniwireStylizeNodeDef({
         red.style.filter = "sepia(1) saturate(8) hue-rotate(-35deg)";
         red.style.transform = `translate(${shift}px, 0)`;
 
-        const cyan = src.el.cloneNode(true);
+        const cyan = cloneLayerForStylize(src.el);
         cyan.style.position = "absolute";
         cyan.style.left = `${-bx}px`;
         cyan.style.top = `${-by}px`;

@@ -3555,6 +3555,8 @@ canvas.rulerBar--v.isHidden { display: none; }
 .packageGraphFrame { flex: 1; min-height: 0; width: 100%; border: 0; background: transparent; }
 .packageInspector { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .packageInspector .packageGraphStatus { flex-basis: 100%; }
+.packageCacheActions { display: flex; flex-wrap: wrap; gap: 8px; flex-basis: 100%; }
+.packageCacheActions[hidden] { display: none; }
 .node.packageDropTarget { outline: 2px solid #8af2c9; }
 body.packageEditing .playbackBar,
 body.packageEditing .coffeeBtn,
@@ -3570,8 +3572,5 @@ body.packageInsideMode .app .preview {
 }
 body.packageInsideMode .left { visibility: hidden; }
 body.packageInsideMode .left #btnAddNode { visibility: visible; }
-body.packageInsideMode .colSplitter,
-body.packageInsideMode .rowSplitter,
-body.packageInsideMode .playbackBar,
 body.packageInsideMode .coffeeBtn,
 body.packageInsideMode .coffeeBoard { display: none !important; }

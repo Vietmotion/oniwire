@@ -81,7 +81,27 @@
         }
       });
     }
-    return { get, put, remove };
+    async function clear(){
+      return exclusive(async () => {
+        const names = [];
+        for await(const [entryName, handle] of directory.entries()){
+          if(handle.kind !== "file" || !entryName.startsWith(PREFIX) || !entryName.endsWith(".bin") ||
+             !KEY.test(entryName.slice(PREFIX.length, -4))) continue;
+          names.push(entryName);
+        }
+        let removed = 0;
+        for(const name of names){
+          try{
+            await directory.removeEntry(name);
+            removed++;
+          }catch(error){
+            if(error?.name !== "NotFoundError") throw error;
+          }
+        }
+        return removed;
+      });
+    }
+    return { get, put, remove, clear };
   }
 
   function createBrowserStore(indexedDb = globalThis.indexedDB){

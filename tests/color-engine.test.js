@@ -17,6 +17,28 @@ function pixelAt(image, index = 0){
   return Array.from(image.data.slice(index * 4, (index + 1) * 4));
 }
 
+test("batched Hue processing matches scalar results for legacy, smooth and masked adjustments", () => {
+  const pixels = Array.from({ length: 256 }, (_, i) => [i, (i * 73) % 256, (i * 137) % 256, i % 13 ? 255 : 0]);
+  const mask = imageData(pixels.map((_, i) => [i, i, i, i]));
+  for(const params of [
+    { hueMaster: 35, saturationRed: 140, rangeRedCenter: 355 },
+    { rangeBlendMode: "smooth", hueRed: -72, lightnessBlue: 30, rangeBlueWidth: 100 }
+  ]){
+    for(const useMask of [false, true]){
+      const actual = imageData(pixels);
+      engine.applyImageData(actual, { type: "Hue", params }, useMask ? { maskData: mask, maskMode: "alpha" } : {});
+      pixels.forEach((pixel, index) => {
+        if(!pixel[3]) return assert.deepEqual(pixelAt(actual, index), pixel);
+        const original = pixel.slice(0, 3).map(value => value / 255);
+        const rgb = engine.applyHueRanges(original, params);
+        const result = useMask ? rgb.map((value, channel) =>
+          original[channel] + ((value - original[channel]) * index / 255)) : rgb;
+        assert.deepEqual(pixelAt(actual, index), [...result.map(value => Math.round(Math.max(0, Math.min(1, value)) * 255)), pixel[3]]);
+      });
+    }
+  }
+});
+
 function fakeCanvas(width, height, data){
   const canvas = { width, height, data: new Uint8ClampedArray(data) };
   canvas.getContext = () => ({

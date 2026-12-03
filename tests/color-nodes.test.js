@@ -128,6 +128,128 @@ test("Hue range handles move, resize and feather with one undo snapshot per drag
   assert.ok(scheduled.every(type => type === "Hue"));
 });
 
+test("Curves add, drag and remove points with independent channels and undo snapshots", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  const helpersStart = html.indexOf("  function buildSmoothCurvePath(");
+  const helpersEnd = html.indexOf("  function renderInspectorField(", helpersStart);
+  const start = html.indexOf("    inspectorBody.querySelectorAll('.curvesEditor')");
+  const end = html.indexOf("    inspectorBody.querySelectorAll('.shapeManager", start);
+  assert.ok(helpersStart >= 0 && helpersEnd > helpersStart && start >= 0 && end > start);
+  const element = attributes => ({
+    attributes: { ...attributes }, handlers: {},
+    setAttribute(key, value){ this.attributes[key] = String(value); },
+    getAttribute(key){ return this.attributes[key]; },
+    addEventListener(type, fn){ this.handlers[type] = fn; }
+  });
+  const pathElement = element({ stroke: "#fff" });
+  const guides = [element({}), element({})];
+  const handles = [];
+  const svg = {
+    ...element({}),
+    getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 100 }),
+    querySelectorAll: () => handles.slice(),
+    appendChild(handle){ handle.remove = () => handles.splice(handles.indexOf(handle), 1); handles.push(handle); },
+    setPointerCapture() {}, hasPointerCapture(){ return true; }, releasePointerCapture() {}
+  };
+  const reset = element({});
+  const editor = {
+    getAttribute(name){
+      return {
+        "data-channel": "rgb", "data-k-shadows": "rgbShadows", "data-k-midtones": "rgbMidtones",
+        "data-k-highlights": "rgbHighlights", "data-k-shadows-x": "curveShadowsX",
+        "data-k-midtones-x": "curveMidtonesX", "data-k-highlights-x": "curveHighlightsX"
+      }[name];
+    },
+    querySelector(selector){
+      return { svg, ".curvesPath": pathElement, ".curvesGuideDiagonal": guides[0],
+        ".curvesGuideGrid": guides[1], "[data-curves-reset]": reset }[selector];
+    }
+  };
+  const inputs = Object.fromEntries(["rgbShadows", "rgbMidtones", "rgbHighlights"].map(key => [key, element({})]));
+  const inspectorBody = {
+    querySelectorAll(selector){
+      if(selector === ".curvesEditor") return [editor];
+      const match = /^\[data-k="([^"]+)"\]$/.exec(selector);
+      return inputs[match?.[1]] ? [inputs[match[1]]] : [];
+    }
+  };
+  const node = { type: "Curves", params: { rgbMidtones: 20, curveMidtonesX: 45, curvePoints: { r: [[0, 0], [1, 1]] } } };
+  const history = [], listeners = {};
+  const context = vm.createContext({
+    node, inspectorBody,
+    document: { createElementNS: () => element({}) },
+    window: {
+      oniwireColorEngine: require("../scripts/color-engine"),
+      addEventListener: (type, fn) => { listeners[type] = fn; },
+      removeEventListener: type => { delete listeners[type]; }
+    },
+    clamp: (value, min, max) => Math.min(max, Math.max(min, value)),
+    pushHistory: () => history.push(JSON.parse(JSON.stringify(node.params))),
+    scheduleColorPreviewInteraction() {}, requestColorPreviewRender() {},
+    finishColorPreviewInteraction() {}, evaluateAndRender() {}, toast: message => { throw new Error(message); }
+  });
+  vm.runInContext(`let colorPreviewPointerActive = false;\n${html.slice(helpersStart, helpersEnd)}\n${html.slice(start, end)}`, context);
+  const event = (x, y, handle = null, button = 0) => ({
+    button, pointerId: 1, clientX: x, clientY: y, preventDefault() {},
+    target: { closest: () => handle }
+  });
+  assert.equal(handles.length, 5);
+  svg.handlers.pointerdown(event(60, 20));
+  listeners.pointermove(event(65, 10));
+  listeners.pointerup({ type: "pointerup", pointerId: 1 });
+  assert.equal(handles.length, 6);
+  assert.equal(history.length, 1);
+  assert.equal(history[0].curvePoints.rgb, undefined);
+  assert.ok(Math.abs(node.params.curvePoints.rgb[3].x - 0.65) < 1e-10);
+  assert.equal(node.params.curvePoints.rgb[3].y, 0.9);
+  assert.deepEqual(node.params.curvePoints.r, [[0, 0], [1, 1]]);
+  const engine = require("../scripts/color-engine");
+  const legacyImage = { width: 1, height: 1, data: new Uint8ClampedArray([166, 166, 166, 255]) };
+  const editedImage = { width: 1, height: 1, data: new Uint8ClampedArray(legacyImage.data) };
+  engine.applyImageData(legacyImage, { type: "Curves", params: history[0] });
+  engine.applyImageData(editedImage, { type: "Curves", params: node.params });
+  assert.ok(editedImage.data[0] > legacyImage.data[0]);
+  svg.handlers.contextmenu(event(65, 10, handles[3], 2));
+  assert.equal(handles.length, 5);
+  assert.equal(history.length, 2);
+  svg.handlers.contextmenu(event(25, 75, handles[1], 2));
+  assert.equal(handles.length, 4);
+  node.params.rgbShadows = 30;
+  inputs.rgbShadows.handlers.input();
+  assert.equal(handles.length, 5);
+  assert.equal(node.params.curvePoints.rgb.find(point => point.target === "shadows").y, 0.55);
+  svg.handlers.pointerdown(event(45, 30, handles[2]));
+  listeners.pointermove(event(40, 15));
+  listeners.pointercancel({ type: "pointercancel", pointerId: 1 });
+  assert.equal(node.params.rgbMidtones, 35);
+  assert.equal(listeners.pointermove, undefined);
+  const beforeEndpoints = history.length;
+  svg.handlers.pointerdown(event(0, 100, handles[0]));
+  listeners.pointermove(event(30, 80));
+  listeners.pointerup({ type: "pointerup", pointerId: 1 });
+  svg.handlers.pointerdown(event(100, 0, handles[handles.length - 1]));
+  listeners.pointermove(event(70, 30));
+  listeners.pointerup({ type: "pointerup", pointerId: 1 });
+  const points = node.params.curvePoints.rgb;
+  assert.equal(points[0].x, 0);
+  assert.ok(Math.abs(points[0].y - 0.2) < 1e-10);
+  assert.equal(points[points.length - 1].x, 1);
+  assert.equal(points[points.length - 1].y, 0.7);
+  assert.equal(history.length, beforeEndpoints + 2);
+  assert.ok(Math.abs(history[beforeEndpoints + 1].curvePoints.rgb[0].y - 0.2) < 1e-10);
+  assert.equal(history[beforeEndpoints + 1].curvePoints.rgb.at(-1).y, 1);
+  const extremes = { width: 2, height: 1, data: new Uint8ClampedArray([0, 0, 0, 255, 255, 255, 255, 255]) };
+  engine.applyImageData(extremes, { type: "Curves", params: node.params });
+  assert.deepEqual(Array.from(extremes.data), [51, 51, 51, 255, 178, 178, 178, 255]);
+  svg.handlers.contextmenu(event(0, 80, handles[0], 2));
+  assert.equal(handles.length, 5);
+  assert.equal(history.length, beforeEndpoints + 2);
+  reset.handlers.click();
+  assert.equal(node.params.curvePoints.rgb, undefined);
+  assert.deepEqual(node.params.curvePoints.r, [[0, 0], [1, 1]]);
+  assert.equal(handles.length, 5);
+});
+
 test("color preview displays completed frames during a continuous drag and finishes at full quality", async () => {
   const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
   const start = html.indexOf("  function getColorPreviewScale(){");
@@ -147,6 +269,8 @@ test("color preview displays completed frames during a continuous drag and finis
   });
   vm.runInContext(`
     let colorPreviewInteractionActive = false, colorPreviewInteractionTimer = null;
+    let packageFullQuality = false;
+    let imageGeometryPreviewActive = false;
     let colorPreviewInteractionType = null, colorPreviewPointerActive = false;
     let colorPreviewRenderRaf = null, colorPreviewRenderRunning = false, colorPreviewRenderPending = false;
     let evaluationRevision = 0, value = 0;
@@ -163,8 +287,14 @@ test("color preview displays completed frames during a continuous drag and finis
     globalThis.begin = () => { colorPreviewPointerActive = true; };
     globalThis.drag = (next, type) => { value = next; scheduleColorPreviewInteraction(type); requestColorPreviewRender(); };
     globalThis.release = finishColorPreviewInteraction;
+    globalThis.geometry = active => { imageGeometryPreviewActive = active; return getColorPreviewScale(); };
+    globalThis.packageQuality = active => { packageFullQuality = active; return getColorPreviewScale(); };
   `, context);
 
+  assert.equal(context.geometry(true), 0.25);
+  assert.equal(context.packageQuality(true), 1);
+  assert.equal(context.packageQuality(false), 0.25);
+  assert.equal(context.geometry(false), 1);
   context.begin();
   context.drag(1, "Grade");
   const firstRender = frames.shift()();
@@ -248,24 +378,34 @@ test("low-resolution color rendering preserves scene dimensions for live sources
     cloneColorDriver: (source, width, height) => {
       drivers.push({ source, width, height });
       const host = createElement();
-      return { host, element: { __oniwireColorDriverHost: host } };
+      return { host, element: { live: true, __oniwireColorDriverHost: host } };
     },
-    renderColorPipeline: async (_source, _effects, _masks, width, height, layoutWidth, layoutHeight) => {
-      captures.push({ width, height, layoutWidth, layoutHeight });
+    renderColorPipeline: async (_source, effects, _masks, width, height, layoutWidth, layoutHeight, inputCanvas) => {
+      captures.push({ width, height, layoutWidth, layoutHeight, effects: effects.length, inputCanvas: Boolean(inputCanvas) });
       return {};
     },
     startLiveColorUpdate() {}
   });
   vm.runInContext(html.slice(start, end), context);
   const low = await context.renderColorNodeLayer({ live: true }, { type: "Grade" }, { live: true });
-  assert.deepEqual(captures[0], { width: 320, height: 180, layoutWidth: 1280, layoutHeight: 720 });
+  assert.deepEqual(captures[0], { width: 320, height: 180, layoutWidth: 1280, layoutHeight: 720, effects: 1, inputCanvas: false });
   assert.ok(drivers.every(driver => driver.width === 1280 && driver.height === 720));
   assert.equal(drivers.length, 2);
   assert.equal(low.el.children.at(-1).dataset.oniwireColorPreviewScale, "0.25");
+  await context.renderColorNodeLayer(low.el, { type: "Hue" });
+  assert.equal(captures[1].effects, 2);
+  assert.equal(captures[1].inputCanvas, false);
   context.scale = 1;
   const full = await context.renderColorNodeLayer({}, { type: "Grade" });
-  assert.deepEqual(captures[1], { width: 1280, height: 720, layoutWidth: 1280, layoutHeight: 720 });
+  assert.deepEqual(captures[2], { width: 1280, height: 720, layoutWidth: 1280, layoutHeight: 720, effects: 1, inputCanvas: false });
   assert.equal(full.el.children.at(-1).dataset.oniwireColorPreviewScale, "1");
+  await context.renderColorNodeLayer(full.el, { type: "Hue" });
+  assert.equal(captures[3].effects, 1);
+  assert.equal(captures[3].inputCanvas, true);
+  context.scale = 0.25;
+  await context.renderColorNodeLayer(full.el, { type: "Hue" });
+  assert.equal(captures[4].effects, 2);
+  assert.equal(captures[4].inputCanvas, false);
 });
 
 test("Grade reset restores only the selected channel and keeps the chosen model", () => {
@@ -340,6 +480,7 @@ function colorCloneHarness(){
   vm.runInContext(html.slice(start, end), context);
   vm.runInContext(fs.readFileSync(path.join(__dirname, "../scripts/nodes/composite.js"), "utf8"), context);
   vm.runInContext(fs.readFileSync(path.join(__dirname, "../scripts/nodes/transform.js"), "utf8"), context);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, "../scripts/nodes/stylize.js"), "utf8"), context);
   const composite = context.window.createOniwireCompositeNodeDef({
     cloneLayerForComposite: source => context.cloneLayerForColorCapture(source, true),
     normalizeRampStops: stops => stops,
@@ -355,7 +496,21 @@ function colorCloneHarness(){
     state: { selected: null },
     cloneLayerForTransform: source => context.cloneLayerForColorCapture(source, true)
   });
-  return { Element, Canvas, composite, transform, liveCalls, context };
+  const maskCalls = [];
+  const stylize = context.window.createOniwireStylizeNodeDef({
+    propagateMotionFlag() {}, clamp: (value, min, max) => Math.min(max, Math.max(min, value)),
+    getCanvasSize: () => ({ width: 2, height: 1 }),
+    cloneLayerForStylize: source => context.cloneLayerForColorCapture(source, true),
+    normalizeRampStops: stops => stops,
+    hasMotionFlag: () => false,
+    resolveGradientMetaFromEl: () => null,
+    resolveMaskMetaFromEl: () => null,
+    buildRampMaskUrl: () => null,
+    buildGradientMaskUrl: () => null,
+    buildShapeMaskUrl: () => null,
+    startLiveMaskUpdate: (...args) => maskCalls.push(args)
+  });
+  return { Element, Canvas, composite, transform, stylize, liveCalls, maskCalls, context };
 }
 
 test("Composite preserves color canvas pixels and layer order", () => {
@@ -369,6 +524,43 @@ test("Composite preserves color canvas pixels and layer order", () => {
   });
   assert.equal(result.el.children[1].children[0].pixel, 123);
   assert.notEqual(result.el.children[1].children[0], canvas);
+});
+
+test("Composite mask keeps the bottom layer visible and masks only upper layers", () => {
+  const { Element, context } = colorCloneHarness();
+  const composite = context.window.createOniwireCompositeNodeDef({
+    cloneLayerForComposite: source => context.cloneLayerForColorCapture(source, true),
+    normalizeRampStops: stops => stops,
+    hasMotionFlag: () => false,
+    resolveGradientMetaFromEl: () => null,
+    resolveMaskMetaFromEl: () => null,
+    buildRampMaskUrl: () => "url(ramp-mask)",
+    buildGradientMaskUrl: () => null,
+    buildShapeMaskUrl: () => null
+  });
+  const maskInput = { stops: [{ pos: 0, color: "#000000" }, { pos: 100, color: "#ffffff" }] };
+  const result = composite.run({ id: "9", params: { inputPorts: ["a", "b"], blend: "screen" } }, {
+    a: { el: new Element() }, b: { el: new Element() }, mask: maskInput
+  });
+  const [bottom, holder] = result.el.children;
+  assert.equal(result.el.style.maskImage, undefined);
+  assert.equal(bottom.style.maskImage, undefined);
+  assert.equal(holder.style.maskImage, "url(ramp-mask)");
+  assert.equal(holder.style.mixBlendMode, "screen");
+  assert.equal(holder.children[0].style.mixBlendMode, "normal");
+
+  // A single connected layer keeps the previous whole-output masking.
+  const single = composite.run({ id: "9", params: { inputPorts: ["a"] } }, {
+    a: { el: new Element() }, mask: maskInput
+  });
+  assert.equal(single.el.style.maskImage, "url(ramp-mask)");
+
+  // Without a mask the layers are not wrapped in holders.
+  const unmasked = composite.run({ id: "9", params: { inputPorts: ["a", "b"], blend: "screen" } }, {
+    a: { el: new Element() }, b: { el: new Element() }
+  });
+  assert.equal(unmasked.el.children[1].style.mixBlendMode, "screen");
+  assert.equal(unmasked.el.children[1].children.length, 0);
 });
 
 test("Transform preserves graded canvas pixels and reconnects live color updates", () => {
@@ -415,4 +607,41 @@ test("Composite rebinds live color output to the cloned source and mask", () => 
   const snapshot = context.cloneLayerForColorCapture(graded, false);
   assert.equal(snapshot.children[2].pixel, 77);
   assert.equal(liveCalls.length, 1);
+});
+
+test("Stylize uses the preceding color canvas in all glitch layers and preserves live updates", () => {
+  const { Element, Canvas, stylize, liveCalls } = colorCloneHarness();
+  const source = new Element();
+  const driver = source.appendChild(new Element());
+  const canvas = source.appendChild(new Canvas());
+  canvas.pixel = 91;
+  canvas.__oniwireLiveColor = {
+    sourceEl: driver, masks: [], effects: [{ type: "Curves" }],
+    width: 2, height: 1, layoutWidth: 2, layoutHeight: 1
+  };
+  const node = { id: "s", params: { ...stylize.defaults, preset: "glitch", vignette: 0 } };
+  const result = stylize.run(node, { in: { el: source } });
+  const [base, effects] = result.el.children;
+  assert.equal(base, source);
+  assert.equal(effects.children.length, 3);
+  for(const layer of effects.children){
+    assert.equal(layer.children[1].pixel, 91);
+    assert.notEqual(layer.children[1], canvas);
+  }
+  assert.equal(liveCalls.length, 3);
+  assert.ok(liveCalls.every((call, index) => call[1] === effects.children[index].children[0]));
+});
+
+test("Stylize preserves color canvas pixels in a live mask driver", () => {
+  const { Element, Canvas, stylize, maskCalls } = colorCloneHarness();
+  const source = new Element();
+  const mask = new Element();
+  mask.dataset.frozenLive = "true";
+  mask.appendChild(new Canvas()).pixel = 123;
+  const node = { id: "s", params: { ...stylize.defaults, preset: "lookup", vignette: 0 } };
+  const result = stylize.run(node, { in: { el: source }, mask: { el: mask } });
+  const maskDriver = result.el.children[0].children[0];
+  assert.equal(maskDriver.children[0].pixel, 123);
+  assert.equal(maskCalls.length, 1);
+  assert.equal(maskCalls[0][1], maskDriver);
 });

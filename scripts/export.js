@@ -2639,6 +2639,10 @@ window.createOniwireExportApi = function createOniwireExportApi(deps){
 					hue: 'hue', saturation: 'saturation', color: 'color', luminosity: 'luminosity', add: 'lighter'
 				};
 				var foundBottom = false;
+				var drawnLayers = layerInputs.filter(function(v){ return v && v.canvas; });
+				// Match preview behavior: with two or more layers, the mask limits
+				// only the layers above the bottom-most layer.
+				var maskUpperOnly = Boolean(m && m.canvas) && drawnLayers.length >= 2;
 				for(var li = layerInputs.length - 1; li >= 0; li--){
 					var layerInput = layerInputs[li];
 					if(!layerInput || !layerInput.canvas) continue;
@@ -2646,16 +2650,25 @@ window.createOniwireExportApi = function createOniwireExportApi(deps){
 						c8.ctx.drawImage(layerInput.canvas, 0, 0);
 						foundBottom = true;
 					}else{
+						var layerCanvas = layerInput.canvas;
+						if(maskUpperOnly){
+							var cm = this.createLayer();
+							cm.ctx.drawImage(layerCanvas, 0, 0);
+							cm.ctx.globalCompositeOperation = 'destination-in';
+							cm.ctx.drawImage(m.canvas, 0, 0);
+							cm.ctx.globalCompositeOperation = 'source-over';
+							layerCanvas = cm.canvas;
+						}
 						var prevA = c8.ctx.globalAlpha;
 						var prevC = c8.ctx.globalCompositeOperation;
 						c8.ctx.globalAlpha = opacity;
 						c8.ctx.globalCompositeOperation = blendMap[blend] || blend || 'source-over';
-						c8.ctx.drawImage(layerInput.canvas, 0, 0);
+						c8.ctx.drawImage(layerCanvas, 0, 0);
 						c8.ctx.globalAlpha = prevA;
 						c8.ctx.globalCompositeOperation = prevC;
 					}
 				}
-				if(m && m.canvas){
+				if(m && m.canvas && !maskUpperOnly){
 					c8.ctx.globalCompositeOperation = 'destination-in';
 					c8.ctx.drawImage(m.canvas, 0, 0);
 					c8.ctx.globalCompositeOperation = 'source-over';

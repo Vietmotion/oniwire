@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="A node-based tool for image editing and vector design. Motion features are in development.">
   <meta name="twitter:image" content="https://oniwire.app/og-image.png?v=20261128-logo">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20260704">
-  <link rel="stylesheet" href="styles.css?v=20261201-1952">
+  <link rel="stylesheet" href="styles.css?v=20261202-package-layout">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Poppins:wght@100;200;300;400;500;600;700;800;900&family=Montserrat:wght@100;200;300;400;500;600;700;800;900&family=Roboto:wght@100;300;400;500;700;900&family=Open+Sans:wght@300;400;500;600;700;800&family=Lato:wght@100;300;400;700;900&family=Nunito:wght@200;300;400;500;600;700;800;900&family=Raleway:wght@100;200;300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&family=Merriweather:wght@300;400;700;900&family=Source+Sans+3:wght@200;300;400;500;600;700;800;900&family=Ubuntu:wght@300;400;500;700&family=Work+Sans:wght@100;200;300;400;500;600;700;800;900&family=DM+Sans:wght@100;200;300;400;500;600;700;800;900&family=Manrope:wght@200;300;400;500;600;700;800&family=Mulish:wght@200;300;400;500;600;700;800;900&family=Oswald:wght@200;300;400;500;600;700&family=Bebas+Neue&family=Fira+Sans:wght@100;200;300;400;500;600;700;800;900&family=PT+Sans:wght@400;700&family=Noto+Sans:wght@100;200;300;400;500;600;700;800;900&family=Quicksand:wght@300;400;500;600;700&family=Rubik:wght@300;400;500;600;700;800;900&family=Karla:wght@200;300;400;500;600;700;800&family=Inconsolata:wght@200;300;400;500;600;700;800;900&display=swap">
@@ -97,7 +97,7 @@
   <script src="vendor/html2canvas.min.js"></script>
   <script src="scripts/shape-geometry.js?v=20261130-star-geometry1"></script>
   <script src="scripts/export.js?v=20261201-color-pipeline"></script>
-  <script src="scripts/color-engine.js?v=20261201-hue-range"></script>
+  <script src="scripts/color-engine.js?v=20261202-hue-processor"></script>
   <script src="scripts/node-menu.js?v=20261201-color-nodes"></script>
   <script src="scripts/node-search.js?v=20261128-package2"></script>
   <script src="scripts/nodes/color.js"></script>
@@ -122,22 +122,22 @@
   <script src="scripts/nodes/grade.js?v=20261201-grade-lift-fine"></script>
   <script src="scripts/nodes/hue.js?v=20261201-hue-range"></script>
   <script src="scripts/nodes/curves.js?v=20261201-color-engine"></script>
-  <script src="scripts/nodes/stylize.js?v=20261201-1952"></script>
+  <script src="scripts/nodes/stylize.js?v=20261202-color-canvas"></script>
   <script src="scripts/nodes/clone.js"></script>
   <script src="scripts/nodes/composite.js?v=20261201-color-canvas"></script>
   <script src="scripts/nodes/output.js"></script>
   <script src="scripts/nodes/reroute.js"></script>
   <script src="scripts/nodes-clone-composite.js?v=20261201-color-canvas"></script>
-  <script src="scripts/nodes.js?v=20261201-color-engine"></script>
+  <script src="scripts/nodes.js?v=20261202-stylize-canvas"></script>
   <script src="scripts/utils.js?v=20261129-project-title"></script>
   <script src="scripts/package-graph.js?v=20261128"></script>
-  <script src="scripts/package-evaluate.js"></script>
+  <script src="scripts/package-evaluate.js?v=20261202-static-stage"></script>
   <script src="scripts/package-cache.js"></script>
   <script src="scripts/package-layer-cache.js?v=20261201-1952"></script>
-  <script src="scripts/color-preview-cache.js?v=20261201-hue-cache2"></script>
+  <script src="scripts/color-preview-cache.js?v=20261202-chain-cache"></script>
   <script src="scripts/package-inside.js?v=20261128"></script>
-  <script src="scripts/package-inside-editor.js?v=20261128-package2"></script>
-  <script src="scripts/package-ui.js?v=20261128-package3"></script>
+  <script src="scripts/package-inside-editor.js?v=20261202-layout"></script>
+  <script src="scripts/package-ui.js?v=20261202-folder-stage"></script>
   <script src="scripts/cloud-config.js"></script>
   <script src="scripts/cloud-service.js?v=20261129-cloud-browser"></script>
   <script src="scripts/cloud-ui.js?v=20261130-cloud-signin-width"></script>
@@ -320,7 +320,7 @@
               </div>
               <div id="renderRoot" style="position:absolute; inset:0;"></div>
             </div>
-            <div id="imageGradePreviewStatus" class="pill imageGradePreviewStatus" role="status" hidden>Color effect paused while editing</div>
+            <div id="imageGradePreviewStatus" class="pill imageGradePreviewStatus" role="status" hidden>Color effects paused while editing</div>
             <!-- Guide lines clip naturally at canvas bounds -->
             <div id="rulerGuideLayer" class="isHidden" aria-hidden="true"></div>
           </div>
@@ -5085,7 +5085,7 @@ utilsApi.initProjectUtils();
       const isolatedWrap = document.createElement("div");
       isolatedWrap.style.cssText = `position:fixed;left:-200vw;top:-200vh;width:${w}px;height:${h}px;overflow:hidden;pointer-events:none;z-index:-1;background:transparent;`;
 
-      const elClone = el.cloneNode(true);
+      const elClone = cloneLayerForColorCapture(el);
       elClone.style.position = "absolute";
       elClone.style.left     = "0";
       elClone.style.top      = "0";
@@ -5614,7 +5614,7 @@ utilsApi.initProjectUtils();
       isolatedWrap.style.zIndex = "-1";
       isolatedWrap.style.background = "transparent";
 
-      const isolatedClone = maskedEl.cloneNode(true);
+      const isolatedClone = cloneLayerForColorCapture(maskedEl);
       isolatedClone.style.position = "absolute";
       isolatedClone.style.inset = "0";
       isolatedClone.style.width = `${elemW}px`;
@@ -6046,6 +6046,8 @@ utilsApi.initProjectUtils();
   const COLOR_PREVIEW_NODE_TYPES = new Set(["ColorCorrect", "Grade", "Hue", "Curves"]);
   const FAST_COLOR_PREVIEW_NODE_TYPES = new Set(["Grade", "Hue", "Curves"]);
   const staticColorPreviewCache = window.createOniwireColorPreviewCache(window.oniwirePackageLayerCache.staticImage);
+  let packageFullQuality = false;
+  let imageGeometryPreviewActive = false;
   let colorPreviewInteractionActive = false;
   let colorPreviewInteractionType = null;
   let colorPreviewPointerActive = false;
@@ -6060,6 +6062,8 @@ utilsApi.initProjectUtils();
   }
 
   function getColorPreviewScale(){
+    if(packageFullQuality) return 1;
+    if(imageGeometryPreviewActive) return FAST_COLOR_PREVIEW_SCALE;
     if(!colorPreviewInteractionActive) return 1;
     return FAST_COLOR_PREVIEW_NODE_TYPES.has(colorPreviewInteractionType)
       ? FAST_COLOR_PREVIEW_SCALE : INTERACTIVE_COLOR_PREVIEW_SCALE;
@@ -6158,12 +6162,12 @@ utilsApi.initProjectUtils();
     return layer;
   }
 
-  async function renderColorPipeline(sourceEl, effects, masks, width, height, layoutWidth = width, layoutHeight = height){
+  async function renderColorPipeline(sourceEl, effects, masks, width, height, layoutWidth = width, layoutHeight = height, inputCanvas = null){
     const colorEngine = window.oniwireColorEngine;
     if(!colorEngine || typeof colorEngine.applyToCanvas !== "function"){
       throw new Error("Shared color engine is unavailable.");
     }
-    let canvas = await captureColorLayerCanvas(sourceEl, width, height, layoutWidth, layoutHeight);
+    let canvas = inputCanvas || await captureColorLayerCanvas(sourceEl, width, height, layoutWidth, layoutHeight);
     for(let i = 0; i < effects.length; i++){
       const maskEl = masks[i] || null;
       const maskCanvas = maskEl ? await captureColorLayerCanvas(maskEl, width, height, layoutWidth, layoutHeight) : null;
@@ -6264,7 +6268,12 @@ utilsApi.initProjectUtils();
     const driverHosts = new Set([driverHost, ...maskDrivers.map(mask => mask?.__oniwireColorDriverHost || null)].filter(Boolean));
     for(const host of driverHosts) wrap.appendChild(host);
 
-    const output = await renderColorPipeline(base, effects, maskDrivers, width, height, layoutWidth, layoutHeight);
+    const previousCanvas = sourceEl.__oniwireColorCanvas;
+    const reusePrevious = !isLive && previousCanvas &&
+      previousCanvas.width === width && previousCanvas.height === height;
+    const output = reusePrevious
+      ? await renderColorPipeline(base, [effect], [maskDrivers[maskDrivers.length - 1]], width, height, layoutWidth, layoutHeight, previousCanvas)
+      : await renderColorPipeline(base, effects, maskDrivers, width, height, layoutWidth, layoutHeight);
     const canvas = document.createElement("canvas");
     canvas.width = width;
     canvas.height = height;
@@ -6283,6 +6292,7 @@ utilsApi.initProjectUtils();
     wrap.__oniwireColorEffects = effects;
     wrap.__oniwireColorMasks = maskDrivers;
     wrap.__oniwireColorDriverHost = driverHost;
+    wrap.__oniwireColorCanvas = canvas;
 
     if(isLive){
       canvas.__oniwireLiveColor = { sourceEl: base, effects, masks: maskDrivers, width, height, layoutWidth, layoutHeight };
@@ -6307,6 +6317,7 @@ utilsApi.initProjectUtils();
     startLiveMaskUpdate,
     renderColorNodeLayer,
     cloneLayerForMotion: sourceEl => cloneLayerForColorCapture(sourceEl, true),
+    cloneLayerForStylize: sourceEl => cloneLayerForColorCapture(sourceEl, true),
     getWires: () => state.wires,
     getCanvasSize: () => packageEvaluationCanvas || ({ width: previewBase?.w || 1280, height: previewBase?.h || 720 }),
     getOutputDuration: () => {
@@ -6565,7 +6576,7 @@ const NODE_TIPS = {
   ],
   Curves: [
     "<strong>Curves</strong> - Smoothly remaps tonal response using master or per-channel curves.",
-    "Drag the shadow, midtone, and highlight points. RGB adjusts all channels; R, G, and B are independent. Reset affects only the selected curve.",
+    "Click the graph to add a point, drag points to adjust, and right-click an interior point to remove it. Drag the endpoints vertically to adjust black and white output levels. RGB adjusts all channels; R, G, and B are independent. Reset affects only the selected curve.",
     "Preview resolution is reduced while dragging and restored when you release.",
     "Older Curves settings with moved points or combined RGB and color adjustments may look different because the curves are now independent and composed rather than added.",
     "<em>in</em> -> the layer to remap with curve adjustments."
@@ -7034,13 +7045,24 @@ nodeSearchApi.bind();
   let imageGeometryFinalGeneration = -1;
 
   function hasActiveImageColorEffect(node){
-    return node?.type === "Image" && !node.bypassed && !isNodeBypassedByGroup(node.id) &&
-      state.wires.some(wire => {
+    if(node?.type !== "Image" || node.bypassed || isNodeBypassedByGroup(node.id)) return false;
+    const pending = [String(node.id)];
+    const visited = new Set(pending);
+    while(pending.length){
+      const sourceId = pending.pop();
+      for(const wire of state.wires){
         const target = state.nodes.get(String(wire.to.nodeId));
-        return String(wire.from.nodeId) === String(node.id) && wire.from.port === "layer" &&
-          wire.to.port === "in" && ["Grade", "Hue"].includes(target?.type) &&
-          !target.bypassed && !isNodeBypassedByGroup(target.id);
-      });
+        if(String(wire.from.nodeId) !== sourceId || wire.from.port !== "layer" ||
+           wire.to.port !== "in" || !COLOR_PREVIEW_NODE_TYPES.has(target?.type)) continue;
+        if(!target.bypassed && !isNodeBypassedByGroup(target.id)) return true;
+        const targetId = String(target.id);
+        if(!visited.has(targetId)){
+          visited.add(targetId);
+          pending.push(targetId);
+        }
+      }
+    }
+    return false;
   }
 
   function queueImageGeometryPreview(){
@@ -7064,6 +7086,7 @@ nodeSearchApi.bind();
   }
 
   function requestImageGeometryPreview(nodeId, finishAfterIdle = false){
+    imageGeometryPreviewActive = true;
     imageGeometryPreviewDirty = true;
     imageGradePreviewStatus.hidden = false;
     imageGeometryPreviewGeneration++;
@@ -7076,6 +7099,7 @@ nodeSearchApi.bind();
   }
 
   function finishImageGeometryPreview(force = false){
+    imageGeometryPreviewActive = false;
     if(imageGeometryPreviewTimer !== null) clearTimeout(imageGeometryPreviewTimer);
     imageGeometryPreviewTimer = null;
     imageGeometryPreviewPending = null;
@@ -7105,6 +7129,7 @@ nodeSearchApi.bind();
 
 async function evaluate(previewImageId = null){
   const cache = new Map(); // nodeId -> outputMap
+  const previewColorSources = new Set(previewImageId === null ? [] : [String(previewImageId)]);
 
   const { order, hasCycle } = topoSortNodeIds();
   if(hasCycle){
@@ -7144,36 +7169,64 @@ async function evaluate(previewImageId = null){
       continue;
     }
 
+    const previewWire = previewImageId !== null && COLOR_PREVIEW_NODE_TYPES.has(node.type)
+      ? findWireToInput(nodeId, "in") : null;
+    const pauseColor = previewWire?.from.port === "layer" &&
+      previewColorSources.has(String(previewWire.from.nodeId));
+    if(pauseColor) previewColorSources.add(String(nodeId));
+
     let outVal = null;
     if(node.bypassed || isNodeBypassedByGroup(nodeId)){
       // Pass the first connected input straight through, or null
       outVal = inputValues[Object.keys(inputValues)[0]] ?? null;
     } else {
       try { 
-        const sourceWire = ["Grade", "Hue"].includes(node.type) ? findWireToInput(nodeId, "in") : null;
-        const image = sourceWire?.from.port === "layer" ? state.nodes.get(String(sourceWire.from.nodeId)) : null;
+        const colorTypes = ["ColorCorrect", "Grade", "Hue", "Curves"];
+        const sourceWire = colorTypes.includes(node.type) ? findWireToInput(nodeId, "in") : null;
+        const directSource = sourceWire?.from.port === "layer" ? state.nodes.get(String(sourceWire.from.nodeId)) : null;
+        const dependencies = [];
+        let image = directSource;
+        const visited = new Set([String(nodeId)]);
+        while(image && colorTypes.includes(image.type) && !image.bypassed &&
+              !isNodeBypassedByGroup(image.id) && !findWireToInput(image.id, "mask") &&
+              !visited.has(String(image.id))){
+          visited.add(String(image.id));
+          dependencies.push(image);
+          const wire = findWireToInput(image.id, "in");
+          image = wire?.from.port === "layer" ? state.nodes.get(String(wire.from.nodeId)) : null;
+        }
         const safeConsumers = image?.type === "Image" && state.wires
           .filter(wire => String(wire.from.nodeId) === String(nodeId))
           .every(wire => {
             const type = state.nodes.get(String(wire.to.nodeId))?.type;
             return (type === "Composite" && wire.to.port !== "mask") ||
-              (["Output", "Transform"].includes(type) && wire.to.port === "in");
+              (["Output", "Transform", ...colorTypes].includes(type) && wire.to.port === "in");
           });
-        if(image?.type === "Image" && String(image.id) === previewImageId && inputValues.in?.el){
+        if(pauseColor && inputValues.in?.el){
           outVal = { ...inputValues.in, el: inputValues.in.el.cloneNode(true) };
         }else if(image?.type === "Image" && !image.bypassed && !isNodeBypassedByGroup(image.id) &&
-           !findWireToInput(nodeId, "mask") && inputValues.in?.el && safeConsumers){
+           String(image.id) !== previewImageId && !findWireToInput(nodeId, "mask") && inputValues.in?.el && safeConsumers){
           const size = packageEvaluationCanvas || { width: previewBase?.w || 1280, height: previewBase?.h || 720 };
           const width = Math.max(1, Math.round(Number(size.width) || 1280));
           const height = Math.max(1, Math.round(Number(size.height) || 720));
           const scale = getColorPreviewScale();
-          const sourceImage = inputValues.in.el.querySelector("img");
+          const imageLayer = cache.get(String(image.id))?.layer?.el;
+          const sourceImage = imageLayer?.querySelector("img");
           const result = await staticColorPreviewCache.run(node, image, width, height, scale,
             snapshotNode => def.run(snapshotNode, inputValues),
-            () => Boolean(sourceImage?.complete && sourceImage.naturalWidth > 0));
-          outVal = result.cached && result.value?.el
-            ? { ...result.value, el: cloneLayerForColorCapture(result.value.el, true) }
-            : result.value;
+            () => Boolean(sourceImage?.complete && sourceImage.naturalWidth > 0), dependencies);
+          if(result.cached && result.value?.el){
+            const original = result.value.el;
+            const clone = cloneLayerForColorCapture(original, true);
+            clone.__oniwireColorBase = original.__oniwireColorBase;
+            clone.__oniwireColorEffects = original.__oniwireColorEffects;
+            clone.__oniwireColorMasks = original.__oniwireColorMasks;
+            clone.__oniwireColorDriverHost = original.__oniwireColorDriverHost;
+            clone.__oniwireColorCanvas = clone.querySelector?.("canvas[data-oniwire-color-output='true']");
+            outVal = { ...result.value, el: clone };
+          }else{
+            outVal = result.value;
+          }
         }else{
           outVal = def.run(node, inputValues);
         }
@@ -9548,6 +9601,19 @@ async function evaluate(previewImageId = null){
     return path;
   }
 
+  function getEditableCurvePoints(params, channel){
+    const engine = window.oniwireColorEngine;
+    const source = engine.getCurvePoints(params, channel);
+    const custom = Array.isArray(params.curvePoints?.[channel]);
+    const points = engine.normalizeCurvePoints(source);
+    return points.map((point, index) => {
+      const original = custom && source.find(item =>
+        !Array.isArray(item) && Number(item?.x) === point.x);
+      const target = custom ? original?.target : [null, "shadows", "midtones", "highlights", null][index];
+      return target ? { ...point, target } : point;
+    });
+  }
+
   function renderInspectorField(node, f){
     if(f.showIf){
       const ok = typeof f.showIf === "function"
@@ -9873,42 +9939,26 @@ async function evaluate(previewImageId = null){
             ? { kS: "bShadows", kM: "bMidtones", kH: "bHighlights", stroke: "#79a8ff", channel: "Blue" }
             : { kS: "rgbShadows", kM: "rgbMidtones", kH: "rgbHighlights", stroke: "#d7dfff", channel: "RGB" }));
 
-      const vS = clamp(Number(node.params[modeMeta.kS] || 0), -100, 100);
-      const vM = clamp(Number(node.params[modeMeta.kM] || 0), -100, 100);
-      const vH = clamp(Number(node.params[modeMeta.kH] || 0), -100, 100);
       const xPrefix = mode === "RGB" ? "curve" : `${mode.toLowerCase()}Curve`;
       const xKeys = {
         shadows: `${xPrefix}ShadowsX`,
         midtones: `${xPrefix}MidtonesX`,
         highlights: `${xPrefix}HighlightsX`
       };
-      const xS = clamp(Number.isFinite(Number(node.params[xKeys.shadows])) ? Number(node.params[xKeys.shadows]) : 25, 0, 100);
-      const xM = clamp(Number.isFinite(Number(node.params[xKeys.midtones])) ? Number(node.params[xKeys.midtones]) : 50, 0, 100);
-      const xH = clamp(Number.isFinite(Number(node.params[xKeys.highlights])) ? Number(node.params[xKeys.highlights]) : 75, 0, 100);
-
-      const yS = Math.round((1 - clamp(0.25 + (vS / 100), 0, 1)) * 100);
-      const yM = Math.round((1 - clamp(0.5 + (vM / 100), 0, 1)) * 100);
-      const yH = Math.round((1 - clamp(0.75 + (vH / 100), 0, 1)) * 100);
-      const curvePath = buildSmoothCurvePath([
-        { x: 0, y: 100 },
-        { x: xS, y: yS },
-        { x: xM, y: yM },
-        { x: xH, y: yH },
-        { x: 100, y: 0 }
-      ]);
+      const channel = mode.toLowerCase();
+      const points = getEditableCurvePoints(node.params, channel);
+      const curvePath = buildSmoothCurvePath(points.map(point => ({ x: point.x * 100, y: (1 - point.y) * 100 })));
 
       controlHtml = `
-        <div class="curvesEditor" data-k-shadows="${modeMeta.kS}" data-k-midtones="${modeMeta.kM}" data-k-highlights="${modeMeta.kH}" data-k-shadows-x="${xKeys.shadows}" data-k-midtones-x="${xKeys.midtones}" data-k-highlights-x="${xKeys.highlights}">
-          <svg viewBox="0 0 100 100" style="display:block; width:100%; height:auto; aspect-ratio:1; border:1px solid rgba(255,255,255,.14); border-radius: 5px; background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); touch-action:none;">
+        <div class="curvesEditor" style="padding:6px;" data-channel="${channel}" data-k-shadows="${modeMeta.kS}" data-k-midtones="${modeMeta.kM}" data-k-highlights="${modeMeta.kH}" data-k-shadows-x="${xKeys.shadows}" data-k-midtones-x="${xKeys.midtones}" data-k-highlights-x="${xKeys.highlights}">
+          <svg viewBox="0 0 100 100" style="display:block; width:100%; height:auto; aspect-ratio:1; border:1px solid rgba(255,255,255,.14); border-radius: 5px; background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); overflow:visible; touch-action:none;">
             <path class="curvesGuideDiagonal" d="M0 100 L100 0" stroke="rgba(255,255,255,.22)" stroke-width="1" stroke-dasharray="3 3" fill="none"></path>
             <path class="curvesGuideGrid" d="M25 0 L25 100 M50 0 L50 100 M75 0 L75 100 M0 25 L100 25 M0 50 L100 50 M0 75 L100 75" stroke="rgba(255,255,255,.09)" stroke-width="1" fill="none"></path>
             <path class="curvesPath" d="${curvePath}" stroke="${modeMeta.stroke}" stroke-width="2.5" fill="none"></path>
-            <circle class="curvesHandle" data-target="shadows" cx="${xS}" cy="${yS}" r="3.2" fill="#fff" stroke="${modeMeta.stroke}" stroke-width="2"></circle>
-            <circle class="curvesHandle" data-target="midtones" cx="${xM}" cy="${yM}" r="3.2" fill="#fff" stroke="${modeMeta.stroke}" stroke-width="2"></circle>
-            <circle class="curvesHandle" data-target="highlights" cx="${xH}" cy="${yH}" r="3.2" fill="#fff" stroke="${modeMeta.stroke}" stroke-width="2"></circle>
+            ${points.map((point, index) => `<circle class="curvesHandle" data-index="${index}" cx="${point.x * 100}" cy="${(1 - point.y) * 100}" r="3.2" fill="#fff" stroke="${modeMeta.stroke}" stroke-width="2"></circle>`).join("")}
           </svg>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; gap:10px;">
-            <span style="font-size:11px; color:#9db4d7;">${modeMeta.channel} curve: drag points freely</span>
+            <span style="font-size:11px; color:#9db4d7;">${modeMeta.channel}: click to add, right-click inner point to remove</span>
             <button type="button" data-curves-reset="1" style="padding:4px 10px;">Reset</button>
           </div>
         </div>
@@ -10275,7 +10325,7 @@ async function evaluate(previewImageId = null){
       unpack.textContent = "Unpack";
       unpack.addEventListener("click", () => packageApi.unpack());
       const label = document.createElement("label");
-      label.textContent = "Cache ";
+      label.textContent = "Disk cache ";
       const cache = document.createElement("select");
       cache.setAttribute("aria-label", "Package cache");
       for(const [value, text] of [["off", "Off"], ["browser", "Browser"], ["folder", "User folder"]]){
@@ -10287,7 +10337,7 @@ async function evaluate(previewImageId = null){
       cache.value = node.params.cacheMode || "off";
       cache.addEventListener("change", async () => {
         try{
-          if(cache.value === "folder") await packageApi.chooseCacheFolder();
+          if(cache.value === "folder") await packageApi.chooseCacheFolder(node);
           pushHistory();
           node.params.cacheMode = cache.value;
           evaluateAndRender();
@@ -10304,9 +10354,10 @@ async function evaluate(previewImageId = null){
       chooseFolder.hidden = cache.value !== "folder";
       chooseFolder.addEventListener("click", async () => {
         try{
-          await packageApi.chooseCacheFolder();
+          await packageApi.chooseCacheFolder(node);
           toast("Package cache folder selected for this session.");
           evaluateAndRender();
+          renderInspector();
         }catch(error){ if(error.name !== "AbortError") toast(`Package cache: ${error.message}`); }
       });
       const status = document.createElement("div");
@@ -11740,9 +11791,8 @@ async function evaluate(previewImageId = null){
     inspectorBody.querySelectorAll('.curvesEditor').forEach(editor => {
       const svg = editor.querySelector('svg');
       const path = editor.querySelector('.curvesPath');
-      const handles = editor.querySelectorAll('.curvesHandle');
-      if(!svg || !path || handles.length < 3) return;
-
+      if(!svg || !path) return;
+      const channel = editor.getAttribute('data-channel');
       const keyByTarget = {
         shadows: editor.getAttribute('data-k-shadows') || '',
         midtones: editor.getAttribute('data-k-midtones') || '',
@@ -11755,65 +11805,24 @@ async function evaluate(previewImageId = null){
       };
       const baseByTarget = { shadows: 0.25, midtones: 0.5, highlights: 0.75 };
       const basePosByTarget = { shadows: 25, midtones: 50, highlights: 75 };
-      const minGapPercent = 1;
-
-      const getValue = (target) => clamp(Number(node.params[keyByTarget[target]] || 0), -100, 100);
-      const getPosPercent = (target) => {
-        const key = keyXByTarget[target];
-        const fallback = basePosByTarget[target] ?? 50;
-        return clamp(Number.isFinite(Number(node.params[key])) ? Number(node.params[key]) : fallback, 0, 100);
+      const minGap = 0.001;
+      const getPoints = () => getEditableCurvePoints(node.params, channel);
+      const savePoints = points => {
+        node.params.curvePoints = { ...node.params.curvePoints, [channel]: points };
       };
-      const setValue = (target, value, commit = false, renderNow = true) => {
-        const key = keyByTarget[target];
-        if(!key) return;
-        const v = clamp(Math.round(value), -100, 100);
-        node.params[key] = v;
-        inspectorBody.querySelectorAll(`[data-k="${key}"]`).forEach(el => {
-          if(el.type === 'checkbox') el.checked = Boolean(v);
-          else el.value = v;
-        });
-        if(renderNow){
-          draw();
-          evaluateAndRender();
-        }
-        if(commit) pushHistory();
-      };
-
-      const getPosMap = () => ({
-        shadows: getPosPercent('shadows'),
-        midtones: getPosPercent('midtones'),
-        highlights: getPosPercent('highlights')
-      });
-
-      const normalizePosMap = (map) => {
-        const s = clamp(Number(map.shadows), minGapPercent, 100 - (2 * minGapPercent));
-        const m = clamp(Number(map.midtones), s + minGapPercent, 100 - minGapPercent);
-        const h = clamp(Number(map.highlights), m + minGapPercent, 100 - minGapPercent);
-        return { shadows: s, midtones: m, highlights: h };
-      };
-
-      const setPosPercent = (target, value, commit = false, renderNow = true) => {
-        const next = getPosMap();
-        next[target] = clamp(Number(value), 0, 100);
-        const fixed = normalizePosMap(next);
-
-        Object.entries(fixed).forEach(([name, pos]) => {
-          const key = keyXByTarget[name];
-          if(!key) return;
-          node.params[key] = Number(pos.toFixed(2));
-        });
-
-        if(renderNow){
-          draw();
-          evaluateAndRender();
-        }
-        if(commit) pushHistory();
+      const syncTarget = point => {
+        const target = point.target;
+        if(!keyByTarget[target]) return;
+        const value = Math.round((point.y - baseByTarget[target]) * 100);
+        node.params[keyByTarget[target]] = value;
+        node.params[keyXByTarget[target]] = Number((point.x * 100).toFixed(2));
+        inspectorBody.querySelectorAll(`[data-k="${keyByTarget[target]}"]`).forEach(input => { input.value = value; });
       };
 
       const draw = () => {
         const rect = svg.getBoundingClientRect();
         const w = Math.max(1, rect.width || 280);
-        const h = Math.max(1, rect.height || 160);
+        const h = Math.max(1, rect.height || 280);
         svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
 
         const diag = editor.querySelector('.curvesGuideDiagonal');
@@ -11821,78 +11830,106 @@ async function evaluate(previewImageId = null){
         if(diag) diag.setAttribute('d', `M0 ${h} L${w} 0`);
         if(grid) grid.setAttribute('d', `M${w * 0.25} 0 L${w * 0.25} ${h} M${w * 0.5} 0 L${w * 0.5} ${h} M${w * 0.75} 0 L${w * 0.75} ${h} M0 ${h * 0.25} L${w} ${h * 0.25} M0 ${h * 0.5} L${w} ${h * 0.5} M0 ${h * 0.75} L${w} ${h * 0.75}`);
 
-        const yFrom = (target) => {
-          const yNorm = clamp(baseByTarget[target] + (getValue(target) / 100), 0, 1);
-          return (1 - yNorm) * h;
+        const points = getPoints();
+        path.setAttribute('d', buildSmoothCurvePath(points.map(point => ({ x: point.x * w, y: (1 - point.y) * h }))));
+        svg.querySelectorAll('.curvesHandle').forEach(handle => handle.remove());
+        points.forEach((point, index) => {
+          const handle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          handle.setAttribute('class', 'curvesHandle');
+          handle.setAttribute('data-index', String(index));
+          handle.setAttribute('cx', String(point.x * w));
+          handle.setAttribute('cy', String((1 - point.y) * h));
+          handle.setAttribute('r', '5');
+          handle.setAttribute('fill', '#fff');
+          handle.setAttribute('stroke', path.getAttribute('stroke'));
+          handle.setAttribute('stroke-width', '2');
+          svg.appendChild(handle);
+        });
+      };
+
+      const pointerToPoint = ev => {
+        const rect = svg.getBoundingClientRect();
+        return {
+          x: clamp((ev.clientX - rect.left) / rect.width, 0, 1),
+          y: 1 - clamp((ev.clientY - rect.top) / rect.height, 0, 1)
         };
-        const yS = yFrom('shadows');
-        const yM = yFrom('midtones');
-        const yH = yFrom('highlights');
-        const pos = normalizePosMap(getPosMap());
-        const xS = (pos.shadows / 100) * w;
-        const xM = (pos.midtones / 100) * w;
-        const xH = (pos.highlights / 100) * w;
-        path.setAttribute('d', buildSmoothCurvePath([
-          { x: 0, y: h },
-          { x: xS, y: yS },
-          { x: xM, y: yM },
-          { x: xH, y: yH },
-          { x: w, y: 0 }
-        ]));
-        handles.forEach(h => {
-          const target = h.getAttribute('data-target') || '';
-          if(!target) return;
-          h.setAttribute('cx', String((pos[target] / 100) * w));
-          h.setAttribute('cy', String(yFrom(target)));
-        });
       };
 
-      const pointerToValue = (ev, target) => {
-        const rect = svg.getBoundingClientRect();
-        const y = clamp((ev.clientY - rect.top) / rect.height, 0, 1);
-        const yNorm = 1 - y;
-        return (yNorm - baseByTarget[target]) * 100;
-      };
+      svg.addEventListener('pointerdown', ev => {
+        if(ev.button !== 0) return;
+        ev.preventDefault();
+        let points = getPoints();
+        const handle = ev.target.closest('.curvesHandle');
+        let index = handle ? Number(handle.getAttribute('data-index')) : -1;
+        let changed = false;
+        if(!handle){
+          const point = pointerToPoint(ev);
+          index = points.findIndex(existing => existing.x > point.x);
+          if(index < 1 || point.x - points[index - 1].x < minGap || points[index].x - point.x < minGap){
+            toast("Choose a position between existing curve points.");
+            return;
+          }
+          pushHistory();
+          points.splice(index, 0, point);
+          savePoints(points);
+          changed = true;
+          draw();
+        }
+        svg.setPointerCapture(ev.pointerId);
+        colorPreviewPointerActive = true;
+        if(changed){
+          scheduleColorPreviewInteraction(node.type);
+          requestColorPreviewRender();
+        }
+        const onMove = e => {
+          if(e.pointerId !== ev.pointerId) return;
+          points = getPoints();
+          const point = pointerToPoint(e);
+          point.x = index === 0 || index === points.length - 1
+            ? points[index].x
+            : clamp(point.x, points[index - 1].x + minGap, points[index + 1].x - minGap);
+          if(point.x === points[index].x && point.y === points[index].y) return;
+          if(!changed) pushHistory();
+          changed = true;
+          points[index] = { ...points[index], ...point };
+          syncTarget(points[index]);
+          savePoints(points);
+          draw();
+          scheduleColorPreviewInteraction(node.type);
+          requestColorPreviewRender();
+        };
+        const onUp = e => {
+          if(e.type !== 'blur' && e.pointerId !== ev.pointerId) return;
+          if(svg.hasPointerCapture(ev.pointerId)) svg.releasePointerCapture(ev.pointerId);
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          window.removeEventListener('pointercancel', onUp);
+          window.removeEventListener('blur', onUp);
+          finishColorPreviewInteraction();
+        };
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onUp);
+        window.addEventListener('blur', onUp);
+      });
 
-      const pointerToPosPercent = (ev) => {
-        const rect = svg.getBoundingClientRect();
-        const x = clamp((ev.clientX - rect.left) / rect.width, 0, 1);
-        return x * 100;
-      };
-
-      handles.forEach(handle => {
-        handle.addEventListener('pointerdown', (ev) => {
-          ev.preventDefault();
-          const target = handle.getAttribute('data-target') || '';
-          if(!target) return;
-          handle.setPointerCapture(ev.pointerId);
-          colorPreviewPointerActive = true;
-
-          const onMove = (eMove) => {
-            setValue(target, pointerToValue(eMove, target), false, false);
-            setPosPercent(target, pointerToPosPercent(eMove), false, false);
-            draw();
-            scheduleColorPreviewInteraction(node.type);
-            requestColorPreviewRender();
-          };
-          const onUp = (eUp) => {
-            if(handle.hasPointerCapture(eUp.pointerId)) handle.releasePointerCapture(eUp.pointerId);
-            window.removeEventListener('pointermove', onMove);
-            window.removeEventListener('pointerup', onUp);
-            window.removeEventListener('pointercancel', onUp);
-            finishColorPreviewInteraction();
-            pushHistory();
-          };
-
-          onMove(ev);
-          window.addEventListener('pointermove', onMove);
-          window.addEventListener('pointerup', onUp);
-          window.addEventListener('pointercancel', onUp);
-        });
+      svg.addEventListener('contextmenu', ev => {
+        ev.preventDefault();
+        const handle = ev.target.closest('.curvesHandle');
+        if(!handle) return;
+        const points = getPoints();
+        const index = Number(handle.getAttribute('data-index'));
+        if(index < 1 || index >= points.length - 1) return;
+        pushHistory();
+        points.splice(index, 1);
+        savePoints(points);
+        draw();
+        evaluateAndRender();
       });
 
       editor.querySelector('[data-curves-reset]')?.addEventListener('click', () => {
         pushHistory();
+        if(node.params.curvePoints) delete node.params.curvePoints[channel];
         Object.values(keyByTarget).forEach(k => {
           if(!k) return;
           node.params[k] = 0;
@@ -11901,19 +11938,45 @@ async function evaluate(previewImageId = null){
             else el.value = 0;
           });
         });
-        const resetPos = normalizePosMap({ shadows: 25, midtones: 50, highlights: 75 });
         Object.entries(keyXByTarget).forEach(([target, key]) => {
           if(!key) return;
-          node.params[key] = resetPos[target];
+          node.params[key] = basePosByTarget[target];
         });
         draw();
         evaluateAndRender();
       });
 
-      Object.values(keyByTarget).forEach(k => {
+      Object.entries(keyByTarget).forEach(([target, k]) => {
         if(!k) return;
         inspectorBody.querySelectorAll(`[data-k="${k}"]`).forEach(inp => {
-          inp.addEventListener('input', draw);
+          inp.addEventListener('input', () => {
+            if(Array.isArray(node.params.curvePoints?.[channel])){
+              const points = getPoints();
+              let point = points.find(item => item.target === target);
+              if(!point){
+                const desired = clamp(Number(node.params[keyXByTarget[target]] ?? basePosByTarget[target]) / 100, 0, 1);
+                let best = null;
+                for(let i = 1; i < points.length; i++){
+                  const low = points[i - 1].x + minGap;
+                  const high = points[i].x - minGap;
+                  if(low > high) continue;
+                  const x = clamp(desired, low, high);
+                  if(best === null || Math.abs(x - desired) < Math.abs(best - desired)) best = x;
+                }
+                if(best === null){
+                  toast("No room to restore this curve point.");
+                  return;
+                }
+                point = { x: best, y: 0, target };
+                points.push(point);
+                points.sort((a, b) => a.x - b.x);
+              }
+              point.y = clamp(baseByTarget[target] + Number(node.params[k]) / 100, 0, 1);
+              node.params[keyXByTarget[target]] = Number((point.x * 100).toFixed(2));
+              savePoints(points);
+            }
+            draw();
+          });
           inp.addEventListener('change', draw);
         });
       });
@@ -14906,9 +14969,13 @@ function quickConnectSelectedToOutput(outputNode = findActiveOutputNode()){
   }
 
   const def = NODE_DEFS[node.type];
-  const outputs = def?.outputs || [];
+  const outputs = getNodeOutputPorts(node, def);
   if(outputs.length === 0){
     toast("Selected node has no outputs.");
+    return;
+  }
+  if(node.type === "Package" && node.params?.singleOutput && !node.params.outputs.length){
+    toast("Connect a node to Package Output inside the Package first.");
     return;
   }
 
@@ -15916,10 +15983,93 @@ function loadGraph(data){
     serializeGraph, pushHistory, render, renderInspector, evaluateAndRender: () => evaluateAndRender(), markNodeOutput, toast,
     outputParams: () => findActiveOutputNode()?.params || {},
     canvasSize: () => ({ width: previewBase.w, height: previewBase.h }),
-    runWithCanvas: (size, callback) => {
+    cloneCachedLayer: source => {
+      const clone = cloneLayerForColorCapture(source);
+      if(source.__oniwireColorEffects){
+        clone.__oniwireColorBase = source.__oniwireColorBase;
+        clone.__oniwireColorEffects = source.__oniwireColorEffects;
+        clone.__oniwireColorMasks = source.__oniwireColorMasks;
+        clone.__oniwireColorDriverHost = source.__oniwireColorDriverHost;
+        clone.__oniwireColorCanvas = clone.querySelector("canvas[data-oniwire-color-output='true']");
+      }
+      return clone;
+    },
+    encodeColorStage: async source => {
+      const canvas = source.__oniwireColorCanvas;
+      if(!(canvas instanceof HTMLCanvasElement) || source.children.length !== 1 ||
+         source.firstElementChild !== canvas || canvas.__oniwireLiveColor ||
+         (source.__oniwireColorMasks || []).some(Boolean)) return null;
+      const png = await new Promise((resolve, reject) => {
+        canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("Unable to encode the Package color cache.")), "image/png");
+      });
+      return { png, width: canvas.width, height: canvas.height };
+    },
+    decodeColorStage: async (png, width, height) => {
+      const bytes = new Uint8Array(await png.slice(0, 24).arrayBuffer());
+      const signature = [137, 80, 78, 71, 13, 10, 26, 10];
+      if(bytes.length < 24 || !signature.every((value, index) => bytes[index] === value) ||
+         String.fromCharCode(...bytes.slice(12, 16)) !== "IHDR"){
+        throw new Error("Invalid Package color cache image.");
+      }
+      const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+      if(view.getUint32(16) !== width || view.getUint32(20) !== height){
+        throw new Error("Package color cache dimensions do not match.");
+      }
+      const bitmap = await createImageBitmap(png);
+      try{
+        const wrap = document.createElement("div");
+        wrap.style.position = "absolute";
+        wrap.style.inset = "0";
+        wrap.style.isolation = "isolate";
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.dataset.oniwireColorOutput = "true";
+        canvas.dataset.oniwireColorPreviewScale = "1";
+        canvas.style.position = "absolute";
+        canvas.style.inset = "0";
+        canvas.style.width = "100%";
+        canvas.style.height = "100%";
+        canvas.style.pointerEvents = "none";
+        const context = canvas.getContext("2d");
+        if(!context) throw new Error("Unable to restore the Package color cache.");
+        context.drawImage(bitmap, 0, 0);
+        wrap.appendChild(canvas);
+        wrap.__oniwireColorCanvas = canvas;
+        return { el: wrap };
+      }finally{
+        bitmap.close();
+      }
+    },
+    cachedLayerBytes: source => {
+      const seen = new Set();
+      let bytes = 0;
+      function visit(root){
+        if(!root || seen.has(root)) return true;
+        for(const el of [root, ...root.querySelectorAll("*")]){
+          if(seen.has(el)) continue;
+          seen.add(el);
+          if(seen.size > 10000 || el.__oniwireLiveColor || el.dataset?.liveMaskEnabled === "true" ||
+             el.dataset?.hasMotion === "true" || el instanceof HTMLVideoElement) return false;
+          bytes += 4096;
+          if(el instanceof HTMLCanvasElement) bytes += el.width * el.height * 4;
+          if(el instanceof HTMLImageElement){
+            if(!el.complete || !el.naturalWidth || !el.naturalHeight) return false;
+            bytes += el.naturalWidth * el.naturalHeight * 4;
+          }
+          if(!visit(el.__oniwireColorBase)) return false;
+          for(const mask of el.__oniwireColorMasks || []) if(!visit(mask)) return false;
+        }
+        return true;
+      }
+      return visit(source) ? bytes : 0;
+    },
+    runWithCanvas: (size, callback, fullQuality) => {
       const previous = packageEvaluationCanvas;
+      const previousFullQuality = packageFullQuality;
       packageEvaluationCanvas = size;
-      try{ return callback(); }finally{ packageEvaluationCanvas = previous; }
+      packageFullQuality = Boolean(fullQuality);
+      try{ return callback(); }finally{ packageEvaluationCanvas = previous; packageFullQuality = previousFullQuality; }
     }
   });
 

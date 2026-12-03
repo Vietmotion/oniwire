@@ -47,6 +47,31 @@
 
     const values = new Map();
     const visiting = new Set();
+    const coveredInputs = new Set();
+    if(options.readNode){
+      const degrees = new Map([...nodes.keys()].map(id => [id, 0]));
+      const edges = new Map([...nodes.keys()].map(id => [id, []]));
+      for(const wire of graph.wires){
+        const from = String(wire.from.nodeId), to = String(wire.to.nodeId);
+        edges.get(from).push(to);
+        degrees.set(to, degrees.get(to) + 1);
+      }
+      const ready = [...degrees.keys()].filter(id => degrees.get(id) === 0);
+      for(let index = 0; index < ready.length; index++) for(const next of edges.get(ready[index])){
+        degrees.set(next, degrees.get(next) - 1);
+        if(degrees.get(next) === 0) ready.push(next);
+      }
+      if(ready.length !== nodes.size) throw new Error("Cycle in Package graph.");
+    }
+    function coverInputs(id){
+      for(const wire of graph.wires){
+        const from = String(wire.from.nodeId);
+        if(String(wire.to.nodeId) === id && !coveredInputs.has(from)){
+          coveredInputs.add(from);
+          coverInputs(from);
+        }
+      }
+    }
     async function run(id){
       if(values.has(id)) return values.get(id);
       if(visiting.has(id)) throw new Error("Cycle in Package graph.");
@@ -54,6 +79,16 @@
       if(!node) throw new Error("Missing Package node.");
       visiting.add(id);
       try{
+        if(options.readNode && node.type !== "Package"){
+          const cached = await options.readNode(node, graph);
+          if(cached){
+            const outputMap = {};
+            for(const port of outputPorts.get(id)) outputMap[port] = cached;
+            values.set(id, outputMap);
+            coverInputs(id);
+            return outputMap;
+          }
+        }
         const inputs = {};
         for(const port of inputPorts.get(id)){
           const key = JSON.stringify([id, port]);
@@ -98,7 +133,8 @@
         visiting.delete(id);
       }
     }
-    for(const id of nodes.keys()) await run(id);
+    for(const id of options.targetIds || []) await run(String(id));
+    for(const id of nodes.keys()) if(!coveredInputs.has(id) || values.has(id)) await run(id);
     return values;
   }
   return { evaluate };

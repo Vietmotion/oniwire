@@ -59,6 +59,27 @@ test("cache miss evaluates the Package and provides its input and result to the 
   assert.deepEqual(written, { id: "4", inputs: { in1: "1" }, outputs: { out1: "2(1)" } });
 });
 
+test("cached nodes skip upstream work unless another output needs it", async () => {
+  const graph = { nodes: [node("1", "Source"), node("2", "Op"), node("3", "Op"), node("4", "Op")],
+    wires: [wire("1", "out", "2", "in"), wire("1", "out", "3", "in"), wire("3", "out", "4", "in")] };
+  const executed = [];
+  const result = await evaluate(graph, {
+    ...options,
+    targetIds: ["2", "4"],
+    readNode: n => n.id === "2" ? "cached" : null,
+    runNode: (n, inputs) => { executed.push(n.id); return options.runNode(n, inputs); }
+  });
+  assert.equal(result.get("2").out, "cached");
+  assert.equal(result.get("4").out, "4(3(1))");
+  assert.deepEqual(executed, ["1", "3", "4"]);
+});
+
+test("node cache cannot hide a cycle", async () => {
+  const graph = { nodes: [node("1", "Op"), node("2", "Op")],
+    wires: [wire("1", "out", "2", "in"), wire("2", "out", "1", "in")] };
+  await assert.rejects(evaluate(graph, { ...options, targetIds: ["2"], readNode: () => "cached" }), /Cycle/);
+});
+
 test("rejects invalid graph inputs and cycles", async () => {
   const graph = { nodes: [node("1", "Op"), node("2", "Op")],
     wires: [wire("1", "out", "2", "in"), wire("2", "out", "1", "in")] };
